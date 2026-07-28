@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-30
-> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Phase 3；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（SKU 强制选择、服务端购物车、数量=1 减号变删除）
+> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Milestone 3；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（SKU 强制选择、服务端购物车、数量=1 减号变删除）
 > Related: 前置 `2026-06-30-1343-1-mobile-m1-scaffold-infra-plan.md`（M1）+ `2026-06-30-1343-2-mobile-m2-home-category-plan.md`（M2，提供商品列表入口）；后续 M4（结算/订单）消费本计划购物车结算入口
 > Audit: required
 

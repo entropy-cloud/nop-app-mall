@@ -4,7 +4,7 @@
 > Mission: mall
 > Work Item: enhanced-features-roadmap.md §17（微信小程序订单中心，原 `todo`，经本计划 Phase 1 裁定移出当前基线）
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 17；`docs/design/order-and-cart.md`；`docs/design/user-and-address.md`
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 17；`docs/design/order-and-cart.md`；`docs/design/user-and-address.md`
 > Related: `docs/plans/2026-06-15-1500-phase14-wxpay-integration-plan.md`（微信支付集成，已 done，ask-first 已通过）；`docs/backlog/mobile-frontend-roadmap.md`
 > Audit: required
 

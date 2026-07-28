@@ -2,7 +2,7 @@
 
 > Plan Status: draft
 > Last Reviewed: 2026-06-30
-> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Phase 6；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（个人中心聚合、评价提交）
+> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Milestone 6；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（个人中心聚合、评价提交）
 > Related: 前置 `2026-06-30-1900-1-mobile-m4-address-order-plan.md`（M4，订单列表/详情为个人中心订单聚合入口与评价入口）；M3（collect/footprint/comment-summary 已部分消费于详情页）
 > Audit: required
 

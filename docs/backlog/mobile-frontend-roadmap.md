@@ -6,13 +6,13 @@
 
 ## Purpose
 
-本文定义基于 `nop-chaos-flux` 的移动端商城的阶段划分和全局状态索引。它独立于 `docs/backlog/enhanced-features-roadmap.md`（后端 + AMIS Web/Admin），**不重复后端 API 工作**——所有移动端页面消费已存在的 backend GraphQL APIs（Phase 1-14 已交付）。
+本文定义基于 `nop-chaos-flux` 的移动端商城的里程碑划分和全局状态索引。它独立于 `docs/backlog/enhanced-features-roadmap.md`（后端 + AMIS Web/Admin），**不重复后端 API 工作**——所有移动端页面消费已存在的 backend GraphQL APIs（work item 1-14 已交付）。
 
-**核心用途：** AI 读完本文后即可知道哪些移动端页面/能力尚未实现、哪些已有计划、哪些已经完成，无需重新遍历项目文档和代码。
+**核心用途：** AI 读完本文后即可知道哪些移动端页面/能力尚未实现、哪些已就绪、哪些已经完成，无需重新遍历项目文档和代码。
 
-## Phase Status
+## Work Item Status
 
-> **状态更新只改这里，不改 Phase Details 中的状态行。**
+> **状态更新只改这里，不改 Work Item Details 中的状态行。**
 
 - M1. 项目脚手架 & 基础设施: `done`
 - M2. 首页 & 分类导航: `done`
@@ -28,8 +28,8 @@
 
 | Status | 含义 |
 |--------|------|
-| `todo` | 尚未开始，无对应 plan |
-| `planned` | 已有对应 execution plan |
+| `todo` | 未开始 |
+| `ready` | 已通过草案审查，排队待实施 |
 | `done` | 已完成并通过 closure audit |
 
 ## Current Baseline
@@ -53,13 +53,15 @@
 - nop-chaos-flux 项目脚手架未创建
 - 所有 mobile pages 待实现
 
-## Phases
+## Work Items
 
-### Mobile Phase 1 - 项目脚手架 & 基础设施
+> 移动端为单一里程碑「移动端商城（nop-chaos-flux）」；以下为其工作项。
 
-| # | Phase | 依赖后端 |
+### Mobile work item 1 - 项目脚手架 & 基础设施
+
+| # | Work Item | 依赖后端 |
 |---|-------|----------|
-| M1 | 项目脚手架 & 基础设施 | Phase 1（用户认证） |
+| M1 | 项目脚手架 & 基础设施 | work item 1（用户认证） |
 
 **交付范围：**
 - nop-chaos-flux 项目初始化（Vite + React 19 + Zustand）
@@ -69,11 +71,11 @@
 - 半游客模式（未登录浏览 + 关键操作拦截跳登录）
 - 全局状态管理（用户信息、购物车角标）
 
-### Mobile Phase 2 - 首页 & 分类导航
+### Mobile work item 2 - 首页 & 分类导航
 
-| # | Phase | 依赖后端 |
+| # | Work Item | 依赖后端 |
 |---|-------|----------|
-| M2 | 首页 & 分类导航 | Phase 2（商品目录） |
+| M2 | 首页 & 分类导航 | work item 2（商品目录） |
 
 **交付范围：**
 - 首页（Banner 轮播 + 快捷入口 + 新品/热销推荐 + 专题入口）
@@ -81,11 +83,11 @@
 - 搜索入口 + 搜索页（热门关键词 + 历史记录 + 搜索结果）
 - 品牌列表/详情
 
-### Mobile Phase 3 - 商品详情 & 购物车
+### Mobile work item 3 - 商品详情 & 购物车
 
-| # | Phase | 依赖后端 |
+| # | Work Item | 依赖后端 |
 |---|-------|----------|
-| M3 | 商品详情 & 购物车 | Phase 2 + Phase 4 |
+| M3 | 商品详情 & 购物车 | work item 2 + work item 4 |
 
 **交付范围：**
 - 商品详情页（轮播、价格、SKU 选择、评价摘要、详情图文）
@@ -94,11 +96,11 @@
 - 购物车页（列表/勾选/数量调整/删除/清空/结算入口）
 - 足迹记录
 
-### Mobile Phase 4 - 地址 & 订单
+### Mobile work item 4 - 地址 & 订单
 
-| # | Phase | 依赖后端 |
+| # | Work Item | 依赖后端 |
 |---|-------|----------|
-| M4 | 地址 & 订单 | Phase 3 + Phase 5 |
+| M4 | 地址 & 订单 | work item 3 + work item 5 |
 
 **交付范围：**
 - 地址管理（列表/新增/编辑/删除/默认设置）
@@ -107,11 +109,11 @@
 - 订单列表（全部/待付款/待发货/待收货/待评价 Tab）
 - 订单详情 + 取消订单 + 确认收货 + 删除订单
 
-### Mobile Phase 5 - 支付 & 售后
+### Mobile work item 5 - 支付 & 售后
 
-| # | Phase | 依赖后端 |
+| # | Work Item | 依赖后端 |
 |---|-------|----------|
-| M5 | 支付 & 售后 | Phase 5b + Phase 5c |
+| M5 | 支付 & 售后 | work item 5b + work item 5c |
 
 **交付范围：**
 - 支付收银台（模拟支付 + 微信支付 Native 调起）
@@ -120,11 +122,11 @@
 - 售后列表 + 售后详情 + 撤回售后
 - 售后进度时间线
 
-### Mobile Phase 6 - 个人中心 & 互动
+### Mobile work item 6 - 个人中心 & 互动
 
-| # | Phase | 依赖后端 |
+| # | Work Item | 依赖后端 |
 |---|-------|----------|
-| M6 | 个人中心 & 互动 | Phase 1 + Phase 7 |
+| M6 | 个人中心 & 互动 | work item 1 + work item 7 |
 
 **交付范围：**
 - 个人中心页（用户信息 + 订单聚合入口 + 功能入口聚合）
@@ -134,11 +136,11 @@
 - 足迹列表（含清空）
 - 评价入口 + 评价提交 + 我的评价
 
-### Mobile Phase 7 - 营销活动
+### Mobile work item 7 - 营销活动
 
-| # | Phase | 依赖后端 |
+| # | Work Item | 依赖后端 |
 |---|-------|----------|
-| M7 | 营销活动 | Phase 8 + Phase 9 + Phase 15-38 后端 |
+| M7 | 营销活动 | work item 8 + work item 9 + work item 15-38 后端 |
 
 **交付范围：**
 - 领券中心 + 我的优惠券
@@ -148,11 +150,11 @@
 - 满减送信息展示
 - 签到页（连续签到 + 积分奖励，依赖增强后端完成）
 
-### Mobile Phase 8 - 扩展功能
+### Mobile work item 8 - 扩展功能
 
-| # | Phase | 依赖后端 |
+| # | Work Item | 依赖后端 |
 |---|-------|----------|
-| M8 | 扩展功能 | Phase 12 + Phase 15-38 后端 |
+| M8 | 扩展功能 | work item 12 + work item 15-38 后端 |
 
 **交付范围：**
 - 消息中心（订单消息/营销消息/系统消息列表 + 未读徽章）
@@ -162,9 +164,9 @@
 - FAQ 页
 - 联系客服入口
 
-### Mobile Phase 9 - 运营工具 & 体验增强
+### Mobile work item 9 - 运营工具 & 体验增强
 
-| # | Phase | 依赖后端 |
+| # | Work Item | 依赖后端 |
 |---|-------|----------|
 | M9 | 运营工具 & 体验增强 | 通用 |
 
@@ -177,16 +179,16 @@
 
 ## Backend API Dependency Matrix
 
-| 移动端 Phase | 依赖的后端 Phase | 后端 API 状态 |
+| 移动端 Work Item | 依赖的后端 Work Item | 后端 API 状态 |
 |-------------|-----------------|---------------|
-| M1 | Phase 1 | ✅ done |
-| M2 | Phase 2, Phase 10 | ✅ done |
-| M3 | Phase 2, Phase 4, Phase 7 | ✅ done |
-| M4 | Phase 3, Phase 5 | ✅ done |
-| M5 | Phase 5b, Phase 5c | ✅ done |
-| M6 | Phase 1, Phase 7 | ✅ done |
-| M7 | Phase 8, Phase 9 + Phase 15-38 | ⏳ 部分待增强 |
-| M8 | Phase 12 + Phase 15-38 | ⏳ 部分待增强 |
+| M1 | work item 1 | ✅ done |
+| M2 | work item 2, work item 10 | ✅ done |
+| M3 | work item 2, work item 4, work item 7 | ✅ done |
+| M4 | work item 3, work item 5 | ✅ done |
+| M5 | work item 5b, work item 5c | ✅ done |
+| M6 | work item 1, work item 7 | ✅ done |
+| M7 | work item 8, work item 9 + work item 15-38 | ⏳ 部分待增强 |
+| M8 | work item 12 + work item 15-38 | ⏳ 部分待增强 |
 | M9 | 通用 | ✅ 无阻塞 |
 
 ## Rule
@@ -195,8 +197,8 @@
 - 后端 API 缺口由 `docs/backlog/enhanced-features-roadmap.md` 负责
 - 持久化模型以 `model/*.orm.xml` 为准
 - 组件风格遵循 nop-chaos-flux 的 JSON 描述规范
-- 阶段状态变更只需更新 Phase Status 列表（本文档顶部）
-- 每个 `planned`/`in-progress` 阶段由对应 execution plan 负责细节
+- 工作项状态变更只需更新 Work Item Status 列表（本文档顶部）
+- 工作项状态变更只更新顶部 Work Item Status 块；里程碑不带状态
 
 ## nop-chaos-flux Reference
 

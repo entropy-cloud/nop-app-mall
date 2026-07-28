@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 24；`docs/design/marketing-and-promotions.md`、`docs/design/product-catalog.md`、`docs/design/order-and-cart.md`
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 24；`docs/design/marketing-and-promotions.md`、`docs/design/product-catalog.md`、`docs/design/order-and-cart.md`
 > Related: `docs/plans/2026-06-27-2029-2-phase23-time-discount-plan.md`（P23 限时折扣已 done，确立 `mall/promotion-status` 字典 + 原子库存扣减 mapper 模式供本计划复用）；`docs/plans/2026-06-28-0125-2-phase25-pin-tuan-plan.md`（同批次 N=2，拼团）；下游贡献 P22 营销活动管理后台（依赖 P24 完成其「秒杀场次配置」交付项）
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 24（秒杀）
+> Work Item: enhanced-roadmap Milestone 24（秒杀）
 
 > **执行顺序：** 本计划为 2026-06-28-0125 批次第 1 顺位（N=1）。P24 秒杀优先于 P25 拼团（N=2）：秒杀确立「场次模型 + 并发原子库存扣减 + nop-job 场次状态切换 + 不走购物车直接购买」基础模式，P25 拼团可复用其并发库存/job 调度结论。本计划与 P25 均可能触及 `LitemallOrderBizModel`，但作用点不同（秒杀为独立 `flashSaleBuy` 下单路径或商品单价层，拼团为 actualPrice 减项层 `pinTuanPrice` 接线），须按 N=1→N=2 顺序执行并在各自计划重基线化 submit() 行引用（见 Non-Goals 与协调约定）。
 

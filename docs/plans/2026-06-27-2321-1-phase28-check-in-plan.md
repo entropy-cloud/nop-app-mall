@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 28；`docs/design/marketing-and-promotions.md`（签到规则提及 line 124/136）、`docs/design/wallet-and-assets.md`（积分账户交接）
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 28；`docs/design/marketing-and-promotions.md`（签到规则提及 line 124/136）、`docs/design/wallet-and-assets.md`（积分账户交接）
 > Related: `docs/plans/2026-06-27-2029-1-phase27-points-system-plan.md`（P27 积分体系已 done，本计划复用 `earnPoints` API 并闭合 P27 deferred「签到/评价/分享得积分触发」复合残留中的签到子项；分享不在基线）
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 28（签到）
+> Work Item: enhanced-roadmap Milestone 28（签到）
 
 > **执行顺序：** 本计划为 2026-06-27-2321 批次第 1 顺位（N=1）。选作 N=1 因模型已预置、范围最小、首次为营销簇验证 nop-job-local 调度路径，并立即闭合 P27 遗留的签到触发残留。
 

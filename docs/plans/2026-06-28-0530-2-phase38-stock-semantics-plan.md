@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 38；`docs/design/product-catalog.md`（「库存语义化」章节 line 124-142，**业务设计已完整**）
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 38；`docs/design/product-catalog.md`（「库存语义化」章节 line 124-142，**业务设计已完整**）
 > Related: 无前置 successor 残留；与 P36 商品运营增强的「库存预警」为不同关切（P38=用户侧展示语义，P36=运营侧预警），互不阻塞
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 38（库存语义化）
+> Work Item: enhanced-roadmap Milestone 38（库存语义化）
 
 > **执行顺序：** 本计划为 2026-06-28-0530 批次第 2 顺位（N=2）。选作 N=2 因业务设计已在 `product-catalog.md:124-142` 完整就绪（无需设计合成 phase）、无 ORM 改动（纯展示逻辑 + 阈值配置）、风险最低，可在 N=1（P35，需设计合成）推进期间作为最安全的并行/紧随切片快速落地。
 

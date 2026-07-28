@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-30
-> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Phase 1；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（半游客模式 + 登录后编排设计模式）
+> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Milestone 1；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（半游客模式 + 登录后编排设计模式）
 > Related: 后续 `2026-06-30-1343-2-mobile-m2-home-category-plan.md`（M2）、`2026-06-30-1343-3-mobile-m3-product-detail-cart-plan.md`（M3）均依赖本计划
 > Audit: required
 

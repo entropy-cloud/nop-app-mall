@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-15 (closure)
-> Source: `docs/backlog/implementation-roadmap.md`（Phase 1-13 done，Phase 14 ask-first blocked），`docs/plans/` 下三个状态过期计划
+> Source: `docs/backlog/implementation-roadmap.md`（Milestone 1-13 done，Milestone 14 ask-first blocked），`docs/plans/` 下三个状态过期计划
 > Related: `docs/plans/2026-06-13-adversarial-audit-remediation-plan.md`（planned，代码基本实现但 AR-18/AR-10 test 未落地）、`docs/plans/2026-06-13-orm-index-and-entity-cleanup-plan.md`（planned，Phase 1/2 实现但 Phase 3 DDL 索引未落地）、`docs/plans/2026-06-09-phase1-user-registration-login-plan.md`（in-progress，Phase 1 已 done 但 1C/1D 未裁定关闭）
 > Audit: required
 

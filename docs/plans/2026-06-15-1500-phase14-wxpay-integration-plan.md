@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-15
-> Source: `docs/backlog/implementation-roadmap.md` Phase 14（`planned`，Protected Area ask-first），用户 2026-06-15 批准推进
+> Source: `docs/backlog/implementation-roadmap.md` Milestone 14（`planned`，Protected Area ask-first），用户 2026-06-15 批准推进
 > Related: `docs/plans/2026-06-13-next-phase-notification-report-wxpay-plan.md`（completed，Phase 3A 骨架，skipped per user decision；本计划替代其 Phase 3A）
 > Audit: required
 

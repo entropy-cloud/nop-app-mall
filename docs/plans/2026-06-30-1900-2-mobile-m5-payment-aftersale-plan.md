@@ -2,7 +2,7 @@
 
 > Plan Status: draft
 > Last Reviewed: 2026-06-30
-> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Phase 5；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（收银台、售后类型/原因）
+> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Milestone 5；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（收银台、售后类型/原因）
 > Related: 前置 `2026-06-30-1900-1-mobile-m4-address-order-plan.md`（M4，submit 产出 CREATED 订单 + 订单列表/详情为收银台/售后入口）；M3（订单详情「去支付」入口）
 > Audit: required
 

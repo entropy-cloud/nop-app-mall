@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-27
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 15；`docs/design/marketing-and-promotions.md`
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 15；`docs/design/marketing-and-promotions.md`
 > Related: `docs/plans/2026-06-27-1742-2-phase26-member-level-system-plan.md`（同为价格构成变更，需协调 price-formula）；`docs/plans/2026-06-27-1742-3-phase16-order-item-aftersale-plan.md`
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 15（满减送）
+> Work Item: enhanced-roadmap Milestone 15（满减送）
 
 ## Current Baseline
 

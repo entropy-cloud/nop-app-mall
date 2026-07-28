@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 37；`docs/design/system-configuration.md`（文件存储章节）
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 37；`docs/design/system-configuration.md`（文件存储章节）
 > Related: 无
 > Audit: required
 

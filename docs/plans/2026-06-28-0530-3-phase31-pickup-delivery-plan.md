@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 31；`docs/design/order-and-cart.md`（自提核销设计待补，feature-inventory/domain-glossary 已登记归属）
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 31；`docs/design/order-and-cart.md`（自提核销设计待补，feature-inventory/domain-glossary 已登记归属）
 > Related: P21 订单运营工作台（`docs/plans/2026-06-28-0340-3-phase21-order-operations-workbench-plan.md`，发货工作台 successor「合单/拆单」等同列 Non-Goals）；P35 站内信（自提核销成功可选触发站内信，依赖 P35 done 后接线）
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 31（配送方式扩展/自提）
+> Work Item: enhanced-roadmap Milestone 31（配送方式扩展/自提）
 
 > **执行顺序：** 本计划为 2026-06-28-0530 批次第 3 顺位（N=3）。P31 为独立功能切片（不阻塞也不被本批次其他计划阻塞），但需先补业务设计（自提核销章节当前缺失）且触点多（结算/下单/核销/后台），复杂度高于 N=2（P38），故置于批次末位。模型与脚手架均已预置（Order deliveryType/pickupStoreId/pickupCode + PickupStore 实体 + 空 CrudBizModel）。
 

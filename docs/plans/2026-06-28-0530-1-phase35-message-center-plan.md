@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 35；`docs/design/system-configuration.md`（「通知」章节 line 50-77）
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 35；`docs/design/system-configuration.md`（「通知」章节 line 50-77）
 > Related: 已 done 的 P15/P16/P21/P24/P25 等计划的「通知/消息投递」watch-only residual 均指向 P35 作为站内信 successor
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 35（站内信/消息中心）
+> Work Item: enhanced-roadmap Milestone 35（站内信/消息中心）
 
 > **执行顺序：** 本计划为 2026-06-28-0530 批次第 1 顺位（N=1）。选作 N=1 因其是本批次唯一「解锁型」计划：P15/P16/P21/P24/P25 等多个已 done 阶段的业务事件已预留 `MallNotificationService` 钩子（当前仅 SMS/Email），P35 落地后为这些事件补齐站内信投递通道，解除「通知只能出 SMS、无用户可见消息记录」的横切缺口。
 

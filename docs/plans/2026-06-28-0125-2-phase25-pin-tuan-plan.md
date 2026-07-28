@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 25；`docs/design/marketing-and-promotions.md`、`docs/design/order-and-cart.md`、`docs/design/product-catalog.md`
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 25；`docs/design/marketing-and-promotions.md`、`docs/design/order-and-cart.md`、`docs/design/product-catalog.md`
 > Related: `docs/plans/2026-06-28-0125-1-phase24-flash-sale-plan.md`（同批次 N=1，秒杀，确立并发库存/job 调度基础模式）；团购 Groupon 既有实现（`LitemallGrouponBizModel`，开团/参团/超时失败退款全链路——拼团业务模型高度参照之，但实体结构不同，见 Baseline）；下游贡献 P22 营销活动管理后台（依赖 P25 完成其「拼团活动配置」交付项）
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 25（拼团）
+> Work Item: enhanced-roadmap Milestone 25（拼团）
 
 > **执行顺序：** 本计划为 2026-06-28-0125 批次第 2 顺位（N=2），在 P24 秒杀（N=1）之后执行。本计划改 `LitemallOrderBizModel.submit()` 接线 `pinTuanPrice`（actualPrice 减项层）。P24 秒杀若按其推荐抉择为独立 `flashSaleBuy` 路径则不改 submit()，与本计划无冲突；若 P24 抉择扩展 submit()，则须按 N=1→N=2 顺序执行并在本计划开工前重基线化 submit() 行引用。
 

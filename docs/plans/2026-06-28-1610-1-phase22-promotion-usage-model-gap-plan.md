@@ -3,7 +3,7 @@
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
 > Mission: mall
-> Work Item: Phase 22 ORM-dependent successor — 关闭 P15/P22/P24 遗留的 maxPerUser model-gap
+> Work Item: Milestone 22 ORM-dependent successor — 关闭 P15/P22/P24 遗留的 maxPerUser model-gap
 > Source: `docs/backlog/enhanced-features-roadmap.md` §22；`2026-06-28-0340-1-phase22-marketing-management-backend-plan.md` → `Deferred But Adjudicated → maxPerUser model-gap`（7 项 deliverable）
 > Related: `2026-06-27-1742-1-phase15-full-discount-promotion-plan.md`（P15 满减 maxPerUser model-gap origin）、`2026-06-28-0125-1-phase24-flash-sale-plan.md`（P24 秒杀 maxPerUser model-gap origin）、`2026-06-28-0340-1-phase22-marketing-management-backend-plan.md`（P22 ORM-independent slice delivered，ORM slice 待本 successor）
 > Audit: required

@@ -3,7 +3,7 @@
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
 > Mission: mall
-> Work Item: Phase 30 多支付通道（支付宝 + 余额支付 + 收银台通道选择 + 通道配置管理）
+> Work Item: Milestone 30 多支付通道（支付宝 + 余额支付 + 收银台通道选择 + 通道配置管理）
 > Source: `docs/backlog/enhanced-features-roadmap.md` §30（Protected Area ask-first）；P29 钱包余额与充值 → `Deferred But Adjudicated`（余额支付收银台通道、退款异步通知）
 > Related: `docs/plans/2026-06-15-1500-phase14-wxpay-integration-plan.md`（微信支付集成基建）、`docs/plans/2026-06-28-1400-1-phase29-wallet-recharge-plan.md`（钱包 debitBalance 内部 API 已就绪）、`docs/plans/2026-06-16-1000-storefront-pay-flow-plan.md`（收银台前台 pay.page.yaml）
 > Audit: required

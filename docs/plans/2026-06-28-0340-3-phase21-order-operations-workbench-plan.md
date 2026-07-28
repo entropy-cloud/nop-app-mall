@@ -3,7 +3,7 @@
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
 > Mission: mall
-> Work Item: Phase 21 — 订单运营工作台（enhanced-features-roadmap.md P21）
+> Work Item: Milestone 21 — 订单运营工作台（enhanced-features-roadmap.md P21）
 > Source: `docs/backlog/enhanced-features-roadmap.md` §21（订单运营工作台交付范围）
 > Related: `2026-06-27-1742-3-phase16-order-item-aftersale-plan.md`（P16 的「退货入库/物流回寄」follow-up 明确要求**开 successor 计划**，本计划不纳入——见 Non-Goals）
 > Audit: required

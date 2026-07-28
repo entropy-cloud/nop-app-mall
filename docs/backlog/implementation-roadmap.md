@@ -7,15 +7,15 @@
 
 本文是设计到代码实现的全局状态索引。
 
-**核心用途：** AI 读完本文后即可知道哪些能力尚未实现、哪些已有计划、哪些已经完成，无需重新遍历所有项目文档和代码。
+**核心用途：** AI 读完本文后即可知道哪些能力尚未实现、哪些已就绪、哪些已经完成，无需重新遍历所有项目文档和代码。
 
-本文不包含具体实现细节。每个 `planned` 状态的阶段由对应 execution plan 负责。
+本文不包含具体实现细节。各工作项的实施细节见其交付物（可从交付物反查）。
 
-## Phase Status
+## Work Item Status
 
-> **这是唯一的动态状态区域。更新状态只改这里，不改 Phase Details 中的状态行。**
+> **这是唯一的动态状态区域。更新状态只改这里，不改 Work Item Details 中的状态行。**
 
-- 1. 用户注册登录: `done`（Phase 1 deferred successor「验证码过期记录的定期清理」已闭环：`docs/plans/2026-06-29-2330-3-reset-code-periodic-cleanup-plan.md` done — `cleanup-expired-reset-codes` 每日 job（`MallJobInvoker.cleanupExpiredResetCodes()` → `LitemallResetCodeBizModel.cleanupExpiredResetCodes`）逻辑删除超过保留期 `mall_reset_code_retention_days` 缺省 7 天的验证码记录，覆盖惰性清理未触及的累积记录；521 测试全绿）
+- 1. 用户注册登录: `done`
 - 2. 商品目录管理: `done`
 - 3. 地址管理: `done`
 - 4. 购物车: `done`
@@ -27,17 +27,17 @@
 - 8. 优惠券体系: `done`
 - 9. 团购: `done`
 - 10. 内容营销与反馈: `done`
-- 11. 系统运营与定时任务: `done`（nop-job-local 调度装配已引入，5 个定时任务自动执行）
+- 11. 系统运营与定时任务: `done`
 - 12. 通知系统: `done`
-- 13. 报表与统计: `done`（AMIS chart 看板 + 3 统计 API + SQL 数据集；5 大主题域 xlsx/pdf 导出全覆盖：funnel/product/order 计划 `2026-06-28-2352-1` + user[多 sheet]/coupon 计划 `2026-06-29-0119-1`）
+- 13. 报表与统计: `done`
 - 14. 微信支付集成: `done`
 
 ## Status Values
 
 | Status | 含义 |
 |--------|------|
-| `todo` | 尚未开始，无对应 plan |
-| `planned` | 已有对应 execution plan |
+| `todo` | 未开始 |
+| `ready` | 已通过草案审查，排队待实施 |
 | `done` | 已完成并通过 closure audit |
 
 ## Nop Platform Reuse
@@ -51,12 +51,12 @@
 | 系统配置（全局 key-value 变量） | `nop-sys` | `NopSysVariable`；已引入依赖 |
 | 字典管理 | `nop-sys` | `NopSysDict` + `NopSysDictOption`；已引入依赖 |
 | 通知模板 | `nop-sys` | `NopSysNoticeTemplate`；已引入依赖 |
-| 定时任务调度 | `nop-job-local` | CRON/fixed-rate/fixed-delay 调度引擎；已引入依赖（Phase 11 done） |
-| 报表引擎 | `nop-report` | 报表定义/数据集/数据源/权限/导出；**已引入依赖**（nop-report-core + nop-report-pdf，Phase 13 L381/L383 补全：IReportEngine + `.xpt.xml` 模板导出，计划 `2026-06-28-2352-1`） |
+| 定时任务调度 | `nop-job-local` | CRON/fixed-rate/fixed-delay 调度引擎；已引入依赖（work item 11 done） |
+| 报表引擎 | `nop-report` | 报表定义/数据集/数据源/权限/导出；**已引入依赖**（nop-report-core + nop-report-pdf，work item 13 L381/L383 补全：IReportEngine + `.xpt.xml` 模板导出） |
 | SMS/Email 通道 | `nop-integration` | `ISmsSender` / `IEmailSender` 接口 + 多供应商实现；**未引入依赖** |
 | 文件存储 | `nop-integration-file-*` | 本地/OSS/SFTP 后端；**未引入依赖** |
 
-**对 roadmap 的影响：** 登录/登出/token 刷新/密码哈希等基础认证能力由平台提供，Phase 1 仅需 Delta 定制商城注册流程和 UI。系统配置存储由 `NopSysVariable` 提供，Phase 11 仅需配置消费逻辑。定时任务引擎由 `nop-job` 提供，Phase 11 仅需编写业务定时方法。报表引擎由 `nop-report` 提供，Phase 13 仅需定义数据集和模板。
+**对 roadmap 的影响：** 登录/登出/token 刷新/密码哈希等基础认证能力由平台提供，work item 1 仅需 Delta 定制商城注册流程和 UI。系统配置存储由 `NopSysVariable` 提供，work item 11 仅需配置消费逻辑。定时任务引擎由 `nop-job` 提供，work item 11 仅需编写业务定时方法。报表引擎由 `nop-report` 提供，work item 13 仅需定义数据集和模板。
 
 ## Current Baseline
 
@@ -70,49 +70,49 @@
 - Admin 后台管理页面（订单/商品/售后/团购/优惠券/广告/专题/反馈等实体管理 + 业务按钮）
 - Delta 定制（app-mall-delta：注册 signUp、密码重置、注册赠券、profile 管理）
 
-**Phase 11/13 partial 说明：**
-- Phase 11：系统配置/日志/公告/文件已交付；`nop-job-local` 调度引擎已引入（5 个定时任务自动执行：cancelExpiredOrders/confirmExpiredOrders/expireCoupons/expireGroupons/commentWindowExpire）
-- Phase 13：3 个统计 API（getOrderStatistics/getGoodsSalesRanking/getUserStatistics）+ SQL 数据集已交付；后台统计看板由 AMIS chart 交付（P18 增强）；`nop-report` 引擎已引入（nop-report-core + nop-report-pdf，计划 `2026-06-28-2352-1`）——`IReportEngine` + `.xpt.xml` 模板提供商品导出与 funnel/product/order 报表的 xlsx/pdf 模板化导出（CSV 兜底保留）
+**work item 11/13 partial 说明：**
+- work item 11：系统配置/日志/公告/文件已交付；`nop-job-local` 调度引擎已引入（5 个定时任务自动执行：cancelExpiredOrders/confirmExpiredOrders/expireCoupons/expireGroupons/commentWindowExpire）
+- work item 13：3 个统计 API（getOrderStatistics/getGoodsSalesRanking/getUserStatistics）+ SQL 数据集已交付；后台统计看板由 AMIS chart 交付（P18 增强）；`nop-report` 引擎已引入（nop-report-core + nop-report-pdf）——`IReportEngine` + `.xpt.xml` 模板提供商品导出与 funnel/product/order 报表的 xlsx/pdf 模板化导出（CSV 兜底保留）
 
 ---
 
-## Phases
+## Milestones
 
-### First Commercial Loop（Phase 1 → 5c + 6）
+### Milestone — First Commercial Loop（work items 1 → 5c + 6）
 
 商业基线（`commercial-baseline.md`）定义的第一个完整闭环。
 
-| # | Phase | Owner Doc | 依赖 | Platform Reuse |
+| # | Work Item | Owner Doc | 依赖 | Platform Reuse |
 |---|-------|-----------|------|----------------|
 | 1 | 用户注册登录 | `user-and-address.md` | 无 | nop-auth: 登录/登出/token/密码哈希/用户CRUD/RBAC；仅需 Delta 定制注册 + UI |
-| 2 | 商品目录管理 | `product-catalog.md` | Phase 1（弱依赖；前台浏览公开） | — |
-| 3 | 地址管理 | `user-and-address.md` | Phase 1 | — |
-| 4 | 购物车 | `order-and-cart.md` | Phase 1 + Phase 2 | — |
-| 5 | 订单核心流程 | `order-and-cart.md` | Phase 3 + Phase 4 | — |
-| 5b | 支付集成 | `order-and-cart.md` | Phase 5 | — |
-| 5c | 退款与售后 | `order-and-cart.md` | Phase 5b | — |
-| 6 | 搜索与发现 | `product-catalog.md` | Phase 2（可与 3-5 并行） | — |
+| 2 | 商品目录管理 | `product-catalog.md` | work item 1（弱依赖；前台浏览公开） | — |
+| 3 | 地址管理 | `user-and-address.md` | work item 1 | — |
+| 4 | 购物车 | `order-and-cart.md` | work item 1 + work item 2 | — |
+| 5 | 订单核心流程 | `order-and-cart.md` | work item 3 + work item 4 | — |
+| 5b | 支付集成 | `order-and-cart.md` | work item 5 | — |
+| 5c | 退款与售后 | `order-and-cart.md` | work item 5b | — |
+| 6 | 搜索与发现 | `product-catalog.md` | work item 2（可与 3-5 并行） | — |
 
-### Extended Capabilities
+### Milestone — Extended Capabilities（work items 7-14）
 
-| # | Phase | Owner Doc | 依赖 | Platform Reuse |
+| # | Work Item | Owner Doc | 依赖 | Platform Reuse |
 |---|-------|-----------|------|----------------|
-| 7 | 互动（收藏/足迹/评论） | `marketing-and-promotions.md` | Phase 2（收藏/足迹）；Phase 5（评论） | — |
-| 8 | 优惠券体系 | `marketing-and-promotions.md` | Phase 5b | — |
-| 9 | 团购 | `marketing-and-promotions.md` | Phase 5 + Phase 5b | — |
-| 10 | 内容营销与反馈 | `marketing-and-promotions.md` | Phase 2 | — |
-| 11 | 系统运营与定时任务 | `system-configuration.md` | Phase 5；Phase 8/9（可选延后） | nop-sys NopSysVariable; nop-job-local（已引入）; nop-integration-file-*（需引入） |
-| 12 | 通知系统 | `system-configuration.md` | Phase 5b + Phase 5c | nop-integration ISmsSender/IEmailSender（需引入）; nop-sys NopSysNoticeTemplate |
-| 13 | 报表与统计 | `system-configuration.md` | Phase 5 + Phase 8/9 | nop-report（已引入：core+pdf + `.xpt.xml` 模板）；SQL 数据集已交付 |
-| 14 | 微信支付集成 | `system-baseline.md` | Phase 5b | Protected Area (ask-first) |
+| 7 | 互动（收藏/足迹/评论） | `marketing-and-promotions.md` | work item 2（收藏/足迹）；work item 5（评论） | — |
+| 8 | 优惠券体系 | `marketing-and-promotions.md` | work item 5b | — |
+| 9 | 团购 | `marketing-and-promotions.md` | work item 5 + work item 5b | — |
+| 10 | 内容营销与反馈 | `marketing-and-promotions.md` | work item 2 | — |
+| 11 | 系统运营与定时任务 | `system-configuration.md` | work item 5；work item 8/9（可选延后） | nop-sys NopSysVariable; nop-job-local（已引入）; nop-integration-file-*（需引入） |
+| 12 | 通知系统 | `system-configuration.md` | work item 5b + work item 5c | nop-integration ISmsSender/IEmailSender（需引入）; nop-sys NopSysNoticeTemplate |
+| 13 | 报表与统计 | `system-configuration.md` | work item 5 + work item 8/9 | nop-report（已引入：core+pdf + `.xpt.xml` 模板）；SQL 数据集已交付 |
+| 14 | 微信支付集成 | `system-baseline.md` | work item 5b | Protected Area (ask-first) |
 
 ---
 
-## Phase Details
+## Work Item Details
 
 ### 1. 用户注册登录
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 商城用户可通过用户名/密码注册和登录，查看/更新个人资料，修改密码。
 
@@ -137,7 +137,7 @@
 
 ### 2. 商品目录管理
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 管理员管理分类/品牌/商品（含 SKU/规格/属性）；用户按分类和品牌浏览已上架商品。
 
@@ -151,13 +151,13 @@
 - 后台管理页面定制
 - 单元测试
 
-**不在范围内：** 搜索（Phase 6）、收藏/足迹（Phase 7）
+**不在范围内：** 搜索（work item 6）、收藏/足迹（work item 7）
 
 **模块：** app-mall-service、app-mall-web
 
 ### 3. 地址管理
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 登录用户管理收货地址，支持默认地址切换和数量限制。
 
@@ -173,7 +173,7 @@
 
 ### 4. 购物车
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 登录用户加入购物车、管理购物车行、预览结算。
 
@@ -187,13 +187,13 @@
 - 前台购物车页面
 - 单元测试
 
-**不在范围内：** 优惠券计算（Phase 8）、团购价格（Phase 9）、运费（Phase 5）
+**不在范围内：** 优惠券计算（work item 8）、团购价格（work item 9）、运费（work item 5）
 
 **模块：** app-mall-service、app-mall-web
 
 ### 5. 订单核心流程
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 用户从购物车提交订单，管理员发货；覆盖订单状态机主线。
 
@@ -203,19 +203,19 @@
 - 用户取消待支付订单
 - 管理员发货（记录承运信息/运单号）
 - 用户确认收货
-- 运费计算（读取 NopSysVariable 配置；Phase 11 之前使用 seeded 默认值）
-- 价格构成：orderPrice = goodsPrice + freightPrice - couponPrice；couponPrice/grouponPrice/integralPrice 本阶段默认为零
+- 运费计算（读取 NopSysVariable 配置；work item 11 之前使用 seeded 默认值）
+- 价格构成：orderPrice = goodsPrice + freightPrice - couponPrice；couponPrice/grouponPrice/integralPrice 本里程碑默认为零
 - 购物车行清除
 - 后台订单管理页面 + 前台订单列表/详情
 - 单元测试
 
-**不在范围内：** 支付（Phase 5b）、退款/售后（Phase 5c）、自动任务（Phase 11）、优惠券（Phase 8）、团购（Phase 9）
+**不在范围内：** 支付（work item 5b）、退款/售后（work item 5c）、自动任务（work item 11）、优惠券（work item 8）、团购（work item 9）
 
 **模块：** app-mall-service、app-mall-web、app-mall-api
 
 ### 5b. 支付集成
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 订单支付确认推进到已支付；包含模拟支付用于开发/测试。
 
@@ -225,13 +225,13 @@
 - 零金额订单直接视为已支付
 - 集成测试
 
-**不在范围内：** 微信支付（Phase 14，Protected Area ask-first）
+**不在范围内：** 微信支付（work item 14，Protected Area ask-first）
 
 **模块：** app-mall-service、app-mall-api
 
 ### 5c. 退款与售后
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 已支付未发货订单退款；已收货订单售后申请和审核。
 
@@ -250,7 +250,7 @@
 
 ### 6. 搜索与发现
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 用户按关键字搜索商品，支持分类/品牌过滤和排序。
 
@@ -266,12 +266,12 @@
 
 ### 7. 互动（收藏/足迹/评论）
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 用户收藏商品、记录足迹、评价已收货订单商品。
 
 **交付范围：**
-- 收藏商品（专题收藏随 Phase 10 补充）
+- 收藏商品（专题收藏随 work item 10 补充）
 - 收藏状态查询
 - 浏览足迹（记录/查看/清空）
 - 评价提交（已收货订单商品，一商品一次，时间窗口）
@@ -284,7 +284,7 @@
 
 ### 8. 优惠券体系
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 管理员管理优惠券；用户领取/兑换/在结算时使用。
 
@@ -301,7 +301,7 @@
 
 ### 9. 团购
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 管理员创建团购规则；用户开团/参团；团购成功影响价格。
 
@@ -318,7 +318,7 @@
 
 ### 10. 内容营销与反馈
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 管理员管理专题/广告/FAQ；用户浏览和提交反馈。
 
@@ -328,14 +328,14 @@
 - FAQ 管理
 - 反馈提交与处理
 - 前台页面 + 后台管理页面
-- 补充专题收藏（Phase 7 扩展）
+- 补充专题收藏（work item 7 扩展）
 - 单元测试
 
 **模块：** app-mall-service、app-mall-web
 
 ### 11. 系统运营与定时任务
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 系统配置可管理；定时任务自动执行超时处理；文件存储可用；公告可管理。
 
@@ -345,8 +345,8 @@
 - 引入 nop-job 依赖，编写 5 个定时任务：
   - 自动取消超时未支付订单
   - 自动确认超时未收货订单
-  - 优惠券过期（依赖 Phase 8，可延后集成）
-  - 团购过期（依赖 Phase 9，可延后集成）
+  - 优惠券过期（依赖 work item 8，可延后集成）
+  - 团购过期（依赖 work item 9，可延后集成）
   - 评价窗口过期
 - 文件存储（评估 LitemallStorage vs nop-integration-file-*）
 - 公告管理（LitemallNotice + LitemallNoticeAdmin）
@@ -357,7 +357,7 @@
 
 ### 12. 通知系统
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 业务事件触发通知投递。
 
@@ -373,14 +373,14 @@
 
 ### 13. 报表与统计
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 后台查看订单/商品/用户/运营统计。
 
 **交付范围：**
-- 引入 nop-report 依赖 ✅（nop-report-core + nop-report-pdf，计划 `2026-06-28-2352-1`）
+- 引入 nop-report 依赖 ✅（nop-report-core + nop-report-pdf）
 - 定义数据集（SQL）：订单统计、商品统计、用户统计
-- 创建报表模板 ✅（`_vfs/nop/main/report/*.xpt.xml`：goods-export/sales-funnel/product-analysis/order-analysis，计划 `2026-06-28-2352-1`；user-analysis[多 sheet]/coupon-analysis，计划 `2026-06-29-0119-1`）
+- 创建报表模板 ✅（`_vfs/nop/main/report/*.xpt.xml`：goods-export/sales-funnel/product-analysis/order-analysis；user-analysis[多 sheet]/coupon-analysis）
 - 后台统计看板
 - 单元测试
 
@@ -388,7 +388,7 @@
 
 ### 14. 微信支付集成
 
-> Status: see Phase Status above
+> Status: see Work Item Status above
 
 **目标：** 接入微信支付替代模拟支付。
 
@@ -460,7 +460,7 @@ graph TD
 
 32 个活跃 ORM 实体（4 个已消除：LitemallUser/Admin/Role/Permission/UserRole 由 nop-auth 覆盖）：
 
-| 实体 | Phase | 备注 |
+| 实体 | Work Item | 备注 |
 |------|-------|------|
 | LitemallAddress | 3 | |
 | LitemallRegion | 3 | SQL seed |
@@ -500,8 +500,8 @@ graph TD
 |--------|------|
 | 错误处理 | NopException + ErrorCode |
 | 权限控制 | 后台管理员认证，用户操作用户认证，前台浏览公开 |
-| 测试 | 每阶段核心路径单元测试，遵循 Nop 测试模式 |
-| Owner Doc 同步 | 阶段完成时更新相关 design/architecture 文档 |
+| 测试 | 每里程碑核心路径单元测试，遵循 Nop 测试模式 |
+| Owner Doc 同步 | 里程碑完成时更新相关 design/architecture 文档 |
 | Dev Log | 每次实现后更新 docs/logs/ |
 | View 定制化 | 默认 view → 业务定制 view |
 | XMeta 定制化 | BizModel 方法对应的 xmeta 定义 |
@@ -509,7 +509,7 @@ graph TD
 
 ## Rule
 
-- 本文档是状态索引和粗粒度划分，不是 execution plan
-- 每个 `planned`/`in-progress` 阶段由对应 execution plan 负责细节
+- 本文档是状态索引和粗粒度划分，不是实施规格
+- 工作项状态变更只更新顶部 Work Item Status 块；里程碑不带状态
 - 持久化模型以 `model/*.orm.xml` 为准
-- 阶段状态变更只需更新 Phase Status 列表（本文档顶部）
+- 工作项状态变更只需更新 Work Item Status 列表（本文档顶部）

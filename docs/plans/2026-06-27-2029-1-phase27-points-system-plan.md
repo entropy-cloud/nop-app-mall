@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-27
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 27；`docs/design/wallet-and-assets.md`、`docs/design/marketing-and-promotions.md`、`docs/design/order-and-cart.md`
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 27；`docs/design/wallet-and-assets.md`、`docs/design/marketing-and-promotions.md`、`docs/design/order-and-cart.md`
 > Related: `docs/plans/2026-06-27-1742-2-phase26-member-level-system-plan.md`（前置 P26 已 done，解除本计划阻塞）；下游 P28 签到复用本计划 earn API（强依赖）；P33 评价结构化其**核心**（结构化评价 pros/cons/semantic_rating）依赖 Phase 7，仅「评价得积分子特性」复用本计划 earn API（roadmap 依赖表 P33→Phase7，mermaid 的 P27→P33 边仅反映 earn-API 复用，非硬阻塞——roadmap 此处表/图自相矛盾，以依赖表为准）
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 27（积分体系）
+> Work Item: enhanced-roadmap Milestone 27（积分体系）
 
 > **执行顺序：** 本计划为 2026-06-27-2029 批次第 1 顺位（N=1）。P27 解除 P28 签到的强阻塞（签到得积分复用积分账户 earn API）；P33 评价结构化的「评价得积分子特性」亦复用 earn API（其核心依赖 Phase 7）。优先级最高。本计划与 P23（N=2）均改 `LitemallOrderBizModel.submit()` 价格构成但作用层不同（积分抵扣在 actualPrice 减项层，限时折扣在 goodsPrice/orderPrice 层），须协调 price-formula 接线（见 Non-Goals 与 Phase 3）。
 

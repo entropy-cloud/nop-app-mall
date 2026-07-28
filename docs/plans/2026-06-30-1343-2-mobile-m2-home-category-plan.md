@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-30
-> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Phase 2；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（首页 feed 节奏、运营打标三楼层、搜索历史模式）
+> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Milestone 2；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（首页 feed 节奏、运营打标三楼层、搜索历史模式）
 > Related: 前置 `2026-06-30-1343-1-mobile-m1-scaffold-infra-plan.md`（M1 必须先完成）；后续 `2026-06-30-1343-3-mobile-m3-product-detail-cart-plan.md`（M3 消费本计划商品列表入口）
 > Audit: required
 

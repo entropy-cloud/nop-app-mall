@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-18
-> Source: `docs/backlog/implementation-roadmap.md`（Phase 11/13 = partial）、Plan 3 Deferred `Phase 11/13 功能完整补全`
+> Source: `docs/backlog/implementation-roadmap.md`（Milestone 11/13 = partial）、Plan 3 Deferred `Milestone 11/13 功能完整补全`
 > Related: `docs/plans/2026-06-13-next-phase-plan.md`（Phase 11 原交付——手动入口）、`docs/plans/2026-06-13-next-phase-notification-report-wxpay-plan.md`（Phase 13 原交付——SQL 数据集）
 > Audit: required
 

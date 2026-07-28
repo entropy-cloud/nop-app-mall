@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-27
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 23；`docs/design/marketing-and-promotions.md`、`docs/design/product-catalog.md`、`docs/design/order-and-cart.md`
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 23；`docs/design/marketing-and-promotions.md`、`docs/design/product-catalog.md`、`docs/design/order-and-cart.md`
 > Related: `docs/plans/2026-06-27-1742-1-phase15-full-discount-promotion-plan.md`（P15 满减已 done，遗留 promotionPrice 槽位 + 限时折扣共存问题交本计划裁决）；`docs/plans/2026-06-27-2029-1-phase27-points-system-plan.md`（同批次 N=1，价格层位不同）；下游贡献 P22 营销活动管理后台
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 23（限时折扣）
+> Work Item: enhanced-roadmap Milestone 23（限时折扣）
 
 > **执行顺序：** 本计划为 2026-06-27-2029 批次第 2 顺位（N=2）。P27（N=1）优先（解除更多下游阻塞）。本计划与 P27 均改 `LitemallOrderBizModel.submit()` 价格构成，但作用层不同（限时折扣在 goodsPrice 汇总层/商品单价层，积分抵扣在 actualPrice 减项层），须协调 price-formula 接线（见 Non-Goals 与 Phase 2）。本计划裁决 P15 遗留的「限时折扣与满减 promotionPrice 槽位共存」问题。
 

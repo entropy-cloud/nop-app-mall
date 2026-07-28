@@ -2,7 +2,7 @@
 
 > Plan Status: completed (Phase 12/13 done; Phase 14 微信支付 skipped per user decision, remains planned)
 > Last Reviewed: 2026-06-13
-> Source: `docs/backlog/implementation-roadmap.md` Phase 12, Phase 13, Phase 14
+> Source: `docs/backlog/implementation-roadmap.md` Milestone 12, Milestone 13, Milestone 14
 > Related: `docs/plans/2026-06-13-next-phase-plan.md` (completed, Phase 9/11), `docs/plans/2026-06-12-phase-7-10-interactive-coupon-content-plan.md` (completed, Phase 7/8/10)
 > Audit: required
 

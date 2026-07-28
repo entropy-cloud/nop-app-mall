@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-27
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 26；`docs/design/user-and-address.md`、`docs/design/order-and-cart.md`
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 26；`docs/design/user-and-address.md`、`docs/design/order-and-cart.md`
 > Related: `docs/plans/2026-06-27-1742-1-phase15-full-discount-promotion-plan.md`（同为价格构成变更，需协调 price-formula）；下游 P27 积分体系依赖本计划
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 26（会员等级体系）
+> Work Item: enhanced-roadmap Milestone 26（会员等级体系）
 
 > **执行顺序：** 本计划为 2026-06-27-1742 批次第 2 顺位（N=2）。P15（N=1）与本计划均改 `LitemallOrderBizModel.submit()` 价格构成，须协调 price-formula 接线（见 Non-Goals 与 Phase 3）。本计划完成后解除 P27（积分体系）阻塞。
 

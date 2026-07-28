@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-13
-> Source: `docs/backlog/implementation-roadmap.md` Phase 9, Phase 11
+> Source: `docs/backlog/implementation-roadmap.md` Milestone 9, Milestone 11
 > Related: `docs/plans/2026-06-12-phase-7-10-interactive-coupon-content-plan.md` (Phase 10 测试缺口)
 > Audit: required
 

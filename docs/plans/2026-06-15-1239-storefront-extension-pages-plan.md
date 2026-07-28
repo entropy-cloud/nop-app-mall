@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-15
-> Source: `docs/backlog/implementation-roadmap.md`（Phase 1-13 done，Phase 14 blocked），`docs/plans/2026-06-13-storefront-and-techdebt-next-step-plan.md` Deferred 区（前台扩展功能页面延后至核心前台上线后补充）
+> Source: `docs/backlog/implementation-roadmap.md`（Milestone 1-13 done，Milestone 14 blocked），`docs/plans/2026-06-13-storefront-and-techdebt-next-step-plan.md` Deferred 区（前台扩展功能页面延后至核心前台上线后补充）
 > Related: `docs/plans/2026-06-13-storefront-and-techdebt-next-step-plan.md`（done，核心购物流程 + 用户中心 11 页已完成）
 > Audit: required
 

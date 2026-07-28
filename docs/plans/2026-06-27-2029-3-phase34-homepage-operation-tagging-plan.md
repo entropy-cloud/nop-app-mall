@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-27
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 34；`docs/design/product-catalog.md`
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 34；`docs/design/product-catalog.md`
 > Related: 无强依赖（独立轻量增强）；同批次 `2026-06-27-2029-1`（P27）、`2026-06-27-2029-2`（P23）
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 34（首页运营打标）
+> Work Item: enhanced-roadmap Milestone 34（首页运营打标）
 
 > **执行顺序：** 本计划为 2026-06-27-2029 批次第 3 顺位（N=3）。P27/P23 优先（解除下游阻塞），本计划为独立轻量运营增强，不阻塞也不依赖其他 phase，作为本批次收尾的干净交付。本计划**不触及** `LitemallOrderBizModel.submit()` 价格构成（标记位与促销活动互不干扰，见设计），与 P27/P23 无价格接线交叉。
 

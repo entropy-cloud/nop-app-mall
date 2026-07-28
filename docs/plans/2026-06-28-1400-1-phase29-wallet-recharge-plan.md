@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 29；`docs/design/wallet-and-assets.md`
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 29；`docs/design/wallet-and-assets.md`
 > Related: `docs/plans/2026-06-27-2029-1-phase27-points-system-plan.md`（积分账户同为 account+flow 模式，本计划复用其模式）
 > Audit: required
 

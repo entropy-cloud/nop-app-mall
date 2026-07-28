@@ -3,7 +3,7 @@
 > Plan Status: completed (ORM-independent scope delivered + tested + closure-audited; ORM-dependent scope deferred per Protected Area ask-first degradation path — see `Deferred But Adjudicated`)
 > Last Reviewed: 2026-06-28
 > Mission: mall
-> Work Item: Phase 22 — 营销活动管理后台（enhanced-features-roadmap.md P22）
+> Work Item: Milestone 22 — 营销活动管理后台（enhanced-features-roadmap.md P22）
 > Source: `docs/backlog/enhanced-features-roadmap.md` §22；P15/P23/P24/P25/P32 完成计划的 Deferred 项
 > Related: `2026-06-27-1742-1-phase15-full-discount-promotion-plan.md`、`2026-06-27-2029-2-phase23-time-discount-plan.md`、`2026-06-28-0125-1-phase24-flash-sale-plan.md`、`2026-06-28-0125-2-phase25-pin-tuan-plan.md`、`2026-06-27-2321-3-phase32-coupon-center-plan.md`
 > Audit: required

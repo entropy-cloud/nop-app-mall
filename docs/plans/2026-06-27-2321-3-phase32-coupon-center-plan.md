@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 32；`docs/design/marketing-and-promotions.md`（优惠券章节）
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 32；`docs/design/marketing-and-promotions.md`（优惠券章节）
 > Related: `docs/plans/2026-06-27-1742-2-phase26-member-level-system-plan.md`（P26 done，本计划交付「领券入口」+「DIY 投放配置」后可解除 P26 deferred「专属券权益」对 P32 的依赖）；`docs/plans/2026-06-27-2321-1-phase28-check-in-plan.md`、`2026-06-27-2321-2-phase33-structured-comment-plan.md`（同批次）
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 32（优惠券体系增强）
+> Work Item: enhanced-roadmap Milestone 32（优惠券体系增强）
 
 > **执行顺序：** 本计划为 2026-06-27-2321 批次第 3 顺位（N=3）。独立无跨计划依赖；领券中心已交付（见 Baseline），剩余两交付项（商品详情领券入口 + DIY 投放配置）范围较小，列收尾位。
 

@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-13
-> Source: `docs/backlog/implementation-roadmap.md` Phase 7, Phase 8, Phase 10
+> Source: `docs/backlog/implementation-roadmap.md` Milestone 7, Milestone 8, Milestone 10
 > Related: `docs/plans/2026-06-12-next-execution-slice-plan.md` (completed, Phase 1/2/3/6)
 > Audit: required
 

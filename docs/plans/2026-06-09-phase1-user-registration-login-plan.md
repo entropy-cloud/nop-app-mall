@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-15 (closure)
-> Source: `docs/requirements/commercial-baseline.md`, `docs/backlog/implementation-roadmap.md` Phase 1
+> Source: `docs/requirements/commercial-baseline.md`, `docs/backlog/implementation-roadmap.md` Milestone 1
 > Related: `docs/design/user-and-address.md`（单实体架构决策）
 > Audit: required
 

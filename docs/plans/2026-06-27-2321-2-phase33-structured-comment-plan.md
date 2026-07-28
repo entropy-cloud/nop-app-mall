@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 33；`docs/design/product-catalog.md`（结构化评价章节 line 179-199）、`docs/design/marketing-and-promotions.md`（评价得积分交接 line 124）
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 33；`docs/design/product-catalog.md`（结构化评价章节 line 179-199）、`docs/design/marketing-and-promotions.md`（评价得积分交接 line 124）
 > Related: `docs/plans/2026-06-27-2029-1-phase27-points-system-plan.md`（P27 done，本计划闭合 P27 deferred 复合残留「签到/评价/分享得积分触发」中的**评价子项**；分享不在基线，复合残留整体待分享 disposition 后方完全闭合）；`docs/plans/2026-06-27-2321-1-phase28-check-in-plan.md`（同批次，闭合该复合残留的签到子项）
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 33（商品评价结构化）
+> Work Item: enhanced-roadmap Milestone 33（商品评价结构化）
 
 > **执行顺序：** 本计划为 2026-06-27-2321 批次第 2 顺位（N=2）。P28（N=1）先行；本计划独立无跨计划依赖，列 N=2 因结构化字段已预置、闭合 P27 评价触发残留。
 

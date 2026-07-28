@@ -3,7 +3,7 @@
 > Plan Status: completed
 > Last Reviewed: 2026-06-28
 > Mission: mall
-> Work Item: Phase 20 — 用户运营工作台（enhanced-features-roadmap.md P20）
+> Work Item: Milestone 20 — 用户运营工作台（enhanced-features-roadmap.md P20）
 > Source: `docs/backlog/enhanced-features-roadmap.md` §20；P26/P32 完成计划的 Deferred 项（会员权益发放循环引用，仅 P20 可作为 joint successor 闭合）
 > Related: `2026-06-27-1742-2-phase26-member-level-system-plan.md`、`2026-06-27-2029-1-phase27-points-system-plan.md`、`2026-06-27-2321-3-phase32-coupon-center-plan.md`
 > Audit: required

@@ -2,7 +2,7 @@
 
 > Plan Status: draft
 > Last Reviewed: 2026-06-30
-> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Phase 4；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（结算页结构、订单 Tab 维度）
+> Source: `docs/backlog/mobile-frontend-roadmap.md` Mobile Milestone 4；`docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`（结算页结构、订单 Tab 维度）
 > Related: 前置 `2026-06-30-1343-1-mobile-m1-scaffold-infra-plan.md`（M1）+ `2026-06-30-1343-2-mobile-m2-home-category-plan.md`（M2）+ `2026-06-30-1343-3-mobile-m3-product-detail-cart-plan.md`（M3，购物车结算入口已就位、目标页 `#/page/checkout` 当前为 Placeholder）；后续 `2026-06-30-1900-2-mobile-m5-payment-aftersale-plan.md`（M5，支付收银台消费本计划 submit 产出的 CREATED 订单）、`2026-06-30-1900-3-mobile-m6-profile-interaction-plan.md`（M6，个人中心订单聚合入口消费本计划订单列表）
 > Audit: required
 

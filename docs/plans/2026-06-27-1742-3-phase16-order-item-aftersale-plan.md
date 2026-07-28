@@ -2,11 +2,11 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-27
-> Source: `docs/backlog/enhanced-features-roadmap.md` Phase 16；`docs/design/order-and-cart.md`（退款与售后章节）
+> Source: `docs/backlog/enhanced-features-roadmap.md` Milestone 16；`docs/design/order-and-cart.md`（退款与售后章节）
 > Related: `docs/plans/2026-06-27-1742-1-phase15-full-discount-promotion-plan.md`、`docs/plans/2026-06-27-1742-2-phase26-member-level-system-plan.md`（同批次）
 > Audit: required
 > Mission: mall
-> Work Item: enhanced-roadmap Phase 16（订单项级售后增强）
+> Work Item: enhanced-roadmap Milestone 16（订单项级售后增强）
 
 > **执行顺序：** 本计划为 2026-06-27-1742 批次第 3 顺位（N=3）。P15（N=1）、P26（N=2）优先（解除更多下游阻塞）。本 phase 不解除任何下游 roadmap 阻塞，但属 P0 主链路增强且模型部分就绪，作为本批次收尾的干净 P0 交付。
 

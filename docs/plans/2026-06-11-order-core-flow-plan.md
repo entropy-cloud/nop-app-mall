@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-11
-> Source: `docs/design/order-and-cart.md`, `docs/backlog/implementation-roadmap.md` Phase 4, 5, 5b, 5c
+> Source: `docs/design/order-and-cart.md`, `docs/backlog/implementation-roadmap.md` Milestone 4, 5, 5b, 5c
 > Related: Phase 1/2/3 (基础设施，非本计划范围)
 > Audit: required
 

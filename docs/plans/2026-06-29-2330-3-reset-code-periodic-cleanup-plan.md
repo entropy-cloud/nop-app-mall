@@ -4,7 +4,7 @@
 > Mission: mall
 > Work Item: reset-code-cleanup（关闭 deferred「验证码过期记录的定期清理」——触发条件已满足）
 > Last Reviewed: 2026-06-29
-> Source: `docs/plans/2026-06-13-reset-code-storage-plan.md:162` → `Deferred But Adjudicated → 验证码过期记录的定期清理`（Trigger: 当引入 nop-job 时——Phase 11 已引入 nop-job-local，触发条件已满足）
+> Source: `docs/plans/2026-06-13-reset-code-storage-plan.md:162` → `Deferred But Adjudicated → 验证码过期记录的定期清理`（Trigger: 当引入 nop-job 时——Milestone 11 已引入 nop-job-local，触发条件已满足）
 > Related: `docs/plans/2026-06-13-reset-code-storage-plan.md`（Reset code DB storage 改造，已 done）
 > Audit: required
 

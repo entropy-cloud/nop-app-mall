@@ -2,7 +2,7 @@
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-12
-> Source: `docs/backlog/implementation-roadmap.md` Phase 1 (收尾), Phase 2, Phase 3, Phase 6
+> Source: `docs/backlog/implementation-roadmap.md` Milestone 1 (收尾), Milestone 2, Milestone 3, Milestone 6
 > Related: `docs/plans/2026-06-09-phase1-user-registration-login-plan.md`, `docs/plans/2026-06-11-order-core-flow-plan.md`
 > Audit: required
 
