@@ -45,7 +45,8 @@
             <rowActions x:override="bounded-merge">
                 <action id="row-view-button"/>
                 <action id="ship-button" label="发货" level="success"
-                        visibleOn="${exchangeStatus === 0}">
+>
+                            <visibleOn>${exchangeStatus === 0}</visibleOn>
                     <dialog title="兑换订单发货">
                         <body>
                             <form>

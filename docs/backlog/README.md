@@ -16,7 +16,7 @@ The backlog is not a replacement for requirements, design owner docs, architectu
 | P1 | Design-to-code gap implementation | `docs/requirements/commercial-baseline.md` | `docs/design/*.md` | Roadmap: `docs/backlog/implementation-roadmap.md`; First Commercial Loop = Milestone 1-5c + 6; start with Milestone 1 |
 | P2 | Feature gap analysis | `docs/input/litemall-requirements.md` | `docs/design/feature-inventory.md` | Synthesize missing commercial capability gaps |
 | P3 | Enhanced features (backend + AMIS) | `docs/design/*.md` | `docs/design/*.md` | Roadmap: `docs/backlog/enhanced-features-roadmap.md`; Milestone 15-38 |
-| P4 | Mobile frontend (nop-chaos-flux) | `docs/design/*.md` | `docs/design/*.md` | Roadmap: `docs/backlog/mobile-frontend-roadmap.md`; M1-M9 |
+| P4 | Mobile frontend (nop-chaos-flux) | `docs/design/*.md` | `docs/design/*.md` | Roadmap: `docs/backlog/mobile-frontend-roadmap.md`; M1-M9. UX redesign: `docs/backlog/mobile-ux-redesign-roadmap.md`; R1-R6 (M4+ must follow its design system) |
 
 ## Selection Rule
 

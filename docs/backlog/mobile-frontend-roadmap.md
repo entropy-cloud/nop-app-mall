@@ -14,9 +14,9 @@
 
 > **状态更新只改这里，不改 Work Item Details 中的状态行。**
 
-- M1. 项目脚手架 & 基础设施: `done`
-- M2. 首页 & 分类导航: `done`
-- M3. 商品详情 & 购物车: `done`
+- M1. 项目脚手架 & 基础设施: `done`（代码 2026-07-04 自 flux 主仓删除，git 历史可恢复；由 mobile-ux-redesign-roadmap R3 恢复+重设计）
+- M2. 首页 & 分类导航: `done`（同上，由 mobile-ux-redesign-roadmap R3/R5 重设计）
+- M3. 商品详情 & 购物车: `done`（同上，由 mobile-ux-redesign-roadmap R4 重设计）
 - M4. 地址 & 订单: `todo`
 - M5. 支付 & 售后: `todo`
 - M6. 个人中心 & 互动: `todo`

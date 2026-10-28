@@ -136,12 +136,14 @@
                 <action id="row-detail-button" label="详情" level="link" icon="fa fa-eye"
                         actionType="link"
                         link="/mall/user-ops/user-detail?userId=${userId}"/>
-                <action id="row-ban-button" label="封禁" level="danger" visibleOn="${status == 1}">
+                <action id="row-ban-button" label="封禁" level="danger">
+                    <visibleOn>${status == 1}</visibleOn>
                     <dialog page="ban" title="封禁用户"/>
                 </action>
-                <action id="row-unban-button" label="解禁" level="success" visibleOn="${status == 0}">
+                <action id="row-unban-button" label="解禁" level="success">
+                    <visibleOn>${status == 0}</visibleOn>
                     <api url="@mutation:LitemallUserBlacklist__unbanUser?userId=$id"/>
-                    <confirm>确认解禁该用户？</confirm>
+                    <confirmText>确认解禁该用户？</confirmText>
                 </action>
                 <action id="row-set-level-button" label="调级">
                     <dialog page="setLevel" title="手工调级"/>
