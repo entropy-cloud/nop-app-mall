@@ -37,19 +37,12 @@
         </form>
 
         <!-- Recharge creation form: user selects amount (optionally from a package) and pays. -->
-        <form id="recharge" editMode="add" title="钱包充值">
+        <form id="recharge" title="钱包充值">
+            <objMeta>/app/mall/pages/LitemallRecharge/recharge.args.xmeta</objMeta>
             <layout>
                 amount[充值金额]
                 packageId[套餐ID]
             </layout>
-            <cells>
-                <cell id="amount">
-                    <placeholder>充值金额（选套餐时须匹配套餐金额）</placeholder>
-                </cell>
-                <cell id="packageId">
-                    <placeholder>可选：套餐ID（不填为自定义金额）</placeholder>
-                </cell>
-            </cells>
         </form>
     </forms>
 

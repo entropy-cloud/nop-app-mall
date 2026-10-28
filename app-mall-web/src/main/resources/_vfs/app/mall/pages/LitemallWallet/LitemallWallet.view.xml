@@ -32,20 +32,13 @@
         </form>
 
         <!-- Manual adjustment form: admin grants/deducts wallet balance for a user. -->
-        <form id="adjust" editMode="add" title="钱包调账">
+        <form id="adjust" title="钱包调账">
+            <objMeta>/app/mall/pages/LitemallWallet/adjust.args.xmeta</objMeta>
             <layout>
                 userId[用户ID]
                 amount[变动金额(正=入账,负=扣款)]
                 remark[备注]
             </layout>
-            <cells>
-                <cell id="userId">
-                    <placeholder>目标用户ID</placeholder>
-                </cell>
-                <cell id="amount">
-                    <placeholder>正数入账，负数扣款</placeholder>
-                </cell>
-            </cells>
         </form>
     </forms>
 

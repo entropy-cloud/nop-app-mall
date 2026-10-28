@@ -22,6 +22,12 @@
     </grids>
 
     <forms>
+        <form id="ship" title="兑换订单发货">
+            <objMeta>/app/mall/pages/LitemallPointsExchangeOrder/ship.args.xmeta</objMeta>
+            <layout>
+                shipCode[物流单号]
+            </layout>
+        </form>
         <form id="query">
             <layout>
                 userId exchangeStatus
@@ -47,14 +53,7 @@
                 <action id="ship-button" label="发货" level="success"
 >
                             <visibleOn>${exchangeStatus === 0}</visibleOn>
-                    <dialog title="兑换订单发货">
-                        <body>
-                            <form>
-                                <input-text name="shipCode" label="物流单号" required="true"
-                                            placeholder="请输入物流单号"/>
-                            </form>
-                        </body>
-                    </dialog>
+                    <dialog page="ship" title="兑换订单发货"/>
                     <api url="@mutation:LitemallPointsExchangeOrder__shipExchangeOrder">
                         <data>
                             <id>$id</id>
@@ -65,6 +64,14 @@
                 </action>
             </rowActions>
         </crud>
+        <simple name="ship" form="ship">
+            <api url="@mutation:LitemallPointsExchangeOrder__shipExchangeOrder">
+                <data>
+                    <id>$id</id>
+                    <shipCode>${shipCode}</shipCode>
+                </data>
+            </api>
+        </simple>
         <picker name="picker"/>
     </pages>
 </view>

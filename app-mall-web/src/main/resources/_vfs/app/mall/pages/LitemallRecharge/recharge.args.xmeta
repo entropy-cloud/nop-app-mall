@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<meta x:schema="/nop/schema/xmeta.xdef" xmlns:x="/nop/schema/xdsl.xdef"
+      xmlns:xpl="xpl" displayName="充值参数" xmlns:ui="ui">
+
+    <props>
+        <prop name="amount" displayName="充值金额" mandatory="true" insertable="true" updatable="true" queryable="false">
+            <schema type="java.math.BigDecimal"/>
+        </prop>
+        <prop name="packageId" displayName="套餐ID" insertable="true" updatable="true" queryable="false">
+            <schema type="java.lang.String"/>
+        </prop>
+    </props>
+</meta>

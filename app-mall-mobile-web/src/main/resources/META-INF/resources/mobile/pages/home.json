@@ -1,0 +1,106 @@
+{
+  "type": "page",
+  "title": "mall 优选",
+  "body": [
+    {
+      "type": "data-source",
+      "name": "ds_ads",
+      "action": "ajax",
+      "args": {
+        "url": "/r/LitemallAd__findPage",
+        "method": "post",
+        "json": { "page": 1, "pageSize": 5 }
+      },
+      "resultMapping": { "data": "${payload?.data?.items}" },
+      "initialData": [],
+      "silent": true
+    },
+    {
+      "type": "data-source",
+      "name": "ds_goods",
+      "action": "ajax",
+      "args": {
+        "url": "/r/LitemallGoods__frontListByFlags",
+        "method": "post",
+        "json": { "page": 1, "pageSize": 10 }
+      },
+      "resultMapping": { "data": "${payload?.data?.items}" },
+      "initialData": [],
+      "silent": true
+    },
+    {
+      "type": "pull-refresh",
+      "pullingText": "下拉刷新",
+      "loosingText": "释放立即刷新",
+      "loadingText": "加载中...",
+      "successText": "刷新成功",
+      "onRefresh": [
+        { "action": "refreshSource", "args": { "targetId": "ds_ads" } },
+        { "action": "refreshSource", "args": { "targetId": "ds_goods" } }
+      ],
+      "body": [
+        {
+          "type": "flex",
+          "direction": "column",
+          "gap": 10,
+          "className": "p-3 gap-3",
+          "body": [
+            {
+              "type": "text",
+              "text": "mall 优选",
+              "className": "text-xl font-bold"
+            },
+            {
+              "type": "loop",
+              "items": "${ds_ads?.data}",
+              "body": {
+                "type": "image",
+                "src": "${$slot.item.url}",
+                "alt": "${$slot.item.name}",
+                "className": "w-full h-36 rounded-xl object-cover"
+              }
+            },
+            {
+              "type": "text",
+              "text": "猜你喜欢",
+              "className": "text-lg font-semibold"
+            },
+            {
+              "type": "flex",
+              "wrap": "wrap",
+              "gap": 8,
+              "body": {
+                "type": "loop",
+                "items": "${ds_goods?.data}",
+                "body": {
+                  "type": "flex",
+                  "direction": "column",
+                  "gap": 6,
+                  "className": "w-[168px] rounded-xl overflow-hidden bg-white shadow-sm",
+                  "body": [
+                    {
+                      "type": "image",
+                      "src": "${$slot.item.picUrl}",
+                      "alt": "${$slot.item.name}",
+                      "className": "w-full h-[168px] object-cover"
+                    },
+                    {
+                      "type": "text",
+                      "text": "${$slot.item.name}",
+                      "className": "px-2 text-sm leading-5 line-clamp-2"
+                    },
+                    {
+                      "type": "text",
+                      "text": "'¥' + ${$slot.item.retailPrice}",
+                      "className": "px-2 pb-2 text-base font-bold text-[#ff5000]"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

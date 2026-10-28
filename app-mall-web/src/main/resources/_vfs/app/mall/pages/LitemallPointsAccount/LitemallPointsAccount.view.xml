@@ -42,8 +42,11 @@
                 <cell id="userId">
                     <placeholder>目标用户ID</placeholder>
                 </cell>
-                <cell id="amount">
+                <cell id="amount" custom="true">
                     <placeholder>正数增加积分，负数扣减积分</placeholder>
+                </cell>
+                <cell id="remark" custom="true">
+                    <placeholder>备注</placeholder>
                 </cell>
             </cells>
         </form>

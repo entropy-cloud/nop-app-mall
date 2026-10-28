@@ -1,0 +1,2 @@
+x:gen-extends: |
+    <web:GenPage view="LitemallPointsExchangeOrder.view.xml" page="ship" xpl:lib="/nop/web/xlib/web.xlib" />

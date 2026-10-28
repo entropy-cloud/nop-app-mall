@@ -24,6 +24,7 @@
         <module>app-mall-dao</module>
         <module>app-mall-service</module>
         <module>app-mall-web</module>
+        <module>app-mall-mobile-web</module>
         <module>app-mall-app</module>
         <module>app-mall-wx</module>
         <module>app-mall-delta</module>

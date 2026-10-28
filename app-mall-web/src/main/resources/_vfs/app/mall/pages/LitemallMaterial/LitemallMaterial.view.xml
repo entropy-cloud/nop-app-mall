@@ -10,7 +10,7 @@
                     <gen-control>
                         <wrapper>
                             <body>
-                                <img src="${url}" alt="${name}" style="max-width:80px;max-height:80px;object-fit:contain;"/>
+                                <img src="${'$'}{url}" alt="${'$'}{name}" style="max-width:80px;max-height:80px;object-fit:contain;"/>
                             </body>
                         </wrapper>
                     </gen-control>

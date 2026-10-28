@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<meta x:schema="/nop/schema/xmeta.xdef" xmlns:x="/nop/schema/xdsl.xdef"
+      xmlns:xpl="xpl" displayName="钱包调账参数" xmlns:ui="ui">
+
+    <props>
+        <prop name="userId" displayName="用户ID" mandatory="true" insertable="true" updatable="true" queryable="false">
+            <schema type="java.lang.String"/>
+        </prop>
+        <prop name="amount" displayName="变动金额" mandatory="true" insertable="true" updatable="true" queryable="false">
+            <schema type="java.math.BigDecimal"/>
+        </prop>
+        <prop name="remark" displayName="备注" insertable="true" updatable="true" queryable="false">
+            <schema type="java.lang.String" precision="255"/>
+        </prop>
+    </props>
+</meta>
