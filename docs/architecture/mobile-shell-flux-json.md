@@ -34,6 +34,8 @@
 
 ## 3. 迁移工作分解（顺序即依赖）
 
+> 执行 roadmap：`docs/backlog/mobile-flux-migration-roadmap.md`（F1-F8 工作项状态以该文件为准）。
+
 | # | 工作 | 仓库 | 说明 |
 |---|---|---|---|
 | S1 | 后端可启动：修复 app/mall/pages 管理页新平台 schema 漂移（LitemallMaterial `scope-var-is-undefined` 等，delta 两处已修） | mall | 一切真机验证的前提 |
