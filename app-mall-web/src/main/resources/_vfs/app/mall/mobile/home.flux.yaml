@@ -42,48 +42,44 @@ body:
   body:
   - type: flex
     direction: column
-    gap: 10
-    className: mall-page-bg p-0
+    className: mall-brand-header
     body:
     - type: flex
-      direction: column
-      className: mall-brand-header
-      body:
-      - type: flex
-        align: center
-        gap: 8
-        body:
-        - type: text
-          text: mall 优选
-          className: mall-brand-title
-        - type: text
-          text: 新人专享 · 天天领券 · 品牌特卖
-          className: mall-brand-notice
-      - type: button
-        text: 搜索商品 / 品牌 / 专题
-        className: mall-search-capsule
-    - type: text
-      text: 猜你喜欢
-      className: mall-section-title
-    - type: flex
-      wrap: wrap
+      align: center
       gap: 8
       body:
-        type: loop
-        items: ${ds_goods?.data}
+      - type: text
+        text: mall 优选
+        className: mall-brand-title
+      - type: text
+        text: 新人专享 · 天天领券 · 品牌特卖
+        className: mall-brand-notice
+    - type: button
+      text: 搜索商品 / 品牌 / 专题
+      className: mall-search-capsule
+  - type: text
+    text: 猜你喜欢
+    className: mall-section-title
+  - type: flex
+    wrap: wrap
+    gap: 8
+    body:
+      type: loop
+      items: ${ds_goods?.data}
+      body:
+        type: flex
+        direction: column
+        gap: 6
+        className: mall-goods-card mall-goods-item
         body:
-          type: flex
-          direction: column
-          gap: 6
-          className: mall-goods-card mall-goods-item
-          body:
-          - type: image
-            src: ${$slot.item.picUrl}
-            alt: ${$slot.item.name}
-            className: mall-goods-img
-          - type: text
-            text: ${$slot.item.name}
-            className: mall-goods-name
-          - type: text
-            text: '''¥'' + ${$slot.item.retailPrice}'
-            className: mall-goods-price
+        - type: image
+          src: ${$slot.item.picUrl}
+          alt: ${$slot.item.name}
+          className: mall-goods-img
+        - type: text
+          text: ${$slot.item.name}
+          className: mall-goods-name
+        - type: text
+          text: '''¥'' + ${$slot.item.retailPrice}'
+          className: mall-goods-price
+    className: mall-price-row
