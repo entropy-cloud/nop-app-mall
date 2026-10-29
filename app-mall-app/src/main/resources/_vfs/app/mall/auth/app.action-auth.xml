@@ -3,4 +3,13 @@
 
     <site id="main">
     </site>
+
+    <!-- mobile 站点：nop-chaos-next 壳（chromeless, siteId=mobile）经 /mobile/ 访问；
+         内容全部为 flux JSON（页面放 app-mall-mobile-web META-INF/resources/mobile/pages/，经壳静态服务加载）。 -->
+    <site id="mobile">
+        <resource id="mobile-home" displayName="商城首页" resourceType="TOPM" routePath="/home"
+                  component="FLUX" noAuth="true" orderNo="1">
+            <meta>{"schemaPath":"/app/mall/mobile/home.flux.yaml"}</meta>
+        </resource>
+    </site>
 </auth>
