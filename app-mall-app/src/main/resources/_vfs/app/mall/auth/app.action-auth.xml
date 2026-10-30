@@ -15,5 +15,13 @@
                   component="FLUX" noAuth="true" orderNo="2">
             <meta>{"schemaPath":"/app/mall/mobile/goods-detail.flux.yaml"}</meta>
         </resource>
+        <resource id="mobile-category" displayName="分类" resourceType="MENU" routePath="/category"
+                  component="FLUX" noAuth="true" orderNo="3">
+            <meta>{"schemaPath":"/app/mall/mobile/category.flux.yaml"}</meta>
+        </resource>
+        <resource id="mobile-search" displayName="搜索" resourceType="MENU" routePath="/search"
+                  component="FLUX" noAuth="true" orderNo="4">
+            <meta>{"schemaPath":"/app/mall/mobile/search.flux.yaml"}</meta>
+        </resource>
     </site>
 </auth>

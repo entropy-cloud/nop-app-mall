@@ -1,0 +1,128 @@
+type: page
+title: 搜索
+data:
+  keyword: ''
+  searched: false
+body:
+- type: data-source
+  name: ds_hot
+  action: ajax
+  args:
+    url: /r/LitemallKeyword__getHotKeywords
+    method: post
+    data: {}
+  initialData: []
+  silent: true
+- type: data-source
+  name: ds_results
+  action: ajax
+  args:
+    url: /r/LitemallGoods__search
+    method: post
+    data:
+      keyword: ${keyword || ''}
+      categoryId: ''
+      brandId: ''
+      sortBy: ''
+      page: 1
+      pageSize: 10
+  initFetch: false
+  initialData: []
+  silent: true
+# 搜索栏
+- type: flex
+  align: center
+  gap: 8
+  className: mall-search-bar
+  body:
+  - type: input-text
+    name: keyword
+    placeholder: 搜索商品 / 品牌 / 专题
+    className: mall-search-input
+  - type: button
+    label: 搜索
+    className: mall-btn-primary mall-search-btn
+    onClick:
+    - action: setValue
+      args:
+        path: searched
+        value: true
+    - action: refreshSource
+      args:
+        targetId: ds_results
+# 热门搜索（未搜索时展示）
+- type: flex
+  direction: column
+  gap: 8
+  className: mall-section
+  when: ${!searched}
+  body:
+  - type: text
+    text: 热门搜索
+    className: mall-section-title
+  - type: flex
+    wrap: true
+    gap: 6
+    body:
+      type: loop
+      items: ${ds_hot?.data}
+      body:
+        type: button
+        label: ${$slot.item.keyword}
+        className: mall-hot-keyword
+        onClick:
+        - action: setValue
+          args:
+            path: keyword
+            value: ${$slot.item.keyword}
+        - action: setValue
+          args:
+            path: searched
+            value: true
+        - action: refreshSource
+          args:
+            targetId: ds_results
+# 搜索结果
+- type: flex
+  direction: column
+  gap: 10
+  className: mall-search-results
+  when: ${searched}
+  body:
+  - type: text
+    text: 搜索结果
+    className: mall-section-title
+  - type: flex
+    wrap: true
+    gap: 8
+    className: mall-price-row
+    body:
+      type: loop
+      items: ${ds_results?.data}
+      body:
+        type: flex
+        direction: column
+        gap: 6
+        className: mall-goods-card mall-goods-item
+        onClick:
+        - action: navigate
+          args:
+            url: '${''/goods-detail?id='' + $slot.item.id}'
+        body:
+        - type: image
+          src: ${$slot.item.picUrl}
+          alt: ${$slot.item.name}
+          className: mall-goods-img
+        - type: text
+          text: ${$slot.item.name}
+          className: mall-goods-name
+        - type: flex
+          align: baseline
+          gap: 2
+          body:
+          - type: text
+            text: ¥
+            className: mall-goods-price
+          - type: text
+            text: ${$slot.item.retailPrice}
+            className: mall-goods-price

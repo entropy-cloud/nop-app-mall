@@ -16,12 +16,26 @@ public class LoadGoodsDetailPageTest extends JunitBaseTestCase {
 
     @Test
     public void testLoadGoodsDetail() {
+        load("/app/mall/mobile/goods-detail.flux.yaml");
+    }
+
+    @Test
+    public void testLoadCategory() {
+        load("/app/mall/mobile/category.flux.yaml");
+    }
+
+    @Test
+    public void testLoadSearch() {
+        load("/app/mall/mobile/search.flux.yaml");
+    }
+
+    private void load(String path) {
         try {
-            Map<String, Object> page = pageProvider.getPage("/app/mall/mobile/goods-detail.flux.yaml", "zh-CN");
-            System.out.println("LOADED OK keys=" + page.keySet());
+            Map<String, Object> page = pageProvider.getPage(path, "zh-CN");
+            System.out.println("LOADED OK " + path + " keys=" + page.keySet());
         } catch (Exception e) {
             e.printStackTrace();
-            throw new RuntimeException(e);
+            throw new RuntimeException(path, e);
         }
     }
 }
