@@ -9,7 +9,7 @@
     <site id="mobile">
         <resource id="mobile-home" displayName="商城首页" resourceType="TOPM" routePath="/home"
                   component="FLUX" noAuth="true" orderNo="1">
-            <meta>{"schemaPath":"/app/mall/mobile/test.flux.yaml"}</meta>
+            <meta>{"schemaPath":"/app/mall/mobile/home.flux.yaml"}</meta>
         </resource>
     </site>
 </auth>

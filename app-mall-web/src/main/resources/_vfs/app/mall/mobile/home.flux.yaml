@@ -5,11 +5,41 @@ body:
   name: ds_ads
   action: ajax
   args:
-    url: /r/LitemallAd__findPage
+    url: /r/LitemallAd__listActiveAds
     method: post
     data:
       page: 1
-      pageSize: 5
+      pageSize: 20
+  resultMapping:
+    data: ${payload?.data?.items}
+  initialData: []
+  silent: true
+- type: data-source
+  name: ds_seckill
+  action: ajax
+  args:
+    url: /r/LitemallGoods__frontListByFlags
+    method: post
+    data:
+      isHot: true
+      isNew: false
+      isRecommend: false
+      keyword: ''
+      page: 1
+      pageSize: 6
+  resultMapping:
+    data: ${payload?.data?.items}
+  initialData: []
+  silent: true
+- type: data-source
+  name: ds_topics
+  action: ajax
+  args:
+    url: /r/LitemallTopic__frontList
+    method: post
+    data:
+      page: 1
+      pageSize: 10
   resultMapping:
     data: ${payload?.data?.items}
   initialData: []
@@ -38,10 +68,18 @@ body:
       targetId: ds_ads
   - action: refreshSource
     args:
+      targetId: ds_seckill
+  - action: refreshSource
+    args:
+      targetId: ds_topics
+  - action: refreshSource
+    args:
       targetId: ds_goods
   body:
+  # 品牌头部 + 搜索胶囊
   - type: flex
     direction: column
+    gap: 10
     className: mall-brand-header
     body:
     - type: flex
@@ -55,14 +93,172 @@ body:
         text: 新人专享 · 天天领券 · 品牌特卖
         className: mall-brand-notice
     - type: button
-      text: 搜索商品 / 品牌 / 专题
       className: mall-search-capsule
+      label: 搜索商品 / 品牌 / 专题
+      onClick:
+      - action: navigate
+        args:
+          url: /search
+  # 广告 Banner（横向滚动）
+  - type: flex
+    wrap: false
+    gap: 10
+    className: mall-banner-row
+    body:
+      type: loop
+      items: ${ds_ads?.data}
+      body:
+        type: image
+        src: ${$slot.item.url}
+        alt: ${$slot.item.name}
+        className: mall-banner-img
+  # 金刚区
+  - type: flex
+    wrap: true
+    gap: 8
+    className: mall-kingkong
+    body:
+    - type: button
+      className: mall-kingkong-item
+      label: 分类
+      onClick:
+      - action: navigate
+        args:
+          url: /category
+    - type: button
+      className: mall-kingkong-item
+      label: 品牌
+      onClick:
+      - action: navigate
+        args:
+          url: /brand-list
+    - type: button
+      className: mall-kingkong-item
+      label: 搜索
+      onClick:
+      - action: navigate
+        args:
+          url: /search
+    - type: button
+      className: mall-kingkong-item
+      label: 购物车
+      onClick:
+      - action: navigate
+        args:
+          url: /cart
+    - type: button
+      className: mall-kingkong-item
+      label: 秒杀
+      onClick:
+      - action: navigate
+        args:
+          url: /home
+    - type: button
+      className: mall-kingkong-item
+      label: 新品
+      onClick:
+      - action: navigate
+        args:
+          url: /home
+    - type: button
+      className: mall-kingkong-item
+      label: 专题
+      onClick:
+      - action: navigate
+        args:
+          url: /topic-list
+    - type: button
+      className: mall-kingkong-item
+      label: 我的
+      onClick:
+      - action: navigate
+        args:
+          url: /profile
+  # 限时秒杀楼层（countdown + 横向商品卡）
+  - type: flex
+    direction: column
+    gap: 10
+    className: mall-section mall-seckill
+    body:
+    - type: flex
+      align: center
+      gap: 8
+      body:
+      - type: text
+        text: 限时秒杀
+        className: mall-section-title
+      - type: countdown
+        time: 14400000
+        format: HH:mm:ss
+        className: mall-seckill-countdown
+    - type: flex
+      wrap: false
+      gap: 8
+      className: mall-seckill-row
+      body:
+        type: loop
+        items: ${ds_seckill?.data}
+        body:
+          type: flex
+          direction: column
+          gap: 4
+          className: mall-seckill-card
+          onClick:
+          - action: navigate
+            args:
+              url: /goods-detail?id=${$slot.item.id}
+          body:
+          - type: image
+            src: ${$slot.item.picUrl}
+            alt: ${$slot.item.name}
+            className: mall-seckill-img
+          - type: text
+            text: ${$slot.item.name}
+            className: mall-seckill-name
+          - type: text
+            text: '''¥'' + ${$slot.item.retailPrice}'
+            className: mall-seckill-price
+  # 专题精选楼层
+  - type: flex
+    direction: column
+    gap: 10
+    className: mall-section
+    body:
+    - type: text
+      text: 专题精选
+      className: mall-section-title
+    - type: flex
+      wrap: false
+      gap: 8
+      className: mall-topic-row
+      body:
+        type: loop
+        items: ${ds_topics?.data}
+        body:
+          type: flex
+          direction: column
+          gap: 4
+          className: mall-topic-card
+          onClick:
+          - action: navigate
+            args:
+              url: /topic-detail?id=${$slot.item.id}
+          body:
+          - type: image
+            src: ${$slot.item.picUrl}
+            alt: ${$slot.item.title}
+            className: mall-topic-img
+          - type: text
+            text: ${$slot.item.title}
+            className: mall-topic-title
+  # 猜你喜欢（瀑布流）
   - type: text
     text: 猜你喜欢
     className: mall-section-title
   - type: flex
-    wrap: wrap
+    wrap: true
     gap: 8
+    className: mall-price-row
     body:
       type: loop
       items: ${ds_goods?.data}
@@ -71,6 +267,10 @@ body:
         direction: column
         gap: 6
         className: mall-goods-card mall-goods-item
+        onClick:
+        - action: navigate
+          args:
+            url: /goods-detail?id=${$slot.item.id}
         body:
         - type: image
           src: ${$slot.item.picUrl}
@@ -82,4 +282,3 @@ body:
         - type: text
           text: '''¥'' + ${$slot.item.retailPrice}'
           className: mall-goods-price
-    className: mall-price-row
