@@ -11,7 +11,7 @@
 ## Work Item Status
 
 - F1. 渲染契约基线与首页点亮: `done`（2026-10-30：渲染回归根因=宿主旧 bundle+echarts optional-peer 缺依赖+菜单指向残留页，非渲染器缺陷；契约速查沉淀于壳仓 docs/references/mobile-flux-page-contracts.md；首页品牌头部/金刚区/秒杀 countdown/专题/瀑布流浏览器验收通过，goods/ads 空态为已记录 H2 SQL 债）
-- F2. 商品详情页: `todo`
+- F2. 商品详情页: `done`（2026-10-30：goods-detail.flux.yaml 画廊/价格促销区/SKU 面板（when+setValue 选中态）/评价摘要/加购收藏动作浏览器验收；goods 明细接口空态为已记录 H2 SQL 债；filter 需 `{$type:eq,name,value}` 对象形态——`eq:[k,v]` 数组简写在本后端版本报 op-is-null）
 - F3. 分类 + 搜索: `todo`
 - F4. 品牌（列表/详情）+ 专题详情: `todo`
 - F5. 购物车: `todo`

@@ -1,0 +1,343 @@
+type: page
+title: 商品详情
+data:
+  activeImg: null
+  skuNumber: 1
+  skuPanelOpen: false
+  skuMode: cart
+  selectedProduct: null
+body:
+- type: data-source
+  name: ds_detail
+  action: ajax
+  args:
+    url: /r/LitemallGoods__frontDetail
+    method: post
+    data:
+      id: ${id}
+  initialData: null
+  silent: true
+- type: data-source
+  name: ds_products
+  action: ajax
+  args:
+    url: /r/LitemallGoodsProduct__findList
+    method: post
+    data:
+      query:
+        filter:
+          '$type': eq
+          name: goodsId
+          value: ${id}
+  initialData: []
+  silent: true
+- type: data-source
+  name: ds_stock
+  action: ajax
+  args:
+    url: /r/LitemallGoods__getStockSemantic
+    method: post
+    data:
+      id: ${id}
+  initialData: null
+  silent: true
+- type: data-source
+  name: ds_comments
+  action: ajax
+  args:
+    url: /r/LitemallComment__getCommentSummary
+    method: post
+    data:
+      goodsId: ${id}
+  initialData: null
+  silent: true
+# 沉浸画廊：主图 + 缩略图
+- type: flex
+  direction: column
+  gap: 6
+  className: mall-gallery
+  body:
+  - type: image
+    src: ${activeImg || ds_detail?.data?.picUrl}
+    alt: ${ds_detail?.data?.name}
+    className: mall-gallery-main
+  - type: flex
+    wrap: false
+    gap: 6
+    className: mall-gallery-thumbs
+    body:
+      type: loop
+      items: ${(ds_detail?.data?.gallery || '').split(',')}
+      body:
+        type: image
+        src: ${$slot.item}
+        alt: ${ds_detail?.data?.name}
+        className: mall-gallery-thumb
+        onClick:
+        - action: setValue
+          args:
+            path: activeImg
+            value: ${$slot.item}
+# 价格区 + 促销标签
+- type: flex
+  direction: column
+  gap: 6
+  className: mall-section mall-goods-info
+  body:
+  - type: flex
+    align: center
+    gap: 8
+    body:
+    - type: flex
+      align: baseline
+      gap: 2
+      body:
+      - type: text
+        text: ¥
+        className: mall-goods-price
+      - type: text
+        text: ${ds_detail?.data?.retailPrice}
+        className: mall-goods-price
+    - type: text
+      text: ${ds_detail?.data?.counterPrice || ''}
+      className: mall-goods-counter-price
+    - type: text
+      text: ${ds_stock?.data?.label || ''}
+      className: mall-goods-stock
+  - type: flex
+    wrap: false
+    gap: 6
+    body:
+    - type: text
+      text: 新品
+      className: '${ds_detail?.data?.isNew ? ''mall-promo-tag is-gold'' : ''mall-promo-tag is-hidden''}'
+    - type: text
+      text: 热卖
+      className: '${ds_detail?.data?.isHot ? ''mall-promo-tag is-promo'' : ''mall-promo-tag is-hidden''}'
+    - type: text
+      text: 七天无理由退货
+      className: mall-promo-tag is-soft
+  - type: text
+    text: ${ds_detail?.data?.name}
+    className: mall-goods-name
+  - type: text
+    text: ${ds_detail?.data?.brief || ''}
+    className: mall-goods-brief
+# SKU 触发行（打开选择面板）
+- type: flex
+  align: center
+  gap: 8
+  className: mall-goods-sku-trigger
+  onClick:
+  - action: setValue
+    args:
+      path: skuMode
+      value: cart
+  - action: setValue
+    args:
+      path: skuPanelOpen
+      value: true
+  body:
+  - type: text
+    text: 已选
+    className: mall-goods-sku-text
+  - type: text
+    text: '${selectedProduct ? ''×'' + skuNumber : ''请选择规格''}'
+    className: mall-goods-sku-value
+  - type: text
+    text: '›'
+    className: mall-goods-sku-arrow
+# 评价摘要
+- type: flex
+  direction: column
+  gap: 8
+  className: mall-section mall-comment-summary
+  body:
+  - type: text
+    text: 评价摘要
+    className: mall-section-title
+  - type: flex
+    align: center
+    gap: 16
+    body:
+    - type: flex
+      direction: column
+      align: center
+      gap: 2
+      body:
+      - type: text
+        text: '${ds_comments?.data?.goodRate || 0}%'
+        className: mall-comment-rate
+      - type: text
+        text: 好评率
+        className: mall-comment-label
+    - type: text
+      text: '${''共 '' + (ds_comments?.data?.totalCount || 0) + '' 条评价''}'
+      className: mall-comment-total
+# 商品详情富文本（后端管控 HTML）
+- type: flex
+  direction: column
+  gap: 8
+  className: mall-section mall-goods-content
+  body:
+  - type: text
+    text: 商品详情
+    className: mall-section-title
+  - type: html
+    html: ${ds_detail?.data?.detail || '暂无详情'}
+    className: mall-goods-detail-html
+# SKU 选择面板（底部抽屉）
+- type: flex
+  direction: column
+  gap: 10
+  className: mall-sku-panel
+  when: ${skuPanelOpen}
+  body:
+  - type: flex
+    justify: end
+    body:
+    - type: button
+      label: 收起
+      className: mall-sku-collapse
+      onClick:
+      - action: setValue
+        args:
+          path: skuPanelOpen
+          value: false
+  - type: flex
+    align: center
+    gap: 8
+    body:
+    - type: image
+      src: ${ds_detail?.data?.picUrl}
+      alt: ${ds_detail?.data?.name}
+      className: mall-sku-thumb
+    - type: flex
+      direction: column
+      gap: 4
+      body:
+      - type: text
+        text: ${ds_detail?.data?.name}
+        className: mall-goods-name
+      - type: flex
+        align: baseline
+        gap: 2
+        body:
+        - type: text
+          text: ¥
+          className: mall-goods-price
+        - type: text
+          text: ${ds_detail?.data?.retailPrice}
+          className: mall-goods-price
+  - type: text
+    text: 规格数量
+    className: mall-sku-label
+  - type: flex
+    wrap: true
+    gap: 6
+    body:
+      type: loop
+      items: ${ds_products?.data}
+      body:
+        type: button
+        label: ${('' + ($slot.item.specifications || '')).replace(/\[|\]|"/g, '')}
+        className: '${selectedProduct?.id === $slot.item.id ? ''mall-sku-option is-active'' : ''mall-sku-option''}'
+        onClick:
+        - action: setValue
+          args:
+            path: selectedProduct
+            value: ${$slot.item}
+  - type: flex
+    align: center
+    gap: 12
+    body:
+    - type: text
+      text: 数量
+      className: mall-sku-label
+    - type: button
+      label: '-'
+      className: mall-sku-step
+      onClick:
+      - action: setValue
+        args:
+          path: skuNumber
+          value: '${skuNumber > 1 ? skuNumber - 1 : 1}'
+    - type: text
+      text: ${skuNumber}
+      className: mall-sku-number
+    - type: button
+      label: '+'
+      className: mall-sku-step
+      onClick:
+      - action: setValue
+        args:
+          path: skuNumber
+          value: ${skuNumber + 1}
+  - type: button
+    label: '${skuMode === ''cart'' ? ''加入购物车'' : ''立即购买''}'
+    className: mall-btn-primary mall-sku-confirm
+    onClick:
+    - action: ajax
+      args:
+        url: /r/LitemallCart__addGoods
+        method: post
+        data:
+          goodsId: ${id}
+          productId: ${selectedProduct?.id}
+          number: ${skuNumber}
+    - action: showToast
+      args:
+        type: success
+        message: 已加入购物车
+    - action: setValue
+      args:
+        path: skuPanelOpen
+        value: false
+    - action: navigate
+      args:
+        url: '${skuMode === ''cart'' ? ''/cart'' : ''/checkout''}'
+# 底部操作栏
+- type: flex
+  align: center
+  gap: 8
+  className: mall-goods-action-bar
+  body:
+  - type: button
+    label: 收藏
+    className: mall-goods-action-icon
+    onClick:
+    - action: ajax
+      args:
+        url: /r/LitemallCollect__addCollect
+        method: post
+        data:
+          goodsId: ${id}
+      silent: true
+    - action: showToast
+      args:
+        type: success
+        message: 已收藏
+  - type: button
+    label: 加入购物车
+    className: mall-goods-action-cart
+    onClick:
+    - action: setValue
+      args:
+        path: skuMode
+        value: cart
+    - action: setValue
+      args:
+        path: skuPanelOpen
+        value: true
+  - type: button
+    label: 立即购买
+    className: mall-btn-primary
+    onClick:
+    - action: setValue
+      args:
+        path: skuMode
+        value: buy
+    - action: setValue
+      args:
+        path: skuPanelOpen
+        value: true

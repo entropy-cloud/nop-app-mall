@@ -11,5 +11,9 @@
                   component="FLUX" noAuth="true" orderNo="1">
             <meta>{"schemaPath":"/app/mall/mobile/home.flux.yaml"}</meta>
         </resource>
+        <resource id="mobile-goods-detail" displayName="商品详情" resourceType="MENU" routePath="/goods-detail"
+                  component="FLUX" noAuth="true" orderNo="2">
+            <meta>{"schemaPath":"/app/mall/mobile/goods-detail.flux.yaml"}</meta>
+        </resource>
     </site>
 </auth>
