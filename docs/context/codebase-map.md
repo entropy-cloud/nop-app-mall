@@ -25,7 +25,7 @@ Keep it current enough to route common work. Do not turn it into a full architec
 | Delta module      | `app-mall-delta/`                           | Overrides nop-auth via delta mechanism              | 2026-06-17    | high       |
 | WeChat Pay module | `app-mall-wx/`                              | WxPayServiceImpl, WxPayNotifyResource              | 2026-06-17    | high       |
 | Meta module       | `app-mall-meta/`                            | i18n, xmeta generated resources                     | 2026-06-17    | high       |
-| Mobile frontend | `app-mall-mobile/` (placeholder) + flux 仓 `~/app/nop-chaos-flux/apps/mall-mobile/` | 实际代码在 nop-chaos-flux monorepo `apps/mall-mobile/`（React 19 + Vite + pnpm，`@nop-chaos/mall-mobile`）。2026-10-28 经 UX 重设计恢复重建（原 M1-M3 代码曾被 `0d1c3c469` 删除）；设计系统与 UX 基准见 `docs/backlog/mobile-ux-redesign-roadmap.md` + `docs/analysis/2026-10-28-mobile-ux-benchmark-pdd-temu-shopee.md`。dev 需 `VITE_MALL_MOCK=1`（内置 mock）或本地 mall 后端 | 2026-10-28 | high |
+| Mobile frontend | `app-mall-mobile-web/`（壳打包）+ `app-mall-web/_vfs/app/mall/mobile/*.flux.yaml`（页面） | nop-chaos-next 通用壳（chromeless，`/mobile/` 访问）+ flux.yaml 页面零前端业务打包；TSX 自建 app（flux 仓 apps/mall-mobile）已于 2026-10-30 按 `docs/backlog/mobile-flux-migration-roadmap.md` F8 退役（git 历史保留）；页面契约见壳仓 `docs/references/mobile-flux-page-contracts.md` | 2026-10-30 | high |
 
 ## Common Change Routes
 

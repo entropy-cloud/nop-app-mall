@@ -1,8 +1,8 @@
 # Mobile Frontend Roadmap
 
-> Last Updated: 2026-06-22
+> Last Updated: 2026-10-30
 > Source: `docs/design/*.md`, `docs/analysis/2026-06-21-mobile-mall-functional-design-analysis.md`
-> Tech Stack: **nop-chaos-flux** (React 19 + JSON-described mobile UI components)
+> Tech Stack: **nop-chaos-next 通用壳 + flux.yaml 页面**（2026-10-30 架构转向，见 `docs/architecture/mobile-shell-flux-json.md`；TSX 自建 app 已退役）。本 roadmap 的 M4-M9 功能扩展继续有效，实现形态一律 flux.yaml；页面迁移路线见 `mobile-flux-migration-roadmap.md`（F1-F8 全 done）。
 
 ## Purpose
 

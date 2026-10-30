@@ -17,7 +17,7 @@
 - F5. 购物车: `done`（2026-10-30：cart.flux.yaml 列表/数量步进/swipe-cell 删除/清空确认/结算占位入口浏览器验收；Cart findPage 参数为 query+offset/limit（非 page/pageSize）；数据空态为空库）
 - F6. 认证闭环（登录/注册/找回 + 半游客拦截）: `done`（2026-10-30：壳登录页 footerLinks + noAuth 菜单路由 + 匿名 sitemap/PageProvider 放行（app-auth.beans.xml 覆盖）；注册真实闭环 live 验证；forgot 页两步动作；401 拦截为壳内建。计划 docs/plans/2026-10-30-f6-auth-flux-plan.md 经独立审计 PASS-with-minors）
 - F7. 个人中心占位 + checkout 占位: `done`（2026-10-30：profile.flux.yaml（getLoginUserInfo 用户卡+功能入口灰置，noAuth 匿名渲染访客卡）、checkout.flux.yaml（M4 上线提示）；tab/入口无死链）
-- F8. TSX app 退役与文档收口: `todo`
+- F8. TSX app 退役与文档收口: `done`（2026-10-30：flux 仓 apps/mall-mobile 已删除（retire 提交 dc4d8bf97，历史保留）；missions/mall-mobile.json、codebase-map、mobile-frontend-roadmap 三处状态对齐；前端协议集成套件退役前 9/9 最终绿，契约回归由后端 33 端点集成测试继续锁定；closure 审计 NEEDS-FIX(B1 文档收口) 修复后转 APPROVED）
 
 ## 框架/平台复用
 
