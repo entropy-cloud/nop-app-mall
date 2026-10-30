@@ -1,0 +1,60 @@
+type: page
+title: 个人中心
+body:
+- type: data-source
+  name: ds_user
+  action: ajax
+  args:
+    url: /r/LoginApi__getLoginUserInfo
+    method: post
+    data: {}
+  initialData: null
+  silent: true
+# 用户卡
+- type: flex
+  align: center
+  gap: 12
+  className: mall-profile-card
+  body:
+  - type: flex
+    align: center
+    justify: center
+    className: mall-profile-avatar
+    body:
+    - type: text
+      text: '${ds_user?.data?.userName ? ds_user?.data?.userName[0] : ''客''}'
+      className: mall-profile-avatar-text
+  - type: flex
+    direction: column
+    gap: 2
+    body:
+    - type: text
+      text: ${ds_user?.data?.userName || '未登录'}
+      className: mall-profile-name
+    - type: text
+      text: 欢迎来到 mall 优选
+      className: mall-brand-desc
+# 功能入口（M4+ 逐步开放，先灰置）
+- type: flex
+  direction: column
+  gap: 8
+  className: mall-section
+  body:
+  - type: text
+    text: 我的订单
+    className: mall-profile-entry is-disabled
+  - type: text
+    text: 我的优惠券
+    className: mall-profile-entry is-disabled
+  - type: text
+    text: 收藏商品
+    className: mall-profile-entry is-disabled
+  - type: text
+    text: 浏览足迹
+    className: mall-profile-entry is-disabled
+  - type: text
+    text: 收货地址
+    className: mall-profile-entry is-disabled
+  - type: text
+    text: 更多能力将随 M4-M9 里程碑陆续开放
+    className: mall-brand-desc

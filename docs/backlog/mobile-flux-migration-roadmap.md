@@ -14,9 +14,9 @@
 - F2. 商品详情页: `done`（2026-10-30：goods-detail.flux.yaml 画廊/价格促销区/SKU 面板（when+setValue 选中态）/评价摘要/加购收藏动作浏览器验收；goods 明细接口空态为已记录 H2 SQL 债；filter 需 `{$type:eq,name,value}` 对象形态——`eq:[k,v]` 数组简写在本后端版本报 op-is-null）
 - F3. 分类 + 搜索: `done`（2026-10-30：category.flux.yaml（一级 rail + 商品流，选中态经 setValue+refreshSource）、search.flux.yaml（input-text + 热门词 + 结果区 when:searched + initFetch:false 按需搜索）浏览器验收；goods 类接口空态为已记录 H2 SQL 债；输入节点类型是 `input-text` 不是 `input`）
 - F4. 品牌（列表/详情）+ 专题详情: `done`（2026-10-30：brand-list/brand-detail/topic-detail 三页浏览器验收；frontDetail 需数值 id；数据空态为空库/H2 债）
-- F5. 购物车: `todo`
+- F5. 购物车: `done`（2026-10-30：cart.flux.yaml 列表/数量步进/swipe-cell 删除/清空确认/结算占位入口浏览器验收；Cart findPage 参数为 query+offset/limit（非 page/pageSize）；数据空态为空库）
 - F6. 认证闭环（登录/注册/找回 + 半游客拦截）: `done`（2026-10-30：壳登录页 footerLinks + noAuth 菜单路由 + 匿名 sitemap/PageProvider 放行（app-auth.beans.xml 覆盖）；注册真实闭环 live 验证；forgot 页两步动作；401 拦截为壳内建。计划 docs/plans/2026-10-30-f6-auth-flux-plan.md 经独立审计 PASS-with-minors）
-- F7. 个人中心占位 + checkout 占位: `todo`
+- F7. 个人中心占位 + checkout 占位: `done`（2026-10-30：profile.flux.yaml（getLoginUserInfo 用户卡+功能入口灰置，noAuth 匿名渲染访客卡）、checkout.flux.yaml（M4 上线提示）；tab/入口无死链）
 - F8. TSX app 退役与文档收口: `todo`
 
 ## 框架/平台复用

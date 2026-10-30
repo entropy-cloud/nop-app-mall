@@ -1,0 +1,22 @@
+type: page
+title: 结算
+body:
+- type: flex
+  direction: column
+  align: center
+  gap: 12
+  className: mall-section mall-checkout-placeholder
+  body:
+  - type: text
+    text: 结算功能即将上线
+    className: mall-section-title
+  - type: text
+    text: 订单/结算能力将随 M4 里程碑开放，敬请期待
+    className: mall-brand-desc
+  - type: button
+    label: 返回购物车
+    className: mall-btn-primary
+    onClick:
+    - action: navigate
+      args:
+        url: /cart

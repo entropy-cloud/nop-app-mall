@@ -1,0 +1,167 @@
+type: page
+title: 购物车
+data:
+  cartTotal: 0
+body:
+- type: data-source
+  name: ds_cart
+  action: ajax
+  args:
+    url: /r/LitemallCart__findPage
+    method: post
+    data:
+      query: {}
+      offset: 0
+      limit: 200
+  resultMapping:
+    data: ${payload?.data?.items}
+  initialData: []
+  silent: true
+# 顶栏
+- type: flex
+  align: center
+  justify: between
+  className: mall-cart-bar
+  body:
+  - type: text
+    text: 购物车
+    className: mall-section-title
+  - type: button
+    label: 清空
+    className: mall-cart-clear
+    onClick:
+    - action: confirm
+      args:
+        title: 清空购物车
+        message: 确定清空购物车中的全部商品吗？
+    - action: ajax
+      args:
+        url: /r/LitemallCart__clear
+        method: post
+        data: {}
+    - action: showToast
+      args:
+        type: success
+        message: 已清空
+    - action: refreshSource
+      args:
+        targetId: ds_cart
+# 购物车条目（左滑删除）
+- type: flex
+  direction: column
+  gap: 8
+  className: mall-cart-list
+  body:
+    type: loop
+    items: ${ds_cart?.data}
+    body:
+      type: swipe-cell
+      direction: left
+      right:
+      - type: button
+        label: 删除
+        className: mall-cart-delete
+        onClick:
+        - action: ajax
+          args:
+            url: /r/LitemallCart__deleteCart
+            method: post
+            data:
+              id: ${$slot.item.id}
+        - action: showToast
+          args:
+            type: success
+            message: 已删除
+        - action: refreshSource
+          args:
+            targetId: ds_cart
+      body:
+      - type: flex
+        align: center
+        gap: 10
+        className: mall-cart-item
+        body:
+        - type: image
+          src: ${$slot.item.picUrl}
+          alt: ${$slot.item.goodsName}
+          className: mall-cart-img
+        - type: flex
+          direction: column
+          gap: 4
+          className: mall-cart-item-main
+          body:
+          - type: text
+            text: ${$slot.item.goodsName}
+            className: mall-goods-name
+          - type: text
+            text: ${$slot.item.specifications || ''}
+            className: mall-brand-desc
+          - type: flex
+            align: center
+            justify: between
+            body:
+            - type: flex
+              align: baseline
+              gap: 2
+              body:
+              - type: text
+                text: ¥
+                className: mall-goods-price
+              - type: text
+                text: ${$slot.item.price}
+                className: mall-goods-price
+            - type: flex
+              align: center
+              gap: 6
+              body:
+              - type: button
+                label: '-'
+                className: mall-sku-step
+                onClick:
+                - action: ajax
+                  args:
+                    url: /r/LitemallCart__updateQuantity
+                    method: post
+                    data:
+                      id: ${$slot.item.id}
+                      number: '${$slot.item.number > 1 ? $slot.item.number - 1 : 1}'
+                - action: refreshSource
+                  args:
+                    targetId: ds_cart
+              - type: text
+                text: ${$slot.item.number}
+                className: mall-sku-number
+              - type: button
+                label: '+'
+                className: mall-sku-step
+                onClick:
+                - action: ajax
+                  args:
+                    url: /r/LitemallCart__updateQuantity
+                    method: post
+                    data:
+                      id: ${$slot.item.id}
+                      number: '${$slot.item.number + 1}'
+                - action: refreshSource
+                  args:
+                    targetId: ds_cart
+# 底部结算栏（M4 上线前的占位入口）
+- type: flex
+  align: center
+  justify: between
+  className: mall-goods-action-bar
+  body:
+  - type: text
+    text: 共 ${ds_cart?.data?.length || 0} 件商品
+    className: mall-cart-count
+  - type: button
+    label: 去结算
+    className: mall-btn-primary
+    onClick:
+    - action: showToast
+      args:
+        type: success
+        message: 结算功能 M4 上线
+    - action: navigate
+      args:
+        url: /checkout

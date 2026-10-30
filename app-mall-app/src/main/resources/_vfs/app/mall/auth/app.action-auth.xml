@@ -43,5 +43,17 @@
                   component="FLUX" noAuth="true" orderNo="9">
             <meta>{"schemaPath":"/app/mall/mobile/auth-forgot.flux.yaml"}</meta>
         </resource>
+        <resource id="mobile-cart" displayName="购物车" resourceType="MENU" routePath="/cart"
+                  component="FLUX" orderNo="10">
+            <meta>{"schemaPath":"/app/mall/mobile/cart.flux.yaml"}</meta>
+        </resource>
+        <resource id="mobile-checkout" displayName="结算" resourceType="MENU" routePath="/checkout"
+                  component="FLUX" orderNo="11">
+            <meta>{"schemaPath":"/app/mall/mobile/checkout.flux.yaml"}</meta>
+        </resource>
+        <resource id="mobile-profile" displayName="个人中心" resourceType="MENU" routePath="/profile"
+                  component="FLUX" noAuth="true" orderNo="12">
+            <meta>{"schemaPath":"/app/mall/mobile/profile.flux.yaml"}</meta>
+        </resource>
     </site>
 </auth>
