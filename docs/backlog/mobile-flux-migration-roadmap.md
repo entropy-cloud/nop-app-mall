@@ -1,6 +1,6 @@
 # Mobile 页面全量迁移 Roadmap（通用壳 + flux.yaml）
 
-> Last Updated: 2026-10-29
+> Last Updated: 2026-10-30
 > Source: 用户指令「实现所有 mobile 页面的迁移」；架构决策 `docs/architecture/mobile-shell-flux-json.md`
 > 术语：遵循 `docs/backlog/00-roadmap-authoring-guide.md`（roadmap → milestone → work item；里程碑无状态，工作项携带 todo/ready/done）
 
@@ -49,6 +49,8 @@
 | F6 认证闭环 | todo | 壳 authStore 合同 + `docs/design/user-and-address.md` | F1 | 壳 loginUi/systemPages |
 | F7 占位页（个人中心/checkout） | todo | — | F1 | — |
 | F8 TSX 退役与收口 | todo | 本 roadmap | F1-F7 全部 done | — |
+
+> 状态以顶部 Work Item Status 块为准（F1-F8 全 done，2026-10-30 closure 审计 APPROVED）；本表状态列为规划期静态信息。
 
 ## Work Item Details
 
