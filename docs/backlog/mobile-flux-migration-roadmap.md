@@ -15,7 +15,7 @@
 - F3. 分类 + 搜索: `done`（2026-10-30：category.flux.yaml（一级 rail + 商品流，选中态经 setValue+refreshSource）、search.flux.yaml（input-text + 热门词 + 结果区 when:searched + initFetch:false 按需搜索）浏览器验收；goods 类接口空态为已记录 H2 SQL 债；输入节点类型是 `input-text` 不是 `input`）
 - F4. 品牌（列表/详情）+ 专题详情: `done`（2026-10-30：brand-list/brand-detail/topic-detail 三页浏览器验收；frontDetail 需数值 id；数据空态为空库/H2 债）
 - F5. 购物车: `todo`
-- F6. 认证闭环（登录/注册/找回 + 半游客拦截）: `todo`
+- F6. 认证闭环（登录/注册/找回 + 半游客拦截）: `done`（2026-10-30：壳登录页 footerLinks + noAuth 菜单路由 + 匿名 sitemap/PageProvider 放行（app-auth.beans.xml 覆盖）；注册真实闭环 live 验证；forgot 页两步动作；401 拦截为壳内建。计划 docs/plans/2026-10-30-f6-auth-flux-plan.md 经独立审计 PASS-with-minors）
 - F7. 个人中心占位 + checkout 占位: `todo`
 - F8. TSX app 退役与文档收口: `todo`
 

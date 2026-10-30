@@ -44,6 +44,16 @@ public class LoadGoodsDetailPageTest extends JunitBaseTestCase {
         load("/app/mall/mobile/topic-detail.flux.yaml");
     }
 
+    @Test
+    public void testLoadAuthRegister() {
+        load("/app/mall/mobile/auth-register.flux.yaml");
+    }
+
+    @Test
+    public void testLoadAuthForgot() {
+        load("/app/mall/mobile/auth-forgot.flux.yaml");
+    }
+
     private void load(String path) {
         try {
             Map<String, Object> page = pageProvider.getPage(path, "zh-CN");

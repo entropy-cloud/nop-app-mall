@@ -1,0 +1,56 @@
+type: page
+title: 注册
+data:
+  username: ''
+  password: ''
+  mobile: ''
+body:
+- type: flex
+  direction: column
+  gap: 12
+  className: mall-section mall-auth-form
+  body:
+  - type: text
+    text: 新用户注册
+    className: mall-section-title
+  - type: input-text
+    name: username
+    placeholder: 用户名
+    className: mall-auth-input
+  - type: input-text
+    name: password
+    placeholder: 密码（至少 8 位，含字母和数字）
+    className: mall-auth-input
+  - type: input-text
+    name: mobile
+    placeholder: 手机号
+    className: mall-auth-input
+  - type: button
+    label: 注册
+    className: mall-btn-primary mall-auth-submit
+    onClick:
+    - action: ajax
+      args:
+        url: /r/LoginApi__signUp
+        method: post
+        data:
+          username: ${username}
+          password: ${password}
+          mobile: ${mobile}
+    - action: showToast
+      args:
+        type: success
+        message: 注册成功，请登录
+    - action: navigate
+      args:
+        url: /auth/login
+  - type: flex
+    justify: center
+    body:
+    - type: button
+      label: 已有账号？去登录
+      className: mall-auth-link
+      onClick:
+      - action: navigate
+        args:
+          url: /auth/login

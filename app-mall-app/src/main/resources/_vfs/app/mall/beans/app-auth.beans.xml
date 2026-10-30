@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 覆盖平台缺省 nopAuthFilterConfig（ioc:default）：把 mobile 站点 sitemap 加入匿名公开路径，
+     使未登录用户也能拿到 noAuth 菜单（注册/找回页路由注册的前提）。其余缺省配置逐项复制。 -->
+<beans x:schema="/nop/schema/beans.xdef" xmlns:x="/nop/schema/xdsl.xdef">
+    <bean id="nopAuthFilterConfig" class="io.nop.auth.core.filter.AuthFilterConfig">
+        <property name="defaultPublic" value="true"/>
+
+        <property name="publicPaths">
+            <list>
+                <value>/r/LoginApi_*</value>
+                <!-- mobile 半游客：站点菜单（noAuth 资源）与页面 UI schema 匿名可读
+                    （仅 UI 结构暴露，数据面仍全部走鉴权操作） -->
+                <value>/r/SiteMapApi_*</value>
+                <value>/r/PageProvider_*</value>
+                <value>/q/health*</value>
+                <value>/q/metrics*</value>
+                <value feature:on="nop.auth.quarkus-dev-public">/q/*</value>
+                <value feature:on="nop.auth.download-file-public">/f/download/*</value>
+            </list>
+        </property>
+
+        <property name="authPaths">
+            <list>
+                <value>/graphql*</value>
+                <value>/r/*</value>
+                <value feature:off="nop.auth.quarkus-dev-public">/q/*</value>
+                <value>/p/*</value>
+                <value>/f/*</value>
+                <value>/jsonrpc</value>
+                <value>/px/*</value>
+            </list>
+        </property>
+
+        <property name="servicePaths">
+            <list>
+                <value>/graphql*</value>
+                <value>/r/*</value>
+                <value>/p/*</value>
+                <value>/f/*</value>
+                <value>/jsonrpc</value>
+                <value>/px/*</value>
+            </list>
+        </property>
+
+        <property name="loginUrl" value="@cfg:nop.auth.login-url|/index.html#/login"/>
+        <property name="logoutUrl" value="/r/LoginApi__logout"/>
+        <property name="servicePublic" value="@cfg:nop.auth.service-public|false"/>
+    </bean>
+</beans>

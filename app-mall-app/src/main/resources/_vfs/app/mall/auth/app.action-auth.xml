@@ -35,5 +35,13 @@
                   component="FLUX" noAuth="true" orderNo="7">
             <meta>{"schemaPath":"/app/mall/mobile/topic-detail.flux.yaml"}</meta>
         </resource>
+        <resource id="mobile-auth-register" displayName="注册" resourceType="MENU" routePath="/auth/register"
+                  component="FLUX" noAuth="true" orderNo="8">
+            <meta>{"schemaPath":"/app/mall/mobile/auth-register.flux.yaml"}</meta>
+        </resource>
+        <resource id="mobile-auth-forgot" displayName="忘记密码" resourceType="MENU" routePath="/auth/forgot"
+                  component="FLUX" noAuth="true" orderNo="9">
+            <meta>{"schemaPath":"/app/mall/mobile/auth-forgot.flux.yaml"}</meta>
+        </resource>
     </site>
 </auth>
