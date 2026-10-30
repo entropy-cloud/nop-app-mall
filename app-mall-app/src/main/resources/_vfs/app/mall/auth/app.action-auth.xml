@@ -23,5 +23,17 @@
                   component="FLUX" noAuth="true" orderNo="4">
             <meta>{"schemaPath":"/app/mall/mobile/search.flux.yaml"}</meta>
         </resource>
+        <resource id="mobile-brand-list" displayName="品牌馆" resourceType="MENU" routePath="/brand-list"
+                  component="FLUX" noAuth="true" orderNo="5">
+            <meta>{"schemaPath":"/app/mall/mobile/brand-list.flux.yaml"}</meta>
+        </resource>
+        <resource id="mobile-brand-detail" displayName="品牌详情" resourceType="MENU" routePath="/brand-detail"
+                  component="FLUX" noAuth="true" orderNo="6">
+            <meta>{"schemaPath":"/app/mall/mobile/brand-detail.flux.yaml"}</meta>
+        </resource>
+        <resource id="mobile-topic-detail" displayName="专题详情" resourceType="MENU" routePath="/topic-detail"
+                  component="FLUX" noAuth="true" orderNo="7">
+            <meta>{"schemaPath":"/app/mall/mobile/topic-detail.flux.yaml"}</meta>
+        </resource>
     </site>
 </auth>

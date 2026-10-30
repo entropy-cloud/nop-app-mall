@@ -29,6 +29,21 @@ public class LoadGoodsDetailPageTest extends JunitBaseTestCase {
         load("/app/mall/mobile/search.flux.yaml");
     }
 
+    @Test
+    public void testLoadBrandList() {
+        load("/app/mall/mobile/brand-list.flux.yaml");
+    }
+
+    @Test
+    public void testLoadBrandDetail() {
+        load("/app/mall/mobile/brand-detail.flux.yaml");
+    }
+
+    @Test
+    public void testLoadTopicDetail() {
+        load("/app/mall/mobile/topic-detail.flux.yaml");
+    }
+
     private void load(String path) {
         try {
             Map<String, Object> page = pageProvider.getPage(path, "zh-CN");

@@ -1,0 +1,31 @@
+type: page
+title: 专题详情
+body:
+- type: data-source
+  name: ds_topic
+  action: ajax
+  args:
+    url: /r/LitemallTopic__frontDetail
+    method: post
+    data:
+      id: ${id}
+  initialData: null
+  silent: true
+- type: flex
+  direction: column
+  gap: 10
+  className: mall-section mall-topic-detail
+  body:
+  - type: image
+    src: ${ds_topic?.data?.picUrl}
+    alt: ${ds_topic?.data?.title}
+    className: mall-topic-hero
+  - type: text
+    text: ${ds_topic?.data?.title}
+    className: mall-section-title
+  - type: text
+    text: ${ds_topic?.data?.subtitle || ''}
+    className: mall-brand-desc
+  - type: text
+    text: ${ds_topic?.data?.content || ''}
+    className: mall-topic-content

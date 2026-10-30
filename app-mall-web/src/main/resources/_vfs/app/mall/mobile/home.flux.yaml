@@ -166,7 +166,7 @@ body:
       onClick:
       - action: navigate
         args:
-          url: /topic-list
+          url: /home
     - type: button
       className: mall-kingkong-item
       label: 我的

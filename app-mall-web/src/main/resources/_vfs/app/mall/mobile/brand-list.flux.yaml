@@ -1,0 +1,54 @@
+type: page
+title: 品牌馆
+body:
+- type: data-source
+  name: ds_brands
+  action: ajax
+  args:
+    url: /r/LitemallBrand__frontList
+    method: post
+    data:
+      page: 1
+      pageSize: 20
+  resultMapping:
+    data: ${payload?.data?.items}
+  initialData: []
+  silent: true
+- type: flex
+  direction: column
+  gap: 10
+  className: mall-section
+  body:
+  - type: text
+    text: 品牌馆
+    className: mall-section-title
+  - type: flex
+    direction: column
+    gap: 8
+    body:
+      type: loop
+      items: ${ds_brands?.data}
+      body:
+        type: flex
+        align: center
+        gap: 10
+        className: mall-brand-card
+        onClick:
+        - action: navigate
+          args:
+            url: '${''/brand-detail?id='' + $slot.item.id}'
+        body:
+        - type: image
+          src: ${$slot.item.picUrl}
+          alt: ${$slot.item.name}
+          className: mall-brand-logo
+        - type: flex
+          direction: column
+          gap: 2
+          body:
+          - type: text
+            text: ${$slot.item.name}
+            className: mall-brand-name
+          - type: text
+            text: ${$slot.item.simpleDesc || ''}
+            className: mall-brand-desc
