@@ -18,6 +18,7 @@ The backlog is not a replacement for requirements, design owner docs, architectu
 | P3 | Enhanced features (backend + AMIS) | `docs/design/*.md` | `docs/design/*.md` | Roadmap: `docs/backlog/enhanced-features-roadmap.md`; Milestone 15-38 |
 | P4 | Mobile frontend (nop-chaos-flux) | `docs/design/*.md` | `docs/design/*.md` | Roadmap: `docs/backlog/mobile-frontend-roadmap.md`; M1-M9. UX redesign: `docs/backlog/mobile-ux-redesign-roadmap.md`; R1-R6 (M4+ must follow its design system) |
 | P4 | Mobile pages flux.yaml migration | `docs/architecture/mobile-shell-flux-json.md` | `docs/design/*.md` | Roadmap: `docs/backlog/mobile-flux-migration-roadmap.md`; F1-F8（通用壳+flux.yaml 全量页面迁移） |
+| P4 | Mobile visual fidelity | `docs/backlog/mobile-flux-migration-roadmap.md` | `docs/design/*.md` | Roadmap: `docs/backlog/mobile-visual-fidelity-roadmap.md`; V0-V7（对照 TSX 基准的视觉还原：诊断通道/截图对照管线/CSS v2 tokens/逐页保真/MySQL 四态补验/扩展渲染器决策） |
 
 ## Selection Rule
 
