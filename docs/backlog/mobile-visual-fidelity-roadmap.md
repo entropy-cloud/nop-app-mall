@@ -1,6 +1,6 @@
 # Mobile 视觉保真 Roadmap（flux.yaml 页面对照 TSX 基准的视觉还原专项）
 
-> Last Updated: 2026-10-31
+> Last Updated: 2026-11-01
 > Source: 用户指令「新建 roadmap，实现视觉保真」；基准 = flux 仓 `apps/mall-mobile` TSX v2 设计系统（retire 提交 dc4d8bf97^，git 历史可恢复）
 > 术语：遵循 `docs/backlog/00-roadmap-authoring-guide.md`（里程碑无状态，工作项携带 todo/ready/done）
 
@@ -10,7 +10,7 @@ mobile-flux-migration-roadmap（F1-F8）完成了页面**结构与 API 面**的�
 
 ## Work Item Status
 
-- V0. 诊断通道闭环（编译诊断可见化）: `todo`
+- V0. 诊断通道闭环（编译诊断可见化）: `done`（2026-11-01：壳 env 接入 reportSchemaDiagnostics→fluxDebug phase=diagnostic（不受调试开关限制）；strictValidation 运行时开关（`?strictValidation=true`/localStorage/全局键）修复了显式 false 屏蔽诊断上报的接线缺口；e2e 零诊断门禁 assertNoFluxSchemaDiagnostics（FLUX_E2E_DIAGNOSTICS_GATE=0 可降级）；新 spec 双向验证 button.text 探针可见诊断+干净页零命中；注意 unknown-property 多以 source=core 报出，门禁按 renderer+core 双源计数。壳仓提交 2026-11-01，e2e 2/2、单测 63/63、typecheck/lint/build 绿）
 - V1. 基准恢复与截图对照管线: `todo`
 - V2. 壳设计系统升级（mall-* CSS v2 tokens）: `todo`
 - V3. 首页视觉保真（banner 轮播/金刚区图标/秒杀进度条/商品卡 v2）: `todo`
