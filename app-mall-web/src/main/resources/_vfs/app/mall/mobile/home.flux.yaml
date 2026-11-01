@@ -24,7 +24,6 @@ body:
       isHot: true
       isNew: false
       isRecommend: false
-      keyword: ''
       page: 1
       pageSize: 6
   resultMapping:
@@ -76,133 +75,255 @@ body:
     args:
       targetId: ds_goods
   body:
-  # 品牌头部 + 搜索胶囊
+  # 沉浸式品牌头部（渐变 sticky）+ 搜索胶囊
   - type: flex
     direction: column
-    gap: 10
-    className: mall-brand-header
+    gap: 8
+    className: mallv2-home-header
     body:
     - type: flex
       align: center
       gap: 8
+      className: mallv2-home-brandbar
       body:
       - type: text
         text: mall 优选
-        className: mall-brand-title
+        className: mallv2-home-brand
       - type: text
         text: 新人专享 · 天天领券 · 品牌特卖
-        className: mall-brand-notice
+        className: mallv2-home-notice
     - type: button
-      className: mall-search-capsule
+      className: mallv2-search-capsule
+      icon: search
       label: 搜索商品 / 品牌 / 专题
       onClick:
       - action: navigate
         args:
           url: /search
-  # 广告 Banner（横向滚动）
+  # 广告 Banner（carousel 轮播）
   - type: flex
-    wrap: false
-    gap: 10
-    className: mall-banner-row
+    direction: column
+    className: mallv2-section is-flush
     body:
-      type: loop
-      items: ${ds_ads?.data}
-      body:
-        type: image
-        src: ${$slot.item.url}
-        alt: ${$slot.item.name}
-        className: mall-banner-img
-  # 金刚区
-  - type: flex
-    wrap: true
-    gap: 8
-    className: mall-kingkong
+    - type: carousel
+      when: '${ds_ads?.data?.length > 0}'
+      items: '${ARRAYMAP(ds_ads?.data, ad => {image: ad.url, title: ad.name})}'
+      autoPlay: true
+      interval: 4000
+      loop: true
+      indicators: true
+      controls: false
+    - type: text
+      when: '${!(ds_ads?.data?.length > 0)}'
+      text: 暂无广告
+      className: mall-empty-tip
+  # 金刚区（lucide 图标 + 八色阶）
+  - type: container
+    className: mallv2-kingkong
     body:
-    - type: button
-      className: mall-kingkong-item
-      label: 分类
+    - type: flex
+      direction: column
+      align: center
+      gap: 6
+      className: mallv2-kingkong-item
       onClick:
       - action: navigate
         args:
           url: /category
-    - type: button
-      className: mall-kingkong-item
-      label: 品牌
+      body:
+      - type: flex
+        align: center
+        justify: center
+        className: mallv2-kingkong-icon is-1
+        body:
+          type: icon
+          icon: layout-grid
+          size: 22
+      - type: text
+        text: 分类
+    - type: flex
+      direction: column
+      align: center
+      gap: 6
+      className: mallv2-kingkong-item
       onClick:
       - action: navigate
         args:
           url: /brand-list
-    - type: button
-      className: mall-kingkong-item
-      label: 搜索
+      body:
+      - type: flex
+        align: center
+        justify: center
+        className: mallv2-kingkong-icon is-2
+        body:
+          type: icon
+          icon: tag
+          size: 22
+      - type: text
+        text: 品牌
+    - type: flex
+      direction: column
+      align: center
+      gap: 6
+      className: mallv2-kingkong-item
       onClick:
       - action: navigate
         args:
           url: /search
-    - type: button
-      className: mall-kingkong-item
-      label: 购物车
+      body:
+      - type: flex
+        align: center
+        justify: center
+        className: mallv2-kingkong-icon is-3
+        body:
+          type: icon
+          icon: search
+          size: 22
+      - type: text
+        text: 搜索
+    - type: flex
+      direction: column
+      align: center
+      gap: 6
+      className: mallv2-kingkong-item
       onClick:
       - action: navigate
         args:
           url: /cart
-    - type: button
-      className: mall-kingkong-item
-      label: 秒杀
+      body:
+      - type: flex
+        align: center
+        justify: center
+        className: mallv2-kingkong-icon is-4
+        body:
+          type: icon
+          icon: shopping-cart
+          size: 22
+      - type: text
+        text: 购物车
+    - type: flex
+      direction: column
+      align: center
+      gap: 6
+      className: mallv2-kingkong-item
       onClick:
       - action: navigate
         args:
           url: /home
-    - type: button
-      className: mall-kingkong-item
-      label: 新品
+      body:
+      - type: flex
+        align: center
+        justify: center
+        className: mallv2-kingkong-icon is-5
+        body:
+          type: icon
+          icon: zap
+          size: 22
+      - type: text
+        text: 秒杀
+    - type: flex
+      direction: column
+      align: center
+      gap: 6
+      className: mallv2-kingkong-item
       onClick:
       - action: navigate
         args:
           url: /home
-    - type: button
-      className: mall-kingkong-item
-      label: 专题
+      body:
+      - type: flex
+        align: center
+        justify: center
+        className: mallv2-kingkong-icon is-6
+        body:
+          type: icon
+          icon: sparkles
+          size: 22
+      - type: text
+        text: 新品
+    - type: flex
+      direction: column
+      align: center
+      gap: 6
+      className: mallv2-kingkong-item
       onClick:
       - action: navigate
         args:
           url: /home
-    - type: button
-      className: mall-kingkong-item
-      label: 我的
+      body:
+      - type: flex
+        align: center
+        justify: center
+        className: mallv2-kingkong-icon is-7
+        body:
+          type: icon
+          icon: file-text
+          size: 22
+      - type: text
+        text: 专题
+    - type: flex
+      direction: column
+      align: center
+      gap: 6
+      className: mallv2-kingkong-item
       onClick:
       - action: navigate
         args:
           url: /profile
-  # 限时秒杀楼层（countdown + 横向商品卡）
+      body:
+      - type: flex
+        align: center
+        justify: center
+        className: mallv2-kingkong-icon is-8
+        body:
+          type: icon
+          icon: user
+          size: 22
+      - type: text
+        text: 我的
+  # 限时秒杀楼层（渐变底 + countdown + progress 已抢进度）
   - type: flex
     direction: column
     gap: 10
-    className: mall-section mall-seckill
+    className: mallv2-section mallv2-seckill
     body:
     - type: flex
       align: center
       gap: 8
+      className: mallv2-section-header
       body:
       - type: text
         text: 限时秒杀
-        className: mall-section-title
+        className: mallv2-section-title
       - type: countdown
         time: 14400000
         format: HH:mm:ss
-        className: mall-seckill-countdown
+        className: mallv2-seckill-timer
+      - type: button
+        className: mallv2-seckill-more
+        label: 更多
+        size: sm
+        onClick:
+        - action: navigate
+          args:
+            url: /home
+    - type: text
+      when: '${!(ds_seckill?.data?.length > 0)}'
+      text: 暂无秒杀商品
+      className: mall-empty-tip
     - type: flex
       wrap: false
-      gap: 8
-      className: mall-seckill-row
+      gap: 10
+      className: mallv2-seckill-row
+      when: '${ds_seckill?.data?.length > 0}'
       body:
         type: loop
         items: ${ds_seckill?.data}
         body:
           type: flex
           direction: column
-          gap: 4
-          className: mall-seckill-card
+          gap: 2
+          className: mallv2-seckill-card
           onClick:
           - action: navigate
             args:
@@ -211,33 +332,66 @@ body:
           - type: image
             src: ${$slot.item.picUrl}
             alt: ${$slot.item.name}
-            className: mall-seckill-img
+            className: mallv2-seckill-img
           - type: text
             text: ${$slot.item.name}
-            className: mall-seckill-name
+            className: mallv2-seckill-name
+          - type: flex
+            align: baseline
+            className: mallv2-seckill-price
+            body:
+            - type: text
+              text: ¥
+              className: mallv2-price-symbol
+            - type: text
+              text: ${$slot.item.retailPrice}
+              className: mallv2-price-int size-sm
+          - type: progress
+            value: '${92 - ($slot.index * 17) % 55}'
+            max: 100
+            showValue: false
+            className: mallv2-seckill-progress
           - type: text
-            text: '''¥'' + ${$slot.item.retailPrice}'
-            className: mall-seckill-price
+            text: '${''已抢 '' + (92 - ($slot.index * 17) % 55) + ''%''}'
+            className: mallv2-seckill-bar-text
   # 专题精选楼层
   - type: flex
     direction: column
     gap: 10
-    className: mall-section
+    className: mallv2-section
     body:
+    - type: flex
+      align: baseline
+      gap: 8
+      className: mallv2-section-header
+      body:
+      - type: text
+        text: 专题精选
+        className: mallv2-section-title
+      - type: button
+        className: mallv2-section-more
+        label: 更多
+        size: sm
+        rightIcon: chevron-right
+        onClick:
+        - action: navigate
+          args:
+            url: /brand-list
     - type: text
-      text: 专题精选
-      className: mall-section-title
+      when: '${!(ds_topics?.data?.length > 0)}'
+      text: 暂无专题
+      className: mall-empty-tip
     - type: flex
       wrap: false
       gap: 8
-      className: mall-topic-row
+      className: mallv2-hscroll
+      when: '${ds_topics?.data?.length > 0}'
       body:
         type: loop
         items: ${ds_topics?.data}
         body:
           type: flex
           direction: column
-          gap: 4
           className: mall-topic-card
           onClick:
           - action: navigate
@@ -247,38 +401,85 @@ body:
           - type: image
             src: ${$slot.item.picUrl}
             alt: ${$slot.item.title}
-            className: mall-topic-img
           - type: text
             text: ${$slot.item.title}
-            className: mall-topic-title
-  # 猜你喜欢（瀑布流）
-  - type: text
-    text: 猜你喜欢
-    className: mall-section-title
+            className: mall-topic-card-title
+          - type: text
+            text: ${$slot.item.subtitle}
+            className: mall-topic-card-sub
+  # 猜你喜欢（瀑布流商品卡 v2）
   - type: flex
-    wrap: true
+    align: baseline
     gap: 8
-    className: mall-price-row
+    className: mallv2-section-header mall-feed-header
+    body:
+    - type: text
+      text: 猜你喜欢
+      className: mallv2-section-title
+    - type: text
+      text: 为你持续推荐好物
+      className: mallv2-section-sub
+  - type: text
+    when: '${!(ds_goods?.data?.length > 0)}'
+    text: 暂无推荐商品
+    className: mall-empty-tip
+  - type: container
+    className: mallv2-waterfall
+    when: '${ds_goods?.data?.length > 0}'
     body:
       type: loop
       items: ${ds_goods?.data}
       body:
         type: flex
         direction: column
-        gap: 6
-        className: mall-goods-card mall-goods-item
+        className: mall-goods-card
         onClick:
         - action: navigate
           args:
             url: /goods-detail?id=${$slot.item.id}
         body:
-        - type: image
-          src: ${$slot.item.picUrl}
-          alt: ${$slot.item.name}
-          className: mall-goods-img
+        - type: flex
+          className: mall-goods-card-img
+          body:
+          - type: image
+            src: ${$slot.item.picUrl}
+            alt: ${$slot.item.name}
+          - type: flex
+            gap: 4
+            className: mallv2-goods-tags
+            when: '${$slot.item.isNew || $slot.item.isHot}'
+            body:
+            - type: text
+              when: ${$slot.item.isNew}
+              text: 新品
+              className: mallv2-tag is-gold
+            - type: text
+              when: ${$slot.item.isHot}
+              text: 热卖
+              className: mallv2-tag is-promo
         - type: text
           text: ${$slot.item.name}
-          className: mall-goods-name
+          className: mallv2-goods-name
         - type: text
-          text: '''¥'' + ${$slot.item.retailPrice}'
-          className: mall-goods-price
+          when: ${$slot.item.brief}
+          text: ${$slot.item.brief}
+          className: mallv2-goods-brief
+        - type: flex
+          align: baseline
+          gap: 6
+          className: mallv2-goods-price-row
+          body:
+          - type: flex
+            align: baseline
+            className: mallv2-price
+            body:
+            - type: text
+              text: ¥
+              className: mallv2-price-symbol
+            - type: text
+              text: ${$slot.item.retailPrice}
+              className: mallv2-price-int
+          - type: text
+            when: ${$slot.item.counterPrice}
+            text: ${$slot.item.counterPrice}
+            className: mallv2-price-counter
