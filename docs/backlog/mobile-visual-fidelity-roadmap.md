@@ -11,7 +11,7 @@ mobile-flux-migration-roadmap（F1-F8）完成了页面**结构与 API 面**的�
 ## Work Item Status
 
 - V0. 诊断通道闭环（编译诊断可见化）: `done`（2026-11-01：壳 env 接入 reportSchemaDiagnostics→fluxDebug phase=diagnostic（不受调试开关限制）；strictValidation 运行时开关（`?strictValidation=true`/localStorage/全局键）修复了显式 false 屏蔽诊断上报的接线缺口；e2e 零诊断门禁 assertNoFluxSchemaDiagnostics（FLUX_E2E_DIAGNOSTICS_GATE=0 可降级）；新 spec 双向验证 button.text 探针可见诊断+干净页零命中；注意 unknown-property 多以 source=core 报出，门禁按 renderer+core 双源计数。壳仓提交 2026-11-01，e2e 2/2、单测 63/63、typecheck/lint/build 绿）
-- V1. 基准恢复与截图对照管线: `todo`
+- V1. 基准恢复与截图对照管线: `done`（2026-11-01：flux 仓 git worktree 恢复 TSX app 至 dc4d8bf97^（nop-chaos-flux-wt/nop-chaos-flux-baseline，5174 独立端口，未回主工作区）；e2e/visual-compare.mjs 一条命令对 12 页双端截图（390×844@2x，双端同连后端）并产出 compare.html 对照清单页；产物与复现步骤入库 docs/testing/visual-fidelity/（README + 2026-11-01 对照图）。管线调试实证：壳 URL 携 profile=mobile/#（斜杠混入 profile）会致 siteId=mobile/ 触发后端 unknown-site → ServerErrorPage，脚本已按 origin+hash 拼接规避）
 - V2. 壳设计系统升级（mall-* CSS v2 tokens）: `todo`
 - V3. 首页视觉保真（banner 轮播/金刚区图标/秒杀进度条/商品卡 v2）: `todo`
 - V4. 商品详情视觉保真（SKU 抽屉化/收藏态/评价星级分布/详情富文本图）: `todo`
