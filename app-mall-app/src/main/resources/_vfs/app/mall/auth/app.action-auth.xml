@@ -9,7 +9,7 @@
     <site id="mobile">
         <resource id="mobile-home" displayName="商城首页" resourceType="TOPM" routePath="/home"
                   component="FLUX" noAuth="true" orderNo="1">
-            <meta>{"schemaPath":"/app/mall/mobile/home.flux.yaml"}</meta>
+            <meta>{"schemaPath":"/app/mall/mobile/home.flux.yaml","tab":{"icon":"fa-house","label":"首页","order":1}}</meta>
         </resource>
         <resource id="mobile-goods-detail" displayName="商品详情" resourceType="MENU" routePath="/goods-detail"
                   component="FLUX" noAuth="true" orderNo="2">
@@ -17,7 +17,7 @@
         </resource>
         <resource id="mobile-category" displayName="分类" resourceType="MENU" routePath="/category"
                   component="FLUX" noAuth="true" orderNo="3">
-            <meta>{"schemaPath":"/app/mall/mobile/category.flux.yaml"}</meta>
+            <meta>{"schemaPath":"/app/mall/mobile/category.flux.yaml","tab":{"icon":"fa-table-cells","order":2}}</meta>
         </resource>
         <resource id="mobile-search" displayName="搜索" resourceType="MENU" routePath="/search"
                   component="FLUX" noAuth="true" orderNo="4">
@@ -45,7 +45,7 @@
         </resource>
         <resource id="mobile-cart" displayName="购物车" resourceType="MENU" routePath="/cart"
                   component="FLUX" orderNo="10">
-            <meta>{"schemaPath":"/app/mall/mobile/cart.flux.yaml"}</meta>
+            <meta>{"schemaPath":"/app/mall/mobile/cart.flux.yaml","tab":{"icon":"fa-cart-shopping","order":3}}</meta>
         </resource>
         <resource id="mobile-checkout" displayName="结算" resourceType="MENU" routePath="/checkout"
                   component="FLUX" orderNo="11">
@@ -53,7 +53,7 @@
         </resource>
         <resource id="mobile-profile" displayName="个人中心" resourceType="MENU" routePath="/profile"
                   component="FLUX" noAuth="true" orderNo="12">
-            <meta>{"schemaPath":"/app/mall/mobile/profile.flux.yaml"}</meta>
+            <meta>{"schemaPath":"/app/mall/mobile/profile.flux.yaml","tab":{"icon":"fa-user","label":"我的","order":4}}</meta>
         </resource>
     </site>
 </auth>
