@@ -13,8 +13,6 @@ body:
       query: {}
       offset: 0
       limit: 200
-  resultMapping:
-    data: ${payload?.data?.items}
   initialData: []
   silent: true
 # 顶栏
@@ -53,7 +51,7 @@ body:
   className: mall-cart-list
   body:
     type: loop
-    items: ${ds_cart?.data}
+    items: ${ds_cart?.items}
     body:
       type: swipe-cell
       direction: left
@@ -152,7 +150,7 @@ body:
   className: mall-goods-action-bar
   body:
   - type: text
-    text: 共 ${ds_cart?.data?.length || 0} 件商品
+    text: 共 ${ds_cart?.items?.length || 0} 件商品
     className: mall-cart-count
   - type: button
     label: 去结算

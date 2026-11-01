@@ -22,14 +22,14 @@ body:
     className: mall-profile-avatar
     body:
     - type: text
-      text: '${ds_user?.data?.userName ? ds_user?.data?.userName[0] : ''客''}'
+      text: '${ds_user?.userName ? ds_user?.userName[0] : ''客''}'
       className: mall-profile-avatar-text
   - type: flex
     direction: column
     gap: 2
     body:
     - type: text
-      text: ${ds_user?.data?.userName || '未登录'}
+      text: ${ds_user?.userName || '未登录'}
       className: mall-profile-name
     - type: text
       text: 欢迎来到 mall 优选

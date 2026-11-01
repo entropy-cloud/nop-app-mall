@@ -65,7 +65,7 @@ body:
     gap: 6
     body:
       type: loop
-      items: ${ds_hot?.data}
+      items: ${ds_hot?.items}
       body:
         type: button
         label: ${$slot.item.keyword}
@@ -98,7 +98,7 @@ body:
     className: mall-price-row
     body:
       type: loop
-      items: ${ds_results?.data}
+      items: ${ds_results?.items}
       body:
         type: flex
         direction: column

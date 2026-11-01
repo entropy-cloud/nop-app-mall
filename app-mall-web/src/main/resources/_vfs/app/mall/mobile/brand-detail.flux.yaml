@@ -32,14 +32,14 @@ body:
   className: mall-section mall-brand-header-card
   body:
   - type: image
-    src: ${ds_brand?.data?.picUrl}
-    alt: ${ds_brand?.data?.name}
+    src: ${ds_brand?.picUrl}
+    alt: ${ds_brand?.name}
     className: mall-brand-hero
   - type: text
-    text: ${ds_brand?.data?.name}
+    text: ${ds_brand?.name}
     className: mall-section-title
   - type: text
-    text: ${ds_brand?.data?.simpleDesc || ''}
+    text: ${ds_brand?.simpleDesc || ''}
     className: mall-brand-desc
 # 品牌商品流
 - type: text
@@ -51,7 +51,7 @@ body:
   className: mall-price-row
   body:
     type: loop
-    items: ${ds_goods?.data}
+    items: ${ds_goods?.items}
     body:
       type: flex
       direction: column

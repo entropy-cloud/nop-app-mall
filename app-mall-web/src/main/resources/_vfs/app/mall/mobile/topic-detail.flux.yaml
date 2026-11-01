@@ -17,15 +17,15 @@ body:
   className: mall-section mall-topic-detail
   body:
   - type: image
-    src: ${ds_topic?.data?.picUrl}
-    alt: ${ds_topic?.data?.title}
+    src: ${ds_topic?.picUrl}
+    alt: ${ds_topic?.title}
     className: mall-topic-hero
   - type: text
-    text: ${ds_topic?.data?.title}
+    text: ${ds_topic?.title}
     className: mall-section-title
   - type: text
-    text: ${ds_topic?.data?.subtitle || ''}
+    text: ${ds_topic?.subtitle || ''}
     className: mall-brand-desc
   - type: text
-    text: ${ds_topic?.data?.content || ''}
+    text: ${ds_topic?.content || ''}
     className: mall-topic-content

@@ -10,8 +10,6 @@ body:
     data:
       page: 1
       pageSize: 20
-  resultMapping:
-    data: ${payload?.data?.items}
   initialData: []
   silent: true
 - type: flex
@@ -27,7 +25,7 @@ body:
     gap: 8
     body:
       type: loop
-      items: ${ds_brands?.data}
+      items: ${ds_brands?.items}
       body:
         type: flex
         align: center

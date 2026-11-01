@@ -36,7 +36,7 @@ body:
     className: mall-category-rail
     body:
       type: loop
-      items: ${ds_tree?.data}
+      items: ${ds_tree}
       body:
         type: flex
         align: center
@@ -65,7 +65,7 @@ body:
       className: mall-price-row
       body:
         type: loop
-        items: ${ds_goods?.data}
+        items: ${ds_goods?.items}
         body:
           type: flex
           direction: column

@@ -10,8 +10,6 @@ body:
     data:
       page: 1
       pageSize: 20
-  resultMapping:
-    data: ${payload?.data?.items}
   initialData: []
   silent: true
 - type: data-source
@@ -22,12 +20,8 @@ body:
     method: post
     data:
       isHot: true
-      isNew: false
-      isRecommend: false
       page: 1
       pageSize: 6
-  resultMapping:
-    data: ${payload?.data?.items}
   initialData: []
   silent: true
 - type: data-source
@@ -39,8 +33,6 @@ body:
     data:
       page: 1
       pageSize: 10
-  resultMapping:
-    data: ${payload?.data?.items}
   initialData: []
   silent: true
 - type: data-source
@@ -52,8 +44,6 @@ body:
     data:
       page: 1
       pageSize: 10
-  resultMapping:
-    data: ${payload?.data?.items}
   initialData: []
   silent: true
 - type: pull-refresh
@@ -106,17 +96,12 @@ body:
     className: mallv2-section is-flush
     body:
     - type: carousel
-      when: '${ds_ads?.data?.length > 0}'
-      items: '${ARRAYMAP(ds_ads?.data, ad => {image: ad.url, title: ad.name})}'
+      items: '${ARRAYMAP(ds_ads?.items, ad => {image: ad.url, title: ad.name})}'
       autoPlay: true
       interval: 4000
       loop: true
       indicators: true
       controls: false
-    - type: text
-      when: '${!(ds_ads?.data?.length > 0)}'
-      text: 暂无广告
-      className: mall-empty-tip
   # 金刚区（lucide 图标 + 八色阶）
   - type: container
     className: mallv2-kingkong
@@ -307,18 +292,17 @@ body:
         - action: navigate
           args:
             url: /home
-    - type: text
-      when: '${!(ds_seckill?.data?.length > 0)}'
-      text: 暂无秒杀商品
-      className: mall-empty-tip
     - type: flex
       wrap: false
       gap: 10
       className: mallv2-seckill-row
-      when: '${ds_seckill?.data?.length > 0}'
       body:
         type: loop
-        items: ${ds_seckill?.data}
+        items: ${ds_seckill?.items}
+        empty:
+          type: text
+          text: 暂无秒杀商品
+          className: mall-empty-tip
         body:
           type: flex
           direction: column
@@ -377,18 +361,17 @@ body:
         - action: navigate
           args:
             url: /brand-list
-    - type: text
-      when: '${!(ds_topics?.data?.length > 0)}'
-      text: 暂无专题
-      className: mall-empty-tip
     - type: flex
       wrap: false
       gap: 8
       className: mallv2-hscroll
-      when: '${ds_topics?.data?.length > 0}'
       body:
         type: loop
-        items: ${ds_topics?.data}
+        items: ${ds_topics?.items}
+        empty:
+          type: text
+          text: 暂无专题
+          className: mall-empty-tip
         body:
           type: flex
           direction: column
@@ -420,15 +403,15 @@ body:
       text: 为你持续推荐好物
       className: mallv2-section-sub
   - type: text
-    when: '${!(ds_goods?.data?.length > 0)}'
+    when: '${!(ds_goods?.items?.length > 0)}'
     text: 暂无推荐商品
     className: mall-empty-tip
   - type: container
     className: mallv2-waterfall
-    when: '${ds_goods?.data?.length > 0}'
+    when: '${ds_goods?.items?.length > 0}'
     body:
       type: loop
-      items: ${ds_goods?.data}
+      items: ${ds_goods?.items}
       body:
         type: flex
         direction: column
