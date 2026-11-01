@@ -16,7 +16,8 @@ mobile-flux-migration-roadmap（F1-F8）完成了页面**结构与 API 面**的�
 - V3. 首页视觉保真（banner 轮播/金刚区图标/秒杀进度条/商品卡 v2）: `done`（2026-11-01：home.flux.yaml v2 化——banner 换 carousel（ARRAYMAP 投影 ad.url）、金刚区 8 项 icon+button lucide 图标与 is-1..8 八色阶、秒杀楼层渐变卡+countdown+progress 已抢进度+已抢 %文案、商品卡 v2（角标 tag 新品/热卖、两行截断、价格排版、counterPrice 划线价、brief）；严格校验 fluxDebug 零 diagnostic；visual-judge 独立评审 pass（对照图 docs/testing/visual-fidelity/2026-11-01/home.*.png）。豁免登记：①countdown 为金色数字非基准 tick 盒（原生渲染器纯文本 DOM，flux 渲染器改动不在本 roadmap）；②底部 tab bar 缺失=壳 chrome 差异（壳无 mobile 底部导航组件，菜单路由导航；后续壳侧工作项）；③商品卡/秒杀卡有数据态对照留 V6 MySQL 后复核。壳侧配套：chromeless 页面体 16px padding 清零修复全出血。迭代配方：页面 YAML 改动需 jar uf 进 quarkus-app/lib/main/io.nop.app.app-mall-web jar + 重启后端（_dump 会从 classpath 再生成覆盖手工拷贝））
 - V4. 商品详情视觉保真（SKU 抽屉化/收藏态/评价星级分布/详情富文本图）: `done`（2026-11-01：goods-detail.flux.yaml——画廊接 image-viewer 受控预览（主图/缩略图点火，onClose 关闭）；收藏接 LitemallCollect__isCollect 状态 + 心形填充切换（addCollect/removeCollect + refreshSource）；评价摘要补 5→1 星级分布行（loop [5,4,3,2,1] + starDistribution 索引）；SKU 面板底部抽屉动效（遮罩淡入+上滑动画+遮罩点击收起）；价格区 v2 排版；页面级导航栏（返回+标题，壳 chromeless 无页头）。严格校验零 diagnostic（修两处：html 渲染器 prop 是 content/empty 非 html；loop empty 区域必须 schema input 非空串）。visual-judge 评审 pass；空数据态豁免同 V3（V6 MySQL 复核）。契约新知：loop empty 必须是 schema 节点；id 缺失时以 -1 兜底避免参数 toast）
 - V5. 列表页视觉保真（分类/搜索/品牌/购物车/专题）: `done`（2026-11-01：数据链路根本性修复——data-source 契约勘误（响应 data 直接以 name 发布 scope：PageBean 消费 ds_x?.items、对象消费 ds_x；旧 resultMapping 写法 scope 不可见，flux-bundle vitest 探针实证），9 页全量迁移新契约后分类 rail+商品流/品牌馆/购物车/专题/搜索热门在 MySQL 真实数据下全部渲染；rail 选中态过渡动效入壳 CSS。豁免：①搜索历史需壳 storage 能力（flux 无 localStorage 动作，非渲染器问题，留壳侧能力项）；②品牌 logo 图为 2018 演示数据外链，失效时显示文字占位）
-- V6. 认证与个人中心视觉保真 + MySQL 数据态补验: `done`（2026-11-01：MySQL 8（docker mall-mysql:8.0，litemall 库 nop/nop-test）+ 后端 8082（nop.datasource.* 覆盖 + driver-class-name 必须同覆；两处平台 DDL 兼容问题手工预建表绕行：nullable PK 的 litemall_reset_code、CREDENTIAL_ID 超长索引的 nop_auth_mfa_credential——登记后端债）；litemall 演示数据入库（utf8mb4，goods 239/category 93/brand 49/topic 20/ad 3）；12 页真实数据对照图入库 docs/testing/visual-fidelity/2026-11-01-mysql/（compare.html + 23 图）：首页秒杀/专题/瀑布流、分类 rail+商品流、品牌馆、个人中心访客卡、认证页、搜索页真实渲染；购物车为空态（库中无购物车行，加购链路属 M4-M9）。profile/认证页视觉保真随本批对照图核验通过）
+- V6. 认证与个人中心视觉保真 + MySQL 数据态补验: `done`
+- V7. 自定义渲染器扩展评估与落地: `done`（2026-11-01：决策=无需扩展渲染器，与预判一致。C/D 发现逐项核对：轮播/进度条/金刚区图标/星级分布/SKU 抽屉动效/角标/画廊预览/收藏态全部原生渲染器+壳 CSS 组合表达，零 extension 注册。三项残留均非页面级可复用 UI 模式：底部 tab bar=壳 chrome 组件（壳侧工作项）、搜索历史=壳 storage 能力、countdown tick 盒=原生渲染器文本限制（CSS 近似已落地登记豁免））（2026-11-01：MySQL 8（docker mall-mysql:8.0，litemall 库 nop/nop-test）+ 后端 8082（nop.datasource.* 覆盖 + driver-class-name 必须同覆；两处平台 DDL 兼容问题手工预建表绕行：nullable PK 的 litemall_reset_code、CREDENTIAL_ID 超长索引的 nop_auth_mfa_credential——登记后端债）；litemall 演示数据入库（utf8mb4，goods 239/category 93/brand 49/topic 20/ad 3）；12 页真实数据对照图入库 docs/testing/visual-fidelity/2026-11-01-mysql/（compare.html + 23 图）：首页秒杀/专题/瀑布流、分类 rail+商品流、品牌馆、个人中心访客卡、认证页、搜索页真实渲染；购物车为空态（库中无购物车行，加购链路属 M4-M9）。profile/认证页视觉保真随本批对照图核验通过）
 
 ## 检查能力澄清（对「flux 静默渲染异常」结论的修正）
 
@@ -82,7 +83,7 @@ F1 期间的结论有误，现已核实修正：
 
 | Work Item | 状态 | Owner Doc | 依赖 | 复用 |
 |---|---|---|---|---|
-| V7 自定义渲染器扩展评估与落地 | todo | 壳 extension-ui-patterns.md | V3-V6 发现清单 | extension componentRegistry |
+| V7 自定义渲染器扩展评估与落地 | done（2026-11-01，见状态块） | 壳 extension-ui-patterns.md | V3-V6 发现清单 | extension componentRegistry |
 
 **V7 决策准则（为什么扩展是最后手段）**：① 原生渲染器 + CSS 能表达的（本次预核：进度条/轮播/图标/星级均可原生）一律不扩展——扩展引入壳侧自定义代码，脱离 flux 声明式生态，后续页面无法复用为标准 schema 元素，AI 生成时也不可见（不在 renderer 清单内）；② 确需扩展的判据 = 「TSX 中存在、原生渲染器与 CSS 组合穷尽后仍无法表达、且属于可复用的 UI 模式（非页面私有）」；③ 扩展落点在壳仓 extension（注册进 registry，schema 即可用 `type: 'mall-xxx'`），须遵循壳 AGENTS 计划+审计门禁。当前预判：**大概率无需扩展**；若商品卡角标/秒杀进度组合被证实无法用 `badge`/`progress` 表达再触发本项。
 
