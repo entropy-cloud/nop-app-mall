@@ -6,6 +6,8 @@ data:
   skuPanelOpen: false
   skuMode: cart
   selectedProduct: null
+  viewerOpen: false
+  viewerIndex: 0
 body:
 - type: data-source
   name: ds_detail
@@ -14,7 +16,7 @@ body:
     url: /r/LitemallGoods__frontDetail
     method: post
     data:
-      id: ${id}
+      id: '${id || -1}'
   initialData: null
   silent: true
 - type: data-source
@@ -28,7 +30,7 @@ body:
         filter:
           '$type': eq
           name: goodsId
-          value: ${id}
+          value: '${id || -1}'
   initialData: []
   silent: true
 - type: data-source
@@ -38,7 +40,7 @@ body:
     url: /r/LitemallGoods__getStockSemantic
     method: post
     data:
-      id: ${id}
+      id: '${id || -1}'
   initialData: null
   silent: true
 - type: data-source
@@ -51,7 +53,35 @@ body:
       goodsId: ${id}
   initialData: null
   silent: true
-# 沉浸画廊：主图 + 缩略图
+- type: data-source
+  name: ds_collect
+  action: ajax
+  args:
+    url: /r/LitemallCollect__isCollect
+    method: post
+    data:
+      type: 0
+      valueId: ${id}
+  resultMapping:
+    data: ${payload?.data === true}
+  initialData: false
+  silent: true
+# 页面导航栏（返回 + 标题；壳 chromeless 无页头）
+- type: flex
+  align: center
+  className: mall-navbar
+  body:
+  - type: button
+    icon: chevron-left
+    className: mall-navbar-back
+    onClick:
+    - action: navigate
+      args:
+        url: /home
+  - type: text
+    text: 商品详情
+    className: mall-navbar-title
+# 沉浸画廊：主图（点击预览）+ 缩略图
 - type: flex
   direction: column
   gap: 6
@@ -61,13 +91,25 @@ body:
     src: ${activeImg || ds_detail?.data?.picUrl}
     alt: ${ds_detail?.data?.name}
     className: mall-gallery-main
+    onClick:
+    - action: setValue
+      args:
+        path: viewerIndex
+        value: 0
+    - action: setValue
+      args:
+        path: viewerOpen
+        value: true
   - type: flex
     wrap: false
     gap: 6
     className: mall-gallery-thumbs
     body:
       type: loop
-      items: ${(ds_detail?.data?.gallery || '').split(',')}
+      items: '${(ds_detail?.data?.gallery || ds_detail?.data?.picUrl || '''').split('','').filter(x => x !== '''')}'
+      empty:
+        type: text
+        text: ''
       body:
         type: image
         src: ${$slot.item}
@@ -78,6 +120,14 @@ body:
           args:
             path: activeImg
             value: ${$slot.item}
+        - action: setValue
+          args:
+            path: viewerIndex
+            value: ${$slot.index}
+        - action: setValue
+          args:
+            path: viewerOpen
+            value: true
 # 价格区 + 促销标签
 - type: flex
   direction: column
@@ -91,13 +141,14 @@ body:
     - type: flex
       align: baseline
       gap: 2
+      className: mallv2-price
       body:
       - type: text
         text: ¥
-        className: mall-goods-price
+        className: mallv2-price-symbol
       - type: text
         text: ${ds_detail?.data?.retailPrice}
-        className: mall-goods-price
+        className: mallv2-price-int
     - type: text
       text: ${ds_detail?.data?.counterPrice || ''}
       className: mall-goods-counter-price
@@ -107,6 +158,7 @@ body:
   - type: flex
     wrap: false
     gap: 6
+    className: mallv2-detail-promo-row
     body:
     - type: text
       text: 新品
@@ -147,16 +199,21 @@ body:
   - type: text
     text: '›'
     className: mall-goods-sku-arrow
-# 评价摘要
+# 评价摘要（好评率 + 星级分布）
 - type: flex
   direction: column
   gap: 8
-  className: mall-section mall-comment-summary
+  className: mall-section mall-goods-comment-summary
   body:
   - type: text
     text: 评价摘要
     className: mall-section-title
+  - type: text
+    when: '${!(ds_comments?.data?.totalCount > 0)}'
+    text: 暂无评价
+    className: mall-empty-tip
   - type: flex
+    when: '${ds_comments?.data?.totalCount > 0}'
     align: center
     gap: 16
     body:
@@ -164,29 +221,158 @@ body:
       direction: column
       align: center
       gap: 2
+      className: mall-goods-comment-rate
       body:
       - type: text
         text: '${ds_comments?.data?.goodRate || 0}%'
-        className: mall-comment-rate
+        className: mall-goods-comment-rate-num
       - type: text
         text: 好评率
         className: mall-comment-label
-    - type: text
-      text: '${''共 '' + (ds_comments?.data?.totalCount || 0) + '' 条评价''}'
-      className: mall-comment-total
+    - type: flex
+      direction: column
+      gap: 2
+      className: mall-goods-comment-meta
+      body:
+      - type: text
+        text: '${''共 '' + (ds_comments?.data?.totalCount || 0) + '' 条评价''}'
+        className: mall-goods-comment-total
+      - type: flex
+        direction: column
+        gap: 2
+        className: mall-goods-comment-stars
+        body:
+          type: loop
+          items: [5, 4, 3, 2, 1]
+          body:
+            type: flex
+            align: center
+            gap: 6
+            className: mall-goods-comment-star-row
+            body:
+            - type: icon
+              icon: star
+              size: 12
+              className: mall-goods-comment-star-icon
+            - type: text
+              text: '${$slot.item} 星'
+              className: mall-goods-comment-star-label
+            - type: text
+              text: '${ds_comments?.data?.starDistribution?.[$slot.item] || 0}'
+              className: mall-goods-comment-star-count
 # 商品详情富文本（后端管控 HTML）
 - type: flex
   direction: column
   gap: 8
-  className: mall-section mall-goods-content
+  className: mall-section mall-goods-detail-content
   body:
   - type: text
     text: 商品详情
     className: mall-section-title
   - type: html
-    html: ${ds_detail?.data?.detail || '暂无详情'}
+    content: ${ds_detail?.data?.detail}
+    empty: 暂无详情
     className: mall-goods-detail-html
-# SKU 选择面板（底部抽屉）
+# 底部操作栏
+- type: flex
+  align: center
+  gap: 8
+  className: mall-goods-action-bar
+  body:
+  - type: flex
+    direction: column
+    align: center
+    gap: 2
+    className: mall-goods-action-icon
+    when: '${ds_collect?.data === true}'
+    onClick:
+    - action: ajax
+      args:
+        url: /r/LitemallCollect__removeCollect
+        method: post
+        data:
+          type: 0
+          valueId: ${id}
+      silent: true
+    - action: refreshSource
+      args:
+        targetId: ds_collect
+    - action: showToast
+      args:
+        type: success
+        message: 已取消收藏
+    body:
+    - type: icon
+      icon: heart
+      size: 22
+      className: mall-goods-collect-heart is-on
+    - type: text
+      text: 已收藏
+  - type: flex
+    direction: column
+    align: center
+    gap: 2
+    className: mall-goods-action-icon
+    when: '${ds_collect?.data !== true}'
+    onClick:
+    - action: ajax
+      args:
+        url: /r/LitemallCollect__addCollect
+        method: post
+        data:
+          type: 0
+          valueId: ${id}
+      silent: true
+    - action: refreshSource
+      args:
+        targetId: ds_collect
+    - action: showToast
+      args:
+        type: success
+        message: 已收藏
+    body:
+    - type: icon
+      icon: heart
+      size: 22
+      className: mall-goods-collect-heart
+    - type: text
+      text: 收藏
+  - type: button
+    label: 加入购物车
+    className: mall-goods-action-cart
+    onClick:
+    - action: setValue
+      args:
+        path: skuMode
+        value: cart
+    - action: setValue
+      args:
+        path: skuPanelOpen
+        value: true
+  - type: button
+    label: 立即购买
+    className: mall-btn-primary
+    onClick:
+    - action: setValue
+      args:
+        path: skuMode
+        value: buy
+    - action: setValue
+      args:
+        path: skuPanelOpen
+        value: true
+# SKU 面板遮罩 + 底部抽屉
+- type: flex
+  className: mall-sku-mask
+  when: ${skuPanelOpen}
+  onClick:
+  - action: setValue
+    args:
+      path: skuPanelOpen
+      value: false
+  body:
+    type: text
+    text: ''
 - type: flex
   direction: column
   gap: 10
@@ -222,13 +408,14 @@ body:
       - type: flex
         align: baseline
         gap: 2
+        className: mallv2-price
         body:
         - type: text
           text: ¥
-          className: mall-goods-price
+          className: mallv2-price-symbol
         - type: text
           text: ${ds_detail?.data?.retailPrice}
-          className: mall-goods-price
+          className: mallv2-price-int
   - type: text
     text: 规格数量
     className: mall-sku-label
@@ -296,48 +483,13 @@ body:
     - action: navigate
       args:
         url: '${skuMode === ''cart'' ? ''/cart'' : ''/checkout''}'
-# 底部操作栏
-- type: flex
-  align: center
-  gap: 8
-  className: mall-goods-action-bar
-  body:
-  - type: button
-    label: 收藏
-    className: mall-goods-action-icon
-    onClick:
-    - action: ajax
-      args:
-        url: /r/LitemallCollect__addCollect
-        method: post
-        data:
-          goodsId: ${id}
-      silent: true
-    - action: showToast
-      args:
-        type: success
-        message: 已收藏
-  - type: button
-    label: 加入购物车
-    className: mall-goods-action-cart
-    onClick:
-    - action: setValue
-      args:
-        path: skuMode
-        value: cart
-    - action: setValue
-      args:
-        path: skuPanelOpen
-        value: true
-  - type: button
-    label: 立即购买
-    className: mall-btn-primary
-    onClick:
-    - action: setValue
-      args:
-        path: skuMode
-        value: buy
-    - action: setValue
-      args:
-        path: skuPanelOpen
-        value: true
+# 画廊预览（image-viewer 受控）
+- type: image-viewer
+  images: '${(ds_detail?.data?.gallery || ds_detail?.data?.picUrl || '''').split('','').filter(x => x !== '''')}'
+  open: ${viewerOpen}
+  initialIndex: ${viewerIndex}
+  onClose:
+  - action: setValue
+    args:
+      path: viewerOpen
+      value: false
