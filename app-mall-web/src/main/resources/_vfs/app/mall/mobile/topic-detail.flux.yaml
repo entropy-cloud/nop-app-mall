@@ -1,6 +1,20 @@
 type: page
 title: 专题详情
 body:
+- type: flex
+  align: center
+  className: mall-navbar
+  body:
+  - type: button
+    icon: chevron-left
+    className: mall-navbar-back
+    onClick:
+    - action: navigate
+      args:
+        url: /home
+  - type: text
+    text: '${ds_topic?.title || ''专题详情''}'
+    className: mall-navbar-title
 - type: data-source
   name: ds_topic
   action: ajax
@@ -8,10 +22,15 @@ body:
     url: /r/LitemallTopic__frontDetail
     method: post
     data:
-      id: ${id}
+      id: '${id || -1}'
   initialData: null
   silent: true
+- type: text
+  when: '${!ds_topic}'
+  text: 专题不存在或已下线
+  className: mall-empty-tip
 - type: flex
+  when: '${!!ds_topic}'
   direction: column
   gap: 10
   className: mall-section mall-topic-detail
@@ -26,6 +45,7 @@ body:
   - type: text
     text: ${ds_topic?.subtitle || ''}
     className: mall-brand-desc
-  - type: text
-    text: ${ds_topic?.content || ''}
+  - type: html
+    content: ${ds_topic?.content}
+    empty: 暂无专题内容
     className: mall-topic-content

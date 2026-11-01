@@ -3,6 +3,7 @@ title: 搜索
 data:
   keyword: ''
   searched: false
+  searchHistory: []
 body:
 - type: data-source
   name: ds_hot
@@ -29,27 +30,92 @@ body:
   initFetch: false
   initialData: []
   silent: true
-# 搜索栏
+# 搜索头部：返回 + 通栏灰胶囊（基准单行构图）
 - type: flex
   align: center
   gap: 8
-  className: mall-search-bar
+  className: mall-navbar
   body:
-  - type: input-text
-    name: keyword
-    placeholder: 搜索商品 / 品牌 / 专题
-    className: mall-search-input
   - type: button
-    label: 搜索
-    className: mall-btn-primary mall-search-btn
+    icon: chevron-left
+    className: mall-navbar-back
     onClick:
-    - action: setValue
+    - action: navigate
       args:
-        path: searched
-        value: true
-    - action: refreshSource
-      args:
-        targetId: ds_results
+        url: /home
+  - type: flex
+    align: center
+    gap: 6
+    className: mall-search-input-wrap
+    body:
+    - type: icon
+      icon: search
+      size: 16
+    - type: input-text
+      name: keyword
+      placeholder: 搜索商品
+      className: mall-search-input
+    - type: button
+      label: 搜索
+      className: mall-history-clear
+      onClick:
+      - action: setValue
+        args:
+          path: searched
+          value: true
+      - action: setValue
+        args:
+          path: searchHistory
+          value: '${CONCAT([keyword], searchHistory)}'
+      - action: refreshSource
+        args:
+          targetId: ds_results
+# 搜索历史（会话级，未搜索时展示）
+- type: flex
+  direction: column
+  gap: 8
+  className: mall-section
+  when: ${!searched}
+  body:
+  - type: flex
+    align: center
+    gap: 6
+    className: mall-floor-header
+    body:
+    - type: icon
+      icon: clock
+      size: 16
+    - type: text
+      text: 搜索历史
+      className: mall-floor-title
+    - type: button
+      label: 清空
+      className: mall-history-clear
+      when: '${searchHistory?.length > 0}'
+      onClick:
+      - action: setValue
+        args:
+          path: searchHistory
+          value: []
+  - type: text
+    when: '${searchHistory?.length === 0}'
+    text: 暂无搜索历史
+    className: mall-empty-tip
+  - type: flex
+    wrap: true
+    gap: 6
+    body:
+      type: loop
+      items: ${searchHistory}
+      body:
+        type: button
+        label: ${$slot.item}
+        className: mall-tag
+        onClick:
+        - action: setValue
+          args:
+            path: keyword
+            value: ${$slot.item}
 # 热门搜索（未搜索时展示）
 - type: flex
   direction: column
@@ -57,19 +123,24 @@ body:
   className: mall-section
   when: ${!searched}
   body:
-  - type: text
-    text: 热门搜索
-    className: mall-section-title
+  - type: flex
+    align: center
+    gap: 6
+    className: mall-floor-header
+    body:
+    - type: text
+      text: 热门搜索
+      className: mall-floor-title
   - type: flex
     wrap: true
     gap: 6
     body:
       type: loop
-      items: ${ds_hot?.items}
+      items: ${ds_hot}
       body:
         type: button
         label: ${$slot.item.keyword}
-        className: mall-hot-keyword
+        className: mall-tag mall-tag-hot
         onClick:
         - action: setValue
           args:

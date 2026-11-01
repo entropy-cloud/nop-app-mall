@@ -23,10 +23,11 @@ body:
   body:
   - type: text
     text: 购物车
-    className: mall-section-title
+    className: mall-navbar-title
   - type: button
     label: 清空
     className: mall-cart-clear
+    when: '${ds_cart?.items?.length > 0}'
     onClick:
     - action: confirm
       args:
@@ -143,11 +144,11 @@ body:
                 - action: refreshSource
                   args:
                     targetId: ds_cart
-# 底部结算栏（M4 上线前的占位入口）
+# 底部结算栏（M4 上线前的占位入口；空车时置灰）
 - type: flex
   align: center
   justify: between
-  className: mall-goods-action-bar
+  className: mall-cart-footer
   body:
   - type: text
     text: 共 ${ds_cart?.items?.length || 0} 件商品
@@ -155,6 +156,7 @@ body:
   - type: button
     label: 去结算
     className: mall-btn-primary
+    when: '${ds_cart?.items?.length > 0}'
     onClick:
     - action: showToast
       args:
@@ -163,3 +165,7 @@ body:
     - action: navigate
       args:
         url: /checkout
+  - type: button
+    label: 去结算
+    className: mall-btn-disabled
+    when: '${!(ds_cart?.items?.length > 0)}'

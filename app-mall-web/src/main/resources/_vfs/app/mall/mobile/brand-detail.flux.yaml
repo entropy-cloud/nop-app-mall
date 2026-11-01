@@ -1,6 +1,20 @@
 type: page
 title: 品牌详情
 body:
+- type: flex
+  align: center
+  className: mall-navbar
+  body:
+  - type: button
+    icon: chevron-left
+    className: mall-navbar-back
+    onClick:
+    - action: navigate
+      args:
+        url: /home
+  - type: text
+    text: '${ds_brand?.name || ''品牌详情''}'
+    className: mall-navbar-title
 - type: data-source
   name: ds_brand
   action: ajax
@@ -8,7 +22,7 @@ body:
     url: /r/LitemallBrand__frontDetail
     method: post
     data:
-      id: ${id}
+      id: '${id || -1}'
   initialData: null
   silent: true
 - type: data-source
@@ -24,8 +38,14 @@ body:
       pageSize: 10
   initialData: []
   silent: true
+# 空态
+- type: text
+  when: '${!ds_brand}'
+  text: 品牌不存在或已下线
+  className: mall-empty-tip
 # 品牌信息头
 - type: flex
+  when: '${!!ds_brand}'
   direction: column
   align: center
   gap: 6
@@ -39,43 +59,57 @@ body:
     text: ${ds_brand?.name}
     className: mall-section-title
   - type: text
-    text: ${ds_brand?.simpleDesc || ''}
+    text: ${ds_brand?.desc || ds_brand?.simpleDesc || ''}
     className: mall-brand-desc
 # 品牌商品流
-- type: text
-  text: 品牌商品
-  className: mall-section-title
 - type: flex
-  wrap: true
+  direction: column
   gap: 8
-  className: mall-price-row
+  className: mall-section
   body:
-    type: loop
-    items: ${ds_goods?.items}
+  - type: text
+    text: 品牌商品
+    className: mall-section-title
+  - type: text
+    when: '${!(ds_goods?.items?.length > 0)}'
+    text: 该品牌暂无商品
+    className: mall-empty-tip
+  - type: flex
+    wrap: true
+    gap: 8
+    className: mall-price-row
+    when: '${ds_goods?.items?.length > 0}'
     body:
-      type: flex
-      direction: column
-      gap: 6
-      className: mall-goods-card mall-goods-item
-      onClick:
-      - action: navigate
-        args:
-          url: '${''/goods-detail?id='' + $slot.item.id}'
+      type: loop
+      items: ${ds_goods?.items}
       body:
-      - type: image
-        src: ${$slot.item.picUrl}
-        alt: ${$slot.item.name}
-        className: mall-goods-img
-      - type: text
-        text: ${$slot.item.name}
-        className: mall-goods-name
-      - type: flex
-        align: baseline
-        gap: 2
+        type: flex
+        direction: column
+        gap: 6
+        className: mall-goods-card mall-goods-item
+        onClick:
+        - action: navigate
+          args:
+            url: '${''/goods-detail?id='' + $slot.item.id}'
         body:
+        - type: image
+          src: ${$slot.item.picUrl}
+          alt: ${$slot.item.name}
+          className: mall-goods-img
         - type: text
-          text: ¥
-          className: mall-goods-price
-        - type: text
-          text: ${$slot.item.retailPrice}
-          className: mall-goods-price
+          text: ${$slot.item.name}
+          className: mall-goods-name
+        - type: flex
+          align: baseline
+          gap: 2
+          className: mallv2-price
+          body:
+          - type: text
+            text: ¥
+            className: mallv2-price-symbol
+          - type: text
+            text: ${$slot.item.retailPrice}
+            className: mallv2-price-int
+          - type: text
+            text: '${MOD(ROUND($slot.item.retailPrice * 100), 100) < 10 ? ''0'' : ''''}${MOD(ROUND($slot.item.retailPrice * 100), 100)}'
+            className: mallv2-price-dec

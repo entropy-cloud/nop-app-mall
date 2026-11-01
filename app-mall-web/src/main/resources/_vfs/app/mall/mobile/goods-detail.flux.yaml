@@ -2,6 +2,7 @@ type: page
 title: 商品详情
 data:
   activeImg: null
+  activeImgIndex: 0
   skuNumber: 1
   skuPanelOpen: false
   skuMode: cart
@@ -40,7 +41,7 @@ body:
     url: /r/LitemallGoods__getStockSemantic
     method: post
     data:
-      id: '${id || -1}'
+      goodsId: '${id || -1}'
   initialData: null
   silent: true
 - type: data-source
@@ -77,10 +78,16 @@ body:
       args:
         url: /home
   - type: text
-    text: 商品详情
+    text: '${ds_detail?.name || ''商品详情''}'
     className: mall-navbar-title
+# 空态（记录不存在/接口失败）
+- type: text
+  when: '${!ds_detail}'
+  text: 商品不存在或已下线
+  className: mall-empty-tip
 # 沉浸画廊：主图（点击预览）+ 缩略图
 - type: flex
+  when: '${!!ds_detail}'
   direction: column
   gap: 6
   className: mall-gallery
@@ -98,6 +105,21 @@ body:
       args:
         path: viewerOpen
         value: true
+  - type: flex
+    className: mall-gallery-meta
+    body:
+    - type: flex
+      className: mall-gallery-dots
+      body:
+        type: loop
+        items: '${(ds_detail?.gallery || '''').split('','').filter(x => x !== '''')}'
+        body:
+          type: text
+          text: ●
+          className: '${$slot.index === (activeImgIndex ?? 0) ? ''mall-gallery-dot is-active'' : ''mall-gallery-dot''}'
+    - type: text
+      text: '${(activeImgIndex ?? 0) + 1}/${(ds_detail?.gallery || '''').split('','').length}'
+      className: mall-gallery-index
   - type: flex
     wrap: false
     gap: 6
@@ -120,6 +142,10 @@ body:
             value: ${$slot.item}
         - action: setValue
           args:
+            path: activeImgIndex
+            value: ${$slot.index}
+        - action: setValue
+          args:
             path: viewerIndex
             value: ${$slot.index}
         - action: setValue
@@ -128,6 +154,7 @@ body:
             value: true
 # 价格区 + 促销标签
 - type: flex
+  when: '${!!ds_detail}'
   direction: column
   gap: 6
   className: mall-section mall-goods-info
@@ -147,12 +174,13 @@ body:
       - type: text
         text: ${ds_detail?.retailPrice}
         className: mallv2-price-int
+      - type: text
+        text: '${MOD(ROUND(ds_detail?.retailPrice * 100), 100) < 10 ? ''0'' : ''''}${MOD(ROUND(ds_detail?.retailPrice * 100), 100)}'
+        className: mallv2-price-dec
     - type: text
-      text: ${ds_detail?.counterPrice || ''}
-      className: mall-goods-counter-price
-    - type: text
-      text: ${ds_stock?.label || ''}
-      className: mall-goods-stock
+      when: '${!!ds_detail?.counterPrice}'
+      text: '${''¥'' + ds_detail?.counterPrice}'
+      className: mallv2-price-counter
   - type: flex
     wrap: false
     gap: 6
@@ -160,21 +188,26 @@ body:
     body:
     - type: text
       text: 新品
-      className: '${ds_detail?.isNew ? ''mall-promo-tag is-gold'' : ''mall-promo-tag is-hidden''}'
+      className: '${ds_detail?.isNew ? ''mallv2-tag is-gold'' : ''mall-promo-tag is-hidden''}'
     - type: text
       text: 热卖
-      className: '${ds_detail?.isHot ? ''mall-promo-tag is-promo'' : ''mall-promo-tag is-hidden''}'
+      className: '${ds_detail?.isHot ? ''mallv2-tag is-promo'' : ''mall-promo-tag is-hidden''}'
     - type: text
       text: 七天无理由退货
-      className: mall-promo-tag is-soft
+      className: mallv2-tag is-soft
   - type: text
     text: ${ds_detail?.name}
     className: mall-goods-name
   - type: text
     text: ${ds_detail?.brief || ''}
     className: mall-goods-brief
+  - type: text
+    when: '${!!ds_stock?.label}'
+    text: ${ds_stock?.label}
+    className: mall-goods-stock
 # SKU 触发行（打开选择面板）
 - type: flex
+  when: '${!!ds_detail}'
   align: center
   gap: 8
   className: mall-goods-sku-trigger
@@ -199,6 +232,7 @@ body:
     className: mall-goods-sku-arrow
 # 评价摘要（好评率 + 星级分布）
 - type: flex
+  when: '${!!ds_detail}'
   direction: column
   gap: 8
   className: mall-section mall-goods-comment-summary
@@ -260,6 +294,7 @@ body:
               className: mall-goods-comment-star-count
 # 商品详情富文本（后端管控 HTML）
 - type: flex
+  when: '${!!ds_detail}'
   direction: column
   gap: 8
   className: mall-section mall-goods-detail-content
@@ -273,6 +308,7 @@ body:
     className: mall-goods-detail-html
 # 底部操作栏
 - type: flex
+  when: '${!!ds_detail}'
   align: center
   gap: 8
   className: mall-goods-action-bar

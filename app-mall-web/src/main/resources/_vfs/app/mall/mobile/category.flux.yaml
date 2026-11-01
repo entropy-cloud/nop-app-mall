@@ -19,12 +19,24 @@ body:
     url: /r/LitemallGoods__frontList
     method: post
     data:
-      categoryId: ${activeCategory}
+      categoryId: '${activeCategory || ds_tree?.[0]?.id || -1}'
       brandId: ''
       page: 1
       pageSize: 10
   initialData: []
   silent: true
+- type: flex
+  align: center
+  className: mall-category-searchbar
+  body:
+  - type: button
+    icon: search
+    label: 搜索商品
+    className: mallv2-search-capsule
+    onClick:
+    - action: navigate
+      args:
+        url: /search
 - type: flex
   gap: 0
   className: mall-category-layout
@@ -40,7 +52,7 @@ body:
       body:
         type: flex
         align: center
-        className: '${activeCategory === $slot.item.id ? ''mall-category-rail-item is-active'' : ''mall-category-rail-item''}'
+        className: '${(activeCategory || ds_tree?.[0]?.id) === $slot.item.id ? ''mall-category-rail-item is-active'' : ''mall-category-rail-item''}'
         onClick:
         - action: setValue
           args:
@@ -59,10 +71,15 @@ body:
     gap: 10
     className: mall-category-content
     body:
+    - type: text
+      when: '${!(ds_goods?.items?.length > 0)}'
+      text: 该分类暂无商品
+      className: mall-empty-tip
     - type: flex
       wrap: true
       gap: 8
       className: mall-price-row
+      when: '${ds_goods?.items?.length > 0}'
       body:
         type: loop
         items: ${ds_goods?.items}
@@ -86,10 +103,14 @@ body:
           - type: flex
             align: baseline
             gap: 2
+            className: mallv2-price
             body:
             - type: text
               text: ¥
-              className: mall-goods-price
+              className: mallv2-price-symbol
             - type: text
               text: ${$slot.item.retailPrice}
-              className: mall-goods-price
+              className: mallv2-price-int
+            - type: text
+              text: '${MOD(ROUND($slot.item.retailPrice * 100), 100) < 10 ? ''0'' : ''''}${MOD(ROUND($slot.item.retailPrice * 100), 100)}'
+              className: mallv2-price-dec

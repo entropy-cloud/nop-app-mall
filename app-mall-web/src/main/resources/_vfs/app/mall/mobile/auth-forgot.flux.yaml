@@ -6,25 +6,42 @@ data:
   newPassword: ''
 body:
 - type: flex
-  direction: column
-  gap: 12
-  className: mall-section mall-auth-form
+  align: center
+  className: mall-navbar
   body:
+  - type: button
+    icon: chevron-left
+    className: mall-navbar-back
+    onClick:
+    - action: navigate
+      args:
+        url: /auth/login
   - type: text
     text: 忘记密码
-    className: mall-section-title
+    className: mall-navbar-title
+- type: flex
+  direction: column
+  gap: 12
+  className: mall-section mall-auth-form mall-auth-page
+  body:
+  - type: text
+    text: 手机号
+    className: mall-auth-label
   - type: input-text
     name: mobile
-    placeholder: 手机号
+    placeholder: 11 位手机号
     className: mall-auth-input
+  - type: text
+    text: 验证码
+    className: mall-auth-label
   - type: flex
     align: center
     gap: 8
     body:
     - type: input-text
       name: code
-      placeholder: 短信验证码
-      className: mall-auth-input
+      placeholder: 6 位验证码
+      className: mall-auth-input is-flex
     - type: button
       label: 获取验证码
       className: mall-auth-code-btn
@@ -39,9 +56,12 @@ body:
         args:
           type: success
           message: 验证码已发送
+  - type: text
+    text: 新密码
+    className: mall-auth-label
   - type: input-text
     name: newPassword
-    placeholder: 新密码
+    placeholder: 请输入新密码
     className: mall-auth-input
   - type: button
     label: 重置密码
@@ -63,10 +83,18 @@ body:
       args:
         url: /auth/login
   - type: flex
-    justify: center
     body:
     - type: button
-      label: 返回登录
+      label: 想起密码？去登录
+      className: mall-auth-link
+      onClick:
+      - action: navigate
+        args:
+          url: /auth/login
+  - type: flex
+    body:
+    - type: button
+      label: 返回
       className: mall-auth-link
       onClick:
       - action: navigate

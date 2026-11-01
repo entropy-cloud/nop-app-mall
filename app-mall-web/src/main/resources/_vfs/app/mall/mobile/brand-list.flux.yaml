@@ -1,6 +1,20 @@
 type: page
 title: 品牌馆
 body:
+- type: flex
+  align: center
+  className: mall-navbar
+  body:
+  - type: button
+    icon: chevron-left
+    className: mall-navbar-back
+    onClick:
+    - action: navigate
+      args:
+        url: /home
+  - type: text
+    text: 品牌馆
+    className: mall-navbar-title
 - type: data-source
   name: ds_brands
   action: ajax
@@ -14,16 +28,9 @@ body:
   silent: true
 - type: flex
   direction: column
-  gap: 10
-  className: mall-section
+  gap: 8
+  className: mall-brand-list-wrap
   body:
-  - type: text
-    text: 品牌馆
-    className: mall-section-title
-  - type: flex
-    direction: column
-    gap: 8
-    body:
       type: loop
       items: ${ds_brands?.items}
       body:
@@ -48,5 +55,5 @@ body:
             text: ${$slot.item.name}
             className: mall-brand-name
           - type: text
-            text: ${$slot.item.simpleDesc || ''}
+            text: ${$slot.item.desc || ''}
             className: mall-brand-desc

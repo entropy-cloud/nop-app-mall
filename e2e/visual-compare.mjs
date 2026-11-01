@@ -29,12 +29,12 @@ const OUT_DIR =
 // 12 个 flux.yaml 页面 ↔ TSX 基准路由（checkout 在 TSX 无对应页，baseline=N/A）
 const PAGES = [
   { id: 'home', baseline: '#/tab/home', flux: '#/home' },
-  { id: 'goods-detail', baseline: '#/page/goods-detail?id=1', flux: '#/goods-detail?id=1' },
+  { id: 'goods-detail', baseline: '#/page/goods-detail?id=1135054', flux: '#/goods-detail?id=1135054' },
   { id: 'category', baseline: '#/tab/category', flux: '#/category' },
   { id: 'search', baseline: '#/page/search', flux: '#/search' },
   { id: 'brand-list', baseline: '#/page/brand-list', flux: '#/brand-list' },
-  { id: 'brand-detail', baseline: '#/page/brand-detail?id=1', flux: '#/brand-detail?id=1' },
-  { id: 'topic-detail', baseline: '#/page/topic-detail?id=1', flux: '#/topic-detail?id=1' },
+  { id: 'brand-detail', baseline: '#/page/brand-detail?id=1001015', flux: '#/brand-detail?id=1001015' },
+  { id: 'topic-detail', baseline: '#/page/topic-detail?id=264', flux: '#/topic-detail?id=264' },
   { id: 'auth-register', baseline: '#/auth/register', flux: '#/auth/register' },
   { id: 'auth-forgot', baseline: '#/auth/forgot', flux: '#/auth/forgot' },
   { id: 'cart', baseline: '#/tab/cart', flux: '#/cart' },
@@ -79,6 +79,13 @@ async function shoot(browser, { origin, route, login, file, label }) {
       await page.reload();
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(WAIT_MS);
+    }
+    if (process.env.PIPELINE_DEBUG === '1') {
+      const dbg = await page.evaluate(() => ({
+        frontDetail: (window.__fluxDebug ?? []).filter((e) => e.phase === 'request' && (e.url ?? '').includes('frontDetail')).map((e) => JSON.stringify(e.data)),
+        head: document.body.innerText.slice(0, 80),
+      }));
+      console.log(`[debug] ${label} frontDetail=${dbg.frontDetail.join('|')} head=${JSON.stringify(dbg.head)}`);
     }
     await page.screenshot({ path: file, fullPage: false });
     console.log(`[ok] ${label} -> ${file}`);

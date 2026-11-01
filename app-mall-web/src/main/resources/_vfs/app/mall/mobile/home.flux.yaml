@@ -330,6 +330,9 @@ body:
             - type: text
               text: ${$slot.item.retailPrice}
               className: mallv2-price-int size-sm
+            - type: text
+              text: '${MOD(ROUND($slot.item.retailPrice * 100), 100) < 10 ? ''0'' : ''''}${MOD(ROUND($slot.item.retailPrice * 100), 100)}'
+              className: mallv2-price-dec size-sm
           - type: progress
             value: '${92 - ($slot.index * 17) % 55}'
             max: 100
@@ -462,7 +465,10 @@ body:
             - type: text
               text: ${$slot.item.retailPrice}
               className: mallv2-price-int
+            - type: text
+              text: '${MOD(ROUND($slot.item.retailPrice * 100), 100) < 10 ? ''0'' : ''''}${MOD(ROUND($slot.item.retailPrice * 100), 100)}'
+              className: mallv2-price-dec
           - type: text
             when: ${$slot.item.counterPrice}
-            text: ${$slot.item.counterPrice}
+            text: '${''¥'' + $slot.item.counterPrice}'
             className: mallv2-price-counter
