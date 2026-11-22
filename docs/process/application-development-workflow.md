@@ -82,7 +82,7 @@ Write `docs/plans/` from the settled design baseline, not from raw source materi
 
 After drafting a plan, use an independent subagent or reviewer pass and revise until major objections are resolved.
 
-For docs-only analysis/audit work, this step is optional by default. Use a lightweight brief only when coordination complexity justifies it, as defined in `docs/plans/00-plan-authoring-and-execution-guide.md`.
+For docs-only analysis/audit work, this step is optional by default. Use a lightweight brief only when coordination complexity justifies it, as defined in `docs/guides/plan-authoring-and-execution.md`.
 
 ### C. Audit Periodically
 

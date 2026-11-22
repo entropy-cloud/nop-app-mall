@@ -38,6 +38,7 @@ Rule:
 
 | Purpose                   | Command                                                                                                                  |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Daily incremental check  | `~/nop-ib/bin/ib-run check --paths <changed-files> --json`（nop-ib service; exit=0 green; after pom changes run `~/nop-ib/bin/ib-run model refresh` first） |
 | Install dependencies      | `./mvnw dependency:resolve -DskipTests` (requires nop-entropy parent built first)                                        |
 | Run app locally           | `./mvnw clean package -DskipTests && java -Dfile.encoding=UTF8 -Dquarkus.profile=dev -jar app-mall-app/target/app-mall-app-1.0-SNAPSHOT-runner.jar` |
 | Typecheck / compile check | `./mvnw compile -DskipTests`                                                                                             |

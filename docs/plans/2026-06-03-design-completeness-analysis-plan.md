@@ -1,6 +1,6 @@
 # 2026-06-03 Design Completeness Analysis Plan
 
-> Historical note: this docs-only analysis task was tracked with a full plan before the 2026-06-03 workflow/guideline refinement. Under the current rule in `docs/plans/00-plan-authoring-and-execution-guide.md`, this kind of work should normally use no separate plan, or at most a lightweight brief when coordination complexity justifies it.
+> Historical note: this docs-only analysis task was tracked with a full plan before the 2026-06-03 workflow/guideline refinement. Under the current rule in `docs/guides/plan-authoring-and-execution.md`, this kind of work should normally use no separate plan, or at most a lightweight brief when coordination complexity justifies it.
 
 > Plan Status: completed
 > Last Reviewed: 2026-06-03

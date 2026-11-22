@@ -45,3 +45,5 @@ nul
 
 # Mission driver runtime
 _tmp/
+.env
+tmp/
