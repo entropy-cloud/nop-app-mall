@@ -17,7 +17,27 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "app.mall.biz.ILitemallAftersaleBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "app.mall.biz.ILitemallCartBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallCheckInRuleBiz"
   },
   {
     "allDeclaredConstructors": true,
@@ -38,6 +58,46 @@
     "fields": [],
     "methods": [],
     "name": "app.mall.biz.ILitemallCouponUserBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallFeedbackBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallFlashSaleBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallFlashSaleSessionBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallFootprintBiz"
   },
   {
     "allDeclaredConstructors": true,
@@ -87,6 +147,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "app.mall.biz.ILitemallMemberLevelBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "app.mall.biz.ILitemallOrderBiz"
   },
   {
@@ -107,6 +177,126 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "app.mall.biz.ILitemallPickupStoreBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPinTuanActivityBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPinTuanGroupBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPinTuanMemberBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPointsAccountBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPointsExchangeOrderBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPointsExpireBatchBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPointsFlowBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPointsGoodsBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPromotionActivityBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallPromotionUsageBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallRechargeBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "app.mall.biz.ILitemallResetCodeBiz"
   },
   {
@@ -118,6 +308,56 @@
     "fields": [],
     "methods": [],
     "name": "app.mall.biz.ILitemallSystemBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallTimeDiscountBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallUserMessageBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallUserTagBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallWalletBiz"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.biz.ILitemallWalletFlowBiz"
   },
   {
     "allDeclaredConstructors": true,
@@ -257,6 +497,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "app.mall.dao.dto.FlashSaleEffectivenessBean"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "app.mall.dao.dto.GoodsExportResultBean"
   },
   {
@@ -287,6 +537,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "app.mall.dao.dto.MarketingReportRequest"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "app.mall.dao.dto.OrderAnalysisBean"
   },
   {
@@ -298,6 +558,16 @@
     "fields": [],
     "methods": [],
     "name": "app.mall.dao.dto.OrderStatisticsBean"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.dao.dto.PayChannelViewBean"
   },
   {
     "allDeclaredConstructors": true,
@@ -397,6 +667,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "app.mall.dao.dto.SegmentMemberBean"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "app.mall.dao.dto.StockSemanticBean"
   },
   {
@@ -438,6 +718,16 @@
     "fields": [],
     "methods": [],
     "name": "app.mall.dao.dto.UnsalableGoodsBean"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.dao.dto.UserPortraitBean"
   },
   {
     "allDeclaredConstructors": true,
@@ -857,7 +1147,37 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "app.mall.dao.entity.LitemallPointsExchangeOrder"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.dao.entity.LitemallPointsExpireBatch"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "app.mall.dao.entity.LitemallPointsFlow"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.dao.entity.LitemallPointsGoods"
   },
   {
     "allDeclaredConstructors": true,
@@ -878,6 +1198,16 @@
     "fields": [],
     "methods": [],
     "name": "app.mall.dao.entity.LitemallPromotionTier"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.dao.entity.LitemallPromotionUsage"
   },
   {
     "allDeclaredConstructors": true,
@@ -1577,7 +1907,52 @@
         "parameterTypes": []
       }
     ],
+    "name": "app.mall.dao.entity._gen._LitemallPointsExchangeOrder"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "app.mall.dao.entity._gen._LitemallPointsExpireBatch"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
     "name": "app.mall.dao.entity._gen._LitemallPointsFlow"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "app.mall.dao.entity._gen._LitemallPointsGoods"
   },
   {
     "allDeclaredConstructors": true,
@@ -1608,6 +1983,21 @@
       }
     ],
     "name": "app.mall.dao.entity._gen._LitemallPromotionTier"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "app.mall.dao.entity._gen._LitemallPromotionUsage"
   },
   {
     "allDeclaredConstructors": true,
@@ -2117,6 +2507,10 @@
     "fields": [
       {
         "allowWrite": true,
+        "name": "notificationService"
+      },
+      {
+        "allowWrite": true,
         "name": "orderGoodsBiz"
       },
       {
@@ -2153,6 +2547,10 @@
       {
         "allowWrite": true,
         "name": "marketingMapper"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
       }
     ],
     "methods": [],
@@ -2180,6 +2578,22 @@
       {
         "allowWrite": true,
         "name": "logManager"
+      },
+      {
+        "allowWrite": true,
+        "name": "notificationService"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      },
+      {
+        "allowWrite": true,
+        "name": "systemBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "userMessageBiz"
       }
     ],
     "methods": [],
@@ -2225,6 +2639,14 @@
       {
         "allowWrite": true,
         "name": "goodsProductMapper"
+      },
+      {
+        "allowWrite": true,
+        "name": "logManager"
+      },
+      {
+        "allowWrite": true,
+        "name": "marketingMapper"
       },
       {
         "allowWrite": true,
@@ -2306,6 +2728,10 @@
       {
         "allowWrite": true,
         "name": "ormEntityFileStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "reportEngine"
       },
       {
         "allowWrite": true,
@@ -2458,7 +2884,16 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "fileStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormEntityFileStore"
+      }
+    ],
     "methods": [],
     "name": "app.mall.service.entity.LitemallMaterialBizModel"
   },
@@ -2481,7 +2916,15 @@
     "fields": [
       {
         "allowWrite": true,
+        "name": "couponUserBiz"
+      },
+      {
+        "allowWrite": true,
         "name": "logManager"
+      },
+      {
+        "allowWrite": true,
+        "name": "notificationService"
       },
       {
         "allowWrite": true,
@@ -2576,6 +3019,10 @@
       },
       {
         "allowWrite": true,
+        "name": "memberLevelBiz"
+      },
+      {
+        "allowWrite": true,
         "name": "notificationService"
       },
       {
@@ -2593,6 +3040,14 @@
       {
         "allowWrite": true,
         "name": "ormTemplate"
+      },
+      {
+        "allowWrite": true,
+        "name": "passwordEncoder"
+      },
+      {
+        "allowWrite": true,
+        "name": "payChannelRegistry"
       },
       {
         "allowWrite": true,
@@ -2620,6 +3075,14 @@
       },
       {
         "allowWrite": true,
+        "name": "promotionUsageBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "reportEngine"
+      },
+      {
+        "allowWrite": true,
         "name": "systemBiz"
       },
       {
@@ -2629,6 +3092,10 @@
       {
         "allowWrite": true,
         "name": "timeDiscountMapper"
+      },
+      {
+        "allowWrite": true,
+        "name": "walletBiz"
       }
     ],
     "methods": [],
@@ -2664,6 +3131,10 @@
       {
         "allowWrite": true,
         "name": "couponUserBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "goodsBiz"
       },
       {
         "allowWrite": true,
@@ -2734,7 +3205,15 @@
     "fields": [
       {
         "allowWrite": true,
+        "name": "expireBatchBiz"
+      },
+      {
+        "allowWrite": true,
         "name": "flowBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "notificationService"
       },
       {
         "allowWrite": true,
@@ -2743,10 +3222,75 @@
       {
         "allowWrite": true,
         "name": "systemBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "userMessageBiz"
       }
     ],
     "methods": [],
     "name": "app.mall.service.entity.LitemallPointsAccountBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "addressBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "exchangeOrderMapper"
+      },
+      {
+        "allowWrite": true,
+        "name": "goodsBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      },
+      {
+        "allowWrite": true,
+        "name": "passwordEncoder"
+      },
+      {
+        "allowWrite": true,
+        "name": "payChannelRegistry"
+      },
+      {
+        "allowWrite": true,
+        "name": "pointsAccountBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "pointsGoodsBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "pointsGoodsMapper"
+      },
+      {
+        "allowWrite": true,
+        "name": "walletBiz"
+      }
+    ],
+    "methods": [],
+    "name": "app.mall.service.entity.LitemallPointsExchangeOrderBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.service.entity.LitemallPointsExpireBatchBizModel"
   },
   {
     "allDeclaredConstructors": true,
@@ -2767,7 +3311,38 @@
     "fields": [
       {
         "allowWrite": true,
+        "name": "goodsBiz"
+      }
+    ],
+    "methods": [],
+    "name": "app.mall.service.entity.LitemallPointsGoodsBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "couponBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "flashSaleBiz"
+      },
+      {
+        "allowWrite": true,
         "name": "marketingMapper"
+      },
+      {
+        "allowWrite": true,
+        "name": "pinTuanActivityBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "reportEngine"
       }
     ],
     "methods": [],
@@ -2791,6 +3366,29 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "app.mall.service.entity.LitemallPromotionUsageBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "payService"
+      },
+      {
+        "allowWrite": true,
+        "name": "systemBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "walletBiz"
+      }
+    ],
+    "methods": [],
     "name": "app.mall.service.entity.LitemallRechargeBizModel"
   },
   {
@@ -2809,7 +3407,12 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "systemBiz"
+      }
+    ],
     "methods": [],
     "name": "app.mall.service.entity.LitemallResetCodeBizModel"
   },
@@ -2922,7 +3525,16 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "orderBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "userTagBiz"
+      }
+    ],
     "methods": [],
     "name": "app.mall.service.entity.LitemallUserMessageBizModel"
   },
@@ -2942,7 +3554,16 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "flowBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "walletMapper"
+      }
+    ],
     "methods": [],
     "name": "app.mall.service.entity.LitemallWalletBizModel"
   },
@@ -2952,7 +3573,12 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "walletBiz"
+      }
+    ],
     "methods": [],
     "name": "app.mall.service.entity.LitemallWalletFlowBizModel"
   },
@@ -2992,7 +3618,38 @@
     "fields": [
       {
         "allowWrite": true,
+        "name": "channels"
+      },
+      {
+        "allowWrite": true,
+        "name": "systemBiz"
+      }
+    ],
+    "methods": [],
+    "name": "app.mall.service.pay.PayChannelRegistryImpl"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "exchangeOrderBiz"
+      },
+      {
+        "allowWrite": true,
         "name": "orderBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "rechargeBiz"
       }
     ],
     "methods": [],
@@ -3011,11 +3668,19 @@
       },
       {
         "allowWrite": true,
+        "name": "exchangeOrderBiz"
+      },
+      {
+        "allowWrite": true,
         "name": "flashSaleSessionBiz"
       },
       {
         "allowWrite": true,
         "name": "grouponBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "memberLevelBiz"
       },
       {
         "allowWrite": true,
@@ -3028,10 +3693,51 @@
       {
         "allowWrite": true,
         "name": "pinTuanActivityBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "pointsAccountBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "resetCodeBiz"
+      },
+      {
+        "allowWrite": true,
+        "name": "systemBiz"
       }
     ],
     "methods": [],
     "name": "app.mall.service.scheduler.MallJobInvoker"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "alipayPayChannel"
+      },
+      {
+        "allowWrite": true,
+        "name": "paymentCallback"
+      }
+    ],
+    "methods": [],
+    "name": "app.mall.wx.AlipayNotifyResource"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "app.mall.wx.AlipayPayChannel"
   },
   {
     "allDeclaredConstructors": true,
@@ -3096,6 +3802,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.api.core.auth.ActionAuthMeta"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.api.core.auth.ISecurityContext"
   },
   {
@@ -3107,6 +3823,33 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.api.core.auth.IUserContextExtractor"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "appendHeaders",
+        "parameterTypes": [
+          "java.lang.StringBuilder"
+        ]
+      }
+    ],
+    "name": "io.nop.api.core.beans.ApiMessage"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.api.core.beans.ApiResponse"
   },
   {
     "allDeclaredConstructors": true,
@@ -3186,6 +3929,16 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.api.core.beans.PageBean"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.api.core.beans.TreeBean"
   },
   {
     "allDeclaredConstructors": true,
@@ -3392,6 +4145,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.api.core.exceptions.NopScriptError"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.api.core.json.IJsonString"
   },
   {
@@ -3522,6 +4285,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.api.beans.NopAuthMfaCredentialOutputBean"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.api.messages.AccessCodeRequest"
   },
   {
@@ -3582,6 +4355,26 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.api.messages.MfaVerifyOperationRequest"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.api.messages.MfaVerifyRequest"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.api.messages.RefreshTokenRequest"
   },
   {
@@ -3622,6 +4415,46 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.api.messages.WebAuthnAssertion"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.api.messages.WebAuthnAttestation"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.api.messages.WebAuthnCreationOptions"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.api.messages.WebAuthnRequestOptions"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.biz.INopAuthUserBiz"
   },
   {
@@ -3649,6 +4482,10 @@
           "java.lang.String",
           "io.nop.http.api.server.IHttpServerContext"
         ]
+      },
+      {
+        "name": "authCookieName",
+        "parameterTypes": []
       },
       {
         "name": "buildLoginUrlWithState",
@@ -3782,6 +4619,16 @@
     "fields": [],
     "methods": [
       {
+        "name": "ensureKeys",
+        "parameterTypes": []
+      },
+      {
+        "name": "getKey",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
         "name": "getSignKey",
         "parameterTypes": []
       }
@@ -3850,6 +4697,10 @@
       },
       {
         "allowWrite": true,
+        "name": "loginAttemptStore"
+      },
+      {
+        "allowWrite": true,
         "name": "loginFailCache"
       },
       {
@@ -3876,7 +4727,27 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.core.login.ILoginAttemptStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.core.login.ILoginService"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.login.LocalLoginAttemptStore"
   },
   {
     "allDeclaredConstructors": true,
@@ -3907,6 +4778,96 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.auth.core.login.UserContextConfig"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.mfa.store.EmailCodeStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.mfa.store.EmailCodeStoreConfig"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.mfa.store.LocalEmailCodeStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.mfa.store.LocalMfaChallengeStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.mfa.store.LocalSmsCodeStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.mfa.store.MfaChallengeStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.mfa.store.MfaChallengeStoreConfig"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.mfa.store.SmsCodeStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.core.mfa.store.SmsCodeStoreConfig"
   },
   {
     "allDeclaredConstructors": true,
@@ -3993,7 +4954,27 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.core.totp.TOTPAuthenticator"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.dao.entity.NopAuthDept"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthEmailCode"
   },
   {
     "allDeclaredConstructors": true,
@@ -4043,6 +5024,66 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthLoginAttempt"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthMfaChallenge"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthMfaCredential"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthMfaRecoveryCode"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthMfaSetting"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthMfaTrustedDevice"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.dao.entity.NopAuthOpLog"
   },
   {
@@ -4054,6 +5095,16 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.auth.dao.entity.NopAuthPosition"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthRateLimitCounter"
   },
   {
     "allDeclaredConstructors": true,
@@ -4093,6 +5144,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthRoleMfaPolicy"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.dao.entity.NopAuthRoleResource"
   },
   {
@@ -4114,6 +5175,16 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.auth.dao.entity.NopAuthSite"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.dao.entity.NopAuthSmsCode"
   },
   {
     "allDeclaredConstructors": true,
@@ -4169,6 +5240,21 @@
       }
     ],
     "name": "io.nop.auth.dao.entity._gen._NopAuthDept"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthEmailCode"
   },
   {
     "allDeclaredConstructors": true,
@@ -4243,6 +5329,96 @@
         "parameterTypes": []
       }
     ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthLoginAttempt"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthMfaChallenge"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthMfaCredential"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthMfaRecoveryCode"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthMfaSetting"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthMfaTrustedDevice"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
     "name": "io.nop.auth.dao.entity._gen._NopAuthOpLog"
   },
   {
@@ -4259,6 +5435,21 @@
       }
     ],
     "name": "io.nop.auth.dao.entity._gen._NopAuthPosition"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthRateLimitCounter"
   },
   {
     "allDeclaredConstructors": true,
@@ -4318,6 +5509,21 @@
         "parameterTypes": []
       }
     ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthRoleMfaPolicy"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
     "name": "io.nop.auth.dao.entity._gen._NopAuthRoleResource"
   },
   {
@@ -4349,6 +5555,21 @@
       }
     ],
     "name": "io.nop.auth.dao.entity._gen._NopAuthSite"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.auth.dao.entity._gen._NopAuthSmsCode"
   },
   {
     "allDeclaredConstructors": true,
@@ -4507,7 +5728,35 @@
     "fields": [
       {
         "allowWrite": true,
+        "name": "auditService"
+      },
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "emailCodeStore"
+      },
+      {
+        "allowWrite": true,
         "name": "loginService"
+      },
+      {
+        "allowWrite": true,
+        "name": "mfaChallengeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "mfaFactorVerifier"
+      },
+      {
+        "allowWrite": true,
+        "name": "smsCodeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "webAuthnAuthenticator"
       }
     ],
     "methods": [
@@ -4515,6 +5764,12 @@
         "name": "buildLoginResult",
         "parameterTypes": [
           "io.nop.api.core.auth.IUserContext"
+        ]
+      },
+      {
+        "name": "extractClientIp",
+        "parameterTypes": [
+          "io.nop.core.context.IServiceContext"
         ]
       }
     ],
@@ -4551,7 +5806,123 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.service.biz.dto.MfaBindResult"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.biz.dto.MfaStatusResult"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.biz.dto.MfaWebauthnAddKeyBeginResult"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.biz.dto.MfaWebauthnBeginResult"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.biz.dto.TrustedDeviceInfo"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.channel.ChannelBindServiceImpl"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.channel.UserChannelResolverImpl"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "doStart",
+        "parameterTypes": []
+      },
+      {
+        "name": "doStop",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.auth.service.cleanup.NopAuthLedgerCleaner"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "crudWriteDisabled",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ],
+    "name": "io.nop.auth.service.entity.MfaSensitiveTableBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.service.entity.NopAuthDeptBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthEmailCodeBizModel"
   },
   {
     "allDeclaredConstructors": true,
@@ -4601,6 +5972,71 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthLoginAttemptBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthMfaChallengeBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthMfaCredentialBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthMfaRecoveryCodeBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthMfaSettingBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "trustedDeviceManager"
+      }
+    ],
+    "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthMfaTrustedDeviceBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.service.entity.NopAuthOpLogBizModel"
   },
   {
@@ -4612,6 +6048,16 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.auth.service.entity.NopAuthPositionBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthRateLimitCounterBizModel"
   },
   {
     "allDeclaredConstructors": true,
@@ -4643,7 +6089,16 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "auditService"
+      },
+      {
+        "allowWrite": true,
+        "name": "siteMapProvider"
+      }
+    ],
     "methods": [
       {
         "name": "checkAllowAssignRole",
@@ -4690,8 +6145,22 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
-    "methods": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "dataAuthChecker"
+      }
+    ],
+    "methods": [
+      {
+        "name": "afterEntityChange",
+        "parameterTypes": [
+          "io.nop.auth.dao.entity.NopAuthRoleDataAuth",
+          "java.lang.String",
+          "io.nop.core.context.IServiceContext"
+        ]
+      }
+    ],
     "name": "io.nop.auth.service.entity.NopAuthRoleDataAuthBizModel"
   },
   {
@@ -4702,6 +6171,30 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthRoleMfaPolicyBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "siteMapProvider"
+      }
+    ],
+    "methods": [
+      {
+        "name": "afterEntityChange",
+        "parameterTypes": [
+          "io.nop.auth.dao.entity.NopAuthRoleResource",
+          "java.lang.String",
+          "io.nop.core.context.IServiceContext"
+        ]
+      }
+    ],
     "name": "io.nop.auth.service.entity.NopAuthRoleResourceBizModel"
   },
   {
@@ -4732,6 +6225,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.auth.service.entity.NopAuthSmsCodeBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.auth.service.entity.NopAuthTenantBizModel"
   },
   {
@@ -4743,6 +6246,34 @@
     "fields": [
       {
         "allowWrite": true,
+        "name": "auditService"
+      },
+      {
+        "allowWrite": true,
+        "name": "emailCodeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "emailSender"
+      },
+      {
+        "allowWrite": true,
+        "name": "loginService"
+      },
+      {
+        "allowWrite": true,
+        "name": "mfaChallengeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "mfaFactorVerifier"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      },
+      {
+        "allowWrite": true,
         "name": "passwordEncoder"
       },
       {
@@ -4751,7 +6282,35 @@
       },
       {
         "allowWrite": true,
+        "name": "roleMfaPolicyEvaluator"
+      },
+      {
+        "allowWrite": true,
+        "name": "sendCodeRateLimiter"
+      },
+      {
+        "allowWrite": true,
+        "name": "smsCodeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "smsSender"
+      },
+      {
+        "allowWrite": true,
+        "name": "totpAuthenticator"
+      },
+      {
+        "allowWrite": true,
+        "name": "trustedDeviceManager"
+      },
+      {
+        "allowWrite": true,
         "name": "userIdGenerator"
+      },
+      {
+        "allowWrite": true,
+        "name": "webAuthnAuthenticator"
       }
     ],
     "methods": [
@@ -4761,6 +6320,21 @@
           "io.nop.biz.crud.EntityData",
           "io.nop.core.context.IServiceContext"
         ]
+      },
+      {
+        "name": "defaultPrepareUpdate",
+        "parameterTypes": [
+          "io.nop.biz.crud.EntityData",
+          "io.nop.core.context.IServiceContext"
+        ]
+      },
+      {
+        "name": "rateLimiter",
+        "parameterTypes": []
+      },
+      {
+        "name": "selfService",
+        "parameterTypes": []
       }
     ],
     "name": "io.nop.auth.service.entity.NopAuthUserBizModel"
@@ -4820,6 +6394,39 @@
     "fields": [
       {
         "allowWrite": true,
+        "name": "config"
+      },
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      }
+    ],
+    "methods": [],
+    "name": "io.nop.auth.service.login.DbLoginAttemptStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.login.LoginAttemptStoreProvider"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
         "name": "auditService"
       },
       {
@@ -4832,7 +6439,55 @@
       },
       {
         "allowWrite": true,
+        "name": "emailCodeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "emailSender"
+      },
+      {
+        "allowWrite": true,
+        "name": "loginAttemptStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "mfaChallengeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "mfaFactorVerifier"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      },
+      {
+        "allowWrite": true,
         "name": "passwordEncoder"
+      },
+      {
+        "allowWrite": true,
+        "name": "roleMfaPolicyEvaluator"
+      },
+      {
+        "allowWrite": true,
+        "name": "sendCodeRateLimiter"
+      },
+      {
+        "allowWrite": true,
+        "name": "smsCodeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "smsSender"
+      },
+      {
+        "allowWrite": true,
+        "name": "totpAuthenticator"
+      },
+      {
+        "allowWrite": true,
+        "name": "trustedDeviceManager"
       },
       {
         "allowWrite": true,
@@ -4840,6 +6495,10 @@
       }
     ],
     "methods": [
+      {
+        "name": "attemptStore",
+        "parameterTypes": []
+      },
       {
         "name": "auditLogFail",
         "parameterTypes": [
@@ -4862,6 +6521,46 @@
         "parameterTypes": [
           "io.nop.auth.dao.entity.NopAuthUser",
           "io.nop.auth.api.messages.LoginRequest"
+        ]
+      },
+      {
+        "name": "checkMfaRequired",
+        "parameterTypes": [
+          "io.nop.auth.dao.entity.NopAuthUser",
+          "int",
+          "java.util.Map"
+        ]
+      },
+      {
+        "name": "completeLogin",
+        "parameterTypes": [
+          "io.nop.auth.dao.entity.NopAuthUser",
+          "io.nop.auth.api.messages.LoginRequest",
+          "java.util.Map",
+          "boolean",
+          "boolean"
+        ]
+      },
+      {
+        "name": "completeLogin",
+        "parameterTypes": [
+          "io.nop.auth.dao.entity.NopAuthUser",
+          "io.nop.auth.api.messages.LoginRequest",
+          "java.util.Map",
+          "boolean",
+          "boolean",
+          "boolean"
+        ]
+      },
+      {
+        "name": "completeLoginPort",
+        "parameterTypes": [
+          "io.nop.auth.dao.entity.NopAuthUser",
+          "io.nop.auth.api.messages.LoginRequest",
+          "java.util.Map",
+          "boolean",
+          "boolean",
+          "boolean"
         ]
       },
       {
@@ -4908,15 +6607,311 @@
         ]
       },
       {
+        "name": "incrementLoginFailCount",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "mfaCodeSender",
+        "parameterTypes": []
+      },
+      {
+        "name": "mfaFlow",
+        "parameterTypes": []
+      },
+      {
+        "name": "rateLimiter",
+        "parameterTypes": []
+      },
+      {
         "name": "saveSession",
         "parameterTypes": [
           "io.nop.auth.core.login.UserContextImpl",
           "io.nop.auth.api.messages.LoginRequest",
           "java.util.Map"
         ]
+      },
+      {
+        "name": "syntheticRequest",
+        "parameterTypes": [
+          "int"
+        ]
       }
     ],
     "name": "io.nop.auth.service.login.LoginServiceImpl"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "auditService"
+      },
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "emailCodeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      },
+      {
+        "allowWrite": true,
+        "name": "smsCodeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "totpAuthenticator"
+      },
+      {
+        "allowWrite": true,
+        "name": "webAuthnAuthenticator"
+      }
+    ],
+    "methods": [
+      {
+        "name": "findEnabledCredential",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "verifyWebauthn",
+        "parameterTypes": [
+          "io.nop.auth.dao.entity.NopAuthMfaSetting",
+          "io.nop.auth.api.messages.WebAuthnAssertion",
+          "io.nop.auth.core.mfa.store.MfaChallenge"
+        ]
+      }
+    ],
+    "name": "io.nop.auth.service.mfa.MfaFactorVerifier"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "mfaChallengeStore"
+      },
+      {
+        "allowWrite": true,
+        "name": "roleMfaPolicyEvaluator"
+      },
+      {
+        "allowWrite": true,
+        "name": "userContextCache"
+      }
+    ],
+    "methods": [],
+    "name": "io.nop.auth.service.mfa.MfaLoginPolicyServiceImpl"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.mfa.MfaStoreProvider"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "auditService"
+      },
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      }
+    ],
+    "methods": [],
+    "name": "io.nop.auth.service.mfa.MfaTrustedDeviceManager"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "auditService"
+      },
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "mfaChallengeStore"
+      }
+    ],
+    "methods": [],
+    "name": "io.nop.auth.service.mfa.OperationMfaCheckerImpl"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      }
+    ],
+    "methods": [
+      {
+        "name": "collectRoleIds",
+        "parameterTypes": [
+          "io.nop.auth.dao.entity.NopAuthUser"
+        ]
+      }
+    ],
+    "name": "io.nop.auth.service.mfa.RoleMfaPolicyEvaluator"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.mfa.WebAuthnAuthenticator"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      }
+    ],
+    "methods": [],
+    "name": "io.nop.auth.service.mfa.store.DbEmailCodeStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      }
+    ],
+    "methods": [],
+    "name": "io.nop.auth.service.mfa.store.DbMfaChallengeStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      }
+    ],
+    "methods": [],
+    "name": "io.nop.auth.service.mfa.store.DbSmsCodeStore"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "daoProvider"
+      },
+      {
+        "allowWrite": true,
+        "name": "ormTemplate"
+      }
+    ],
+    "methods": [],
+    "name": "io.nop.auth.service.ratelimit.DbSendCodeRateLimiter"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.ratelimit.ISendCodeRateLimiter"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.ratelimit.LocalSendCodeRateLimiter"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.auth.service.ratelimit.SendCodeRateLimiterProvider"
   },
   {
     "allDeclaredConstructors": true,
@@ -4995,6 +6990,15 @@
         ]
       },
       {
+        "name": "buildEntityDataForSave",
+        "parameterTypes": [
+          "java.util.Map",
+          "io.nop.api.core.beans.FieldSelectionBean",
+          "io.nop.core.context.IServiceContext",
+          "boolean"
+        ]
+      },
+      {
         "name": "buildEntityDataForUpdate",
         "parameterTypes": [
           "java.util.Map",
@@ -5007,6 +7011,13 @@
         "parameterTypes": [
           "io.nop.api.core.beans.query.QueryBean",
           "io.nop.xlang.xmeta.IObjMeta"
+        ]
+      },
+      {
+        "name": "checkByQueryNotExceedLimit",
+        "parameterTypes": [
+          "io.nop.api.core.beans.query.QueryBean",
+          "io.nop.core.context.IServiceContext"
         ]
       },
       {
@@ -5045,6 +7056,13 @@
           "java.lang.String",
           "java.lang.String",
           "java.lang.Object"
+        ]
+      },
+      {
+        "name": "checkMaxBatchSize",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.util.Collection"
         ]
       },
       {
@@ -5259,6 +7277,12 @@
         ]
       },
       {
+        "name": "getTreeEntityModel",
+        "parameterTypes": [
+          "io.nop.xlang.xmeta.IObjMeta"
+        ]
+      },
+      {
         "name": "invokeAction",
         "parameterTypes": [
           "java.lang.String",
@@ -5423,6 +7447,16 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.biz.decorator.TransactionActionDecoratorCollector"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
     "fields": [
       {
         "allowWrite": true,
@@ -5529,6 +7563,14 @@
         "name": "buildBizObject",
         "parameterTypes": [
           "java.lang.String"
+        ]
+      },
+      {
+        "name": "newBizObject",
+        "parameterTypes": [
+          "java.lang.String",
+          "io.nop.biz.model.BizModel",
+          "io.nop.xlang.xmeta.IObjMeta"
         ]
       }
     ],
@@ -5720,6 +7762,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.cluster.naming.PartitionResolver"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.codegen.graalvm.ReflectClass"
   },
   {
@@ -5872,6 +7924,39 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.commons.lang.ITagSetSupport"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.commons.service.ILifeCycle"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "checkIsActive",
+        "parameterTypes": []
+      },
+      {
+        "name": "doStart",
+        "parameterTypes": []
+      },
+      {
+        "name": "doStop",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.commons.service.LifeCycleSupport"
   },
   {
     "allDeclaredConstructors": true,
@@ -6488,6 +8573,21 @@
         "parameterTypes": []
       }
     ],
+    "name": "io.nop.core.resource.impl.URLResource"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "internalObj",
+        "parameterTypes": []
+      }
+    ],
     "name": "io.nop.core.resource.impl.UnknownResource"
   },
   {
@@ -6671,6 +8771,37 @@
     "allPublicFields": true,
     "allPublicMethods": true,
     "fields": [],
+    "methods": [
+      {
+        "name": "buildErrorCode",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "getCause",
+        "parameterTypes": [
+          "java.sql.SQLException"
+        ]
+      },
+      {
+        "name": "translateByVendorCode",
+        "parameterTypes": [
+          "io.nop.core.lang.sql.SQL",
+          "java.lang.String",
+          "java.sql.SQLException"
+        ]
+      }
+    ],
+    "name": "io.nop.dao.dialect.impl.DialectSQLExceptionTranslator"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
     "methods": [],
     "name": "io.nop.dao.dialect.json.DefaultJsonTypeHandler"
   },
@@ -6683,6 +8814,16 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.dao.dialect.json.H2JsonTypeHandler"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.dao.dialect.json.MySqlJsonTypeHandler"
   },
   {
     "allDeclaredConstructors": true,
@@ -7047,6 +9188,16 @@
     "allPublicFields": true,
     "allPublicMethods": true,
     "fields": [],
+    "methods": [],
+    "name": "io.nop.dao.jdbc.datasource.ReadWriteDataSourceInitializer"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
     "methods": [
       {
         "name": "runWithConnection",
@@ -7079,6 +9230,16 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.dao.metrics.DaoMetricsImpl"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.dao.shard.ConfigShardSelector"
   },
   {
     "allDeclaredConstructors": true,
@@ -7140,6 +9301,26 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.dao.utils.TransactionalFunctionInvoker"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.excel.renderer.HtmlReportRendererFactory"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.excel.renderer.SimpleHtmlReportRendererFactory"
   },
   {
     "allDeclaredConstructors": true,
@@ -7246,6 +9427,12 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [
+      {
+        "name": "checkAttachPermission",
+        "parameterTypes": [
+          "io.nop.file.dao.entity.NopFileRecord"
+        ]
+      },
       {
         "name": "checkMaxSize",
         "parameterTypes": [
@@ -7376,7 +9563,12 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "actionAuthNoCheckerWarned"
+      }
+    ],
     "methods": [
       {
         "name": "getExecutionInvoker",
@@ -8365,6 +10557,31 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.job.core.partition.JobPartitionResolver"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "currentTime",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.job.local.LocalJobScheduler"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.job.local.config.BeanContainerInvokerResolver"
   },
   {
@@ -8403,7 +10620,12 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "redeliveryExecutor"
+      }
+    ],
     "methods": [
       {
         "name": "handleMessageResult",
@@ -8640,6 +10862,16 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.orm.dao.OrmDaoProvider"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.orm.eql.compile.OracleEqlAstTransformer"
   },
   {
     "allDeclaredConstructors": true,
@@ -10023,7 +12255,76 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.report.core.build.XptModelLoader"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.report.core.engine.ReportEngine"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.report.core.engine.renderer.XlsxReportRendererFactory"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.report.core.initialize.ReportCoreInitializer"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.report.pdf.renderer.PdfReportRendererFactory"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.rpc.model.proto.ProtoApiModelLoader"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "doStart",
+        "parameterTypes": []
+      },
+      {
+        "name": "doStop",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.sys.dao.cleanup.SysDaoLedgerCleaner"
   },
   {
     "allDeclaredConstructors": true,
@@ -10086,6 +12387,16 @@
     ],
     "methods": [],
     "name": "io.nop.sys.dao.dict.SysDictLoader"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "io.nop.sys.dao.entity.NopSysBroadcastEvent"
   },
   {
     "allDeclaredConstructors": true,
@@ -10266,6 +12577,21 @@
     "fields": [],
     "methods": [],
     "name": "io.nop.sys.dao.entity.NopSysVariable"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [
+      {
+        "name": "newInstance",
+        "parameterTypes": []
+      }
+    ],
+    "name": "io.nop.sys.dao.entity._gen._NopSysBroadcastEvent"
   },
   {
     "allDeclaredConstructors": true,
@@ -10624,6 +12950,16 @@
     "allPublicMethods": true,
     "fields": [],
     "methods": [],
+    "name": "io.nop.sys.service.entity.NopSysBroadcastEventBizModel"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
     "name": "io.nop.sys.service.entity.NopSysChangeLogBizModel"
   },
   {
@@ -10652,8 +12988,22 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
-    "methods": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "codeRuleGenerator"
+      }
+    ],
+    "methods": [
+      {
+        "name": "afterEntityChange",
+        "parameterTypes": [
+          "io.nop.sys.dao.entity.NopSysCodeRule",
+          "java.lang.String",
+          "io.nop.core.context.IServiceContext"
+        ]
+      }
+    ],
     "name": "io.nop.sys.service.entity.NopSysCodeRuleBizModel"
   },
   {
@@ -10662,8 +13012,22 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
-    "methods": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "compactExtFieldHelper"
+      }
+    ],
+    "methods": [
+      {
+        "name": "afterEntityChange",
+        "parameterTypes": [
+          "io.nop.sys.dao.entity.NopSysCompactExtField",
+          "java.lang.String",
+          "io.nop.core.context.IServiceContext"
+        ]
+      }
+    ],
     "name": "io.nop.sys.service.entity.NopSysCompactExtFieldBizModel"
   },
   {
@@ -10752,8 +13116,22 @@
     "allPublicConstructors": true,
     "allPublicFields": true,
     "allPublicMethods": true,
-    "fields": [],
-    "methods": [],
+    "fields": [
+      {
+        "allowWrite": true,
+        "name": "sequenceGenerator"
+      }
+    ],
+    "methods": [
+      {
+        "name": "afterEntityChange",
+        "parameterTypes": [
+          "io.nop.sys.dao.entity.NopSysSequence",
+          "java.lang.String",
+          "io.nop.core.context.IServiceContext"
+        ]
+      }
+    ],
     "name": "io.nop.sys.service.entity.NopSysSequenceBizModel"
   },
   {
@@ -12426,6 +14804,26 @@
     "fields": [],
     "methods": [],
     "name": "java.util.HashSet"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "java.util.ImmutableCollections$AbstractImmutableMap"
+  },
+  {
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allPublicConstructors": true,
+    "allPublicFields": true,
+    "allPublicMethods": true,
+    "fields": [],
+    "methods": [],
+    "name": "java.util.ImmutableCollections$Map1"
   },
   {
     "allDeclaredConstructors": true,

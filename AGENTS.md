@@ -20,39 +20,23 @@ Before writing non-trivial code, agents must first understand:
 Read `docs/context/source-of-truth-and-precedence.md` when facts conflict or you are unsure which artifact owns the answer.
 Read `docs/process/application-development-workflow.md` when planning or workflow decisions are part of the task.
 
-## Quick Routing
-
-| If you need to... | Start with | Then check |
-| ----------------- | ---------- | ---------- |
-| understand the product baseline | `docs/requirements/commercial-baseline.md` | `docs/design/app-overview.md`, `docs/design/feature-inventory.md` |
-| choose the next work item | `docs/backlog/README.md` | relevant requirement and owner docs |
-| implement a feature | relevant requirement or backlog item | `docs/design/`, `docs/architecture/`, `model/*.orm.xml`, plan guide if triggers apply |
-| change persisted model or API contract | `model/*.orm.xml`, `model/*.api.xml` | Nop docs under `../nop-entropy/docs-for-ai/` |
-| change a page or view | relevant design owner doc | AMIS `.view.xml` files under `app-mall-web` |
-| review a planned or completed slice | relevant plan under `docs/plans/` | plan/closure audit prompts; ordinary audit evidence stays in the plan |
-| run or verify the project | `docs/context/project-context.md` | `docs/context/codebase-map.md` |
-| draft, execute, or audit a plan under `docs/plans/` | `docs/plans/00-plan-authoring-and-execution-guide.md` | `docs/logs/00-log-writing-guide.md` |
-
-### Plan Authoring And Execution
-
-When creating, revising, executing, or auditing a file under `docs/plans/`, you MUST read `docs/plans/00-plan-authoring-and-execution-guide.md` first. Plans are execution docs with explicit status, scope, exit criteria, and validation checklists. Tick off checklist items as you complete them. Re-audit the live repo before claiming completion.
-
 ## Task Routing
 
-Before writing code, agents MUST classify the task first:
+Classify the task before acting; then read the matching guide/owner doc first. Task types: requirement clarification · app-layer design change · architecture change · implementation-only change · bug investigation · verification or audit work.
 
-1. Determine the task type:
-   - requirement clarification
-   - app-layer design change
-   - architecture change
-   - implementation-only change
-   - bug investigation
-   - verification or audit work
-2. Use `docs/index.md` to read the owner docs for that task type before acting.
-3. Check `docs/skills/README.md` for candidate reusable skills before drafting or revising a plan.
-4. For non-trivial work, record the chosen route and planned skill usage in the plan before implementation.
+| You are about to... | Read first |
+| --- | --- |
+| understand the product baseline | `docs/requirements/commercial-baseline.md` · `docs/design/app-overview.md` · `docs/design/feature-inventory.md` |
+| choose the next work item | `docs/backlog/README.md` · relevant requirement and owner docs |
+| implement a feature | relevant requirement or backlog item · `docs/design/` · `docs/architecture/` · `model/*.orm.xml` · plan guide if triggers apply |
+| change persisted model or API contract | `model/*.orm.xml` · `model/*.api.xml` · Nop docs under `../nop-entropy/docs-for-ai/` |
+| change a page or view | relevant design owner doc · AMIS `.view.xml` files under `app-mall-web` |
+| review a planned or completed slice | relevant plan under `docs/plans/` · plan/closure audit prompts; ordinary audit evidence stays in the plan |
+| run or verify the project | `docs/context/project-context.md` · `docs/context/codebase-map.md` |
+| draft, execute, or audit a plan under `docs/plans/` | `docs/plans/00-plan-authoring-and-execution-guide.md` · `docs/logs/00-log-writing-guide.md` |
+| check reusable skills before planning | `docs/skills/README.md` |
 
-Do not jump from a feature request directly to code unless the route is already obvious from the relevant requirement and owner docs.
+**Plan Authoring And Execution**: when creating, revising, executing, or auditing a file under `docs/plans/`, you MUST read `docs/plans/00-plan-authoring-and-execution-guide.md` first. Plans are execution docs with explicit status, scope, exit criteria, and validation checklists. Tick off checklist items as you complete them. Re-audit the live repo before claiming completion. For non-trivial work, record the chosen route and planned skill usage in the plan before implementation. Do not jump from a feature request directly to code unless the route is already obvious from the relevant requirement and owner docs.
 
 ## Operating Rules
 
@@ -129,38 +113,24 @@ Before doing **any** implementation work, agents **MUST** scan the available ski
 
 ## Read This First
 
-- `docs/context/project-context.md`
-- `docs/context/ai-autonomy-policy.md`
-- `docs/context/codebase-map.md`
-- the requirement, backlog, roadmap, plan, or user request that defines the current slice
-- the relevant owner docs routed from `docs/index.md`
+1. `docs/context/project-context.md`
+2. `docs/context/ai-autonomy-policy.md`
+3. the active requirement / owner doc and the guide for the task, routed via `docs/index.md` and the Task Routing table above; also read `docs/context/codebase-map.md`, the requirement/backlog/roadmap/plan that defines the current slice, and the relevant owner docs.
 
-Read additionally when needed:
+Read additionally when needed: `docs/context/source-of-truth-and-precedence.md` for ownership or conflict questions · `docs/context/conventions.md` for project-wide conventions · `docs/process/application-development-workflow.md` for workflow questions · `docs/index.md` when you need routing beyond the active files.
 
-- `docs/context/source-of-truth-and-precedence.md` for ownership or conflict questions
-- `docs/context/conventions.md` for project-wide conventions
-- `docs/process/application-development-workflow.md` for workflow questions
-- `docs/index.md` when you need routing beyond the active files
+## Documentation Map
 
-## Documentation Ownership
-
-- `docs/context/` owns mandatory AI context, source-of-truth precedence, and project-wide conventions.
-- `docs/backlog/` owns roadmap, implementation ordering, and candidate work selection.
-- `docs/input/` owns raw external inputs such as PM notes, card docs, article extracts, prototype references, and copied source material.
-- `docs/discussions/` owns requirement clarification conversations and unresolved question records.
-- `docs/requirements/` owns implementation-ready requirement synthesis.
-- `docs/design/` owns stable app-layer business and feature design.
-- `docs/architecture/` owns cross-cutting technical and module-boundary truth.
-- `model/*.orm.xml` and `model/*.api.xml` own persisted model structure, data dictionaries, and generated contract truth.
-- `docs/lessons/` owns durable reusable lessons extracted from bugs, audits, and retrospectives.
-- `docs/plans/` owns execution and closure criteria for non-trivial work.
-- `docs/audits/` owns audit methodology and specialized audit records.
-- `docs/skills/` owns reusable prompts, review playbooks, and audit prompt templates.
-- `docs/logs/` owns dated implementation memory.
-- `docs/testing/` owns manual and exploratory testing records.
-- `docs/bugs/` owns non-obvious bug histories and regression notes.
-- `docs/analysis/` owns research, tradeoff analysis, and rejected directions.
-- `docs/retrospectives/` owns post-implementation gap analysis and process improvements.
+| Path | Owns |
+| --- | --- |
+| `docs/index.md` | top-level docs router |
+| `docs/context/` · `docs/process/` | mandatory context, precedence, conventions · workflow docs |
+| `docs/backlog/` · `docs/input/` · `docs/discussions/` | roadmap/candidates · raw inputs · clarifications |
+| `docs/requirements/` · `docs/design/` · `docs/architecture/` | requirements · app behavior baseline · technical structure baseline |
+| `model/*.orm.xml` · `model/*.api.xml` | persisted model structure, data dictionaries, and generated contract truth |
+| `docs/plans/` · `docs/audits/` · `docs/skills/` | execution/closure · audit methods · reusable prompts |
+| `docs/logs/` · `docs/testing/` · `docs/bugs/` · `docs/lessons/` · `docs/analysis/` · `docs/retrospectives/` | dated memory · proof · regressions · lessons · tradeoffs · gap analysis |
+| on-demand: `docs/guides/` · `docs/references/` · `docs/articles/` · `docs/examples/` · `docs/archive/` | how-to index · lookups · articles · skeletons · archived history |
 
 Do not hide mandatory rules in `docs/references/`; if an AI must apply it by default, put it in `docs/context/` or `AGENTS.md`.
 
@@ -237,3 +207,4 @@ Do not assume this template's example commands are valid for the copied project.
 Use the real commands listed in `docs/context/project-context.md`.
 
 If verification commands are blank or still placeholders, stop and fill them before reporting verification success.
+| close a work item / deliver an accepted plan in one commit | `docs/guides/roadmap-goal-execution.md` · `docs/backlog/00-roadmap-authoring-guide.md` |

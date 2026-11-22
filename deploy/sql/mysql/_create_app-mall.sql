@@ -33,6 +33,7 @@ CREATE TABLE litemall_address(
   constraint PK_litemall_address primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_address_userId on litemall_address (USER_ID) ;
 CREATE TABLE litemall_brand(
   ID INTEGER NOT NULL    COMMENT 'Id',
   NAME VARCHAR(255) NOT NULL    COMMENT '品牌商名称',
@@ -62,6 +63,7 @@ CREATE TABLE litemall_category(
   constraint PK_litemall_category primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_category_pid on litemall_category (PID) ;
 CREATE TABLE litemall_collect(
   ID INTEGER NOT NULL    COMMENT 'Id',
   USER_ID VARCHAR(50) NOT NULL    COMMENT '用户ID',
@@ -73,6 +75,7 @@ CREATE TABLE litemall_collect(
   constraint PK_litemall_collect primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_collect_userId on litemall_collect (USER_ID) ;
 CREATE TABLE litemall_topic(
   ID INTEGER NOT NULL    COMMENT 'Id',
   TITLE VARCHAR(255) NOT NULL    COMMENT '专题标题',
@@ -131,6 +134,7 @@ CREATE TABLE litemall_feedback(
   constraint PK_litemall_feedback primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_feedback_userId on litemall_feedback (USER_ID) ;
 CREATE TABLE litemall_issue(
   ID INTEGER NOT NULL    COMMENT 'Id',
   QUESTION VARCHAR(255) NULL    COMMENT '问题标题',
@@ -218,6 +222,7 @@ CREATE TABLE litemall_region(
   constraint PK_litemall_region primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_region_pid on litemall_region (PID) ;
 CREATE TABLE litemall_search_history(
   ID INTEGER NOT NULL    COMMENT 'Id',
   USER_ID VARCHAR(50) NOT NULL    COMMENT '用户ID',
@@ -229,6 +234,7 @@ CREATE TABLE litemall_search_history(
   constraint PK_litemall_search_history primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_searchHistory_userId on litemall_search_history (USER_ID) ;
 CREATE TABLE litemall_storage(
   ID INTEGER NOT NULL    COMMENT 'Id',
   `KEY` VARCHAR(63) NOT NULL    COMMENT '文件的唯一索引',
@@ -262,6 +268,7 @@ CREATE TABLE litemall_reset_code(
   constraint PK_litemall_reset_code primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_resetCode_mobile on litemall_reset_code (MOBILE) ;
 CREATE TABLE litemall_promotion_activity(
   ID INTEGER NOT NULL    COMMENT 'Id',
   NAME VARCHAR(63) NOT NULL    COMMENT '活动名称',
@@ -317,6 +324,7 @@ CREATE TABLE litemall_check_in_record(
   constraint PK_litemall_check_in_record primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_check_in_record_user_date on litemall_check_in_record (USER_ID,CHECK_IN_DATE) ;
 CREATE TABLE litemall_points_account(
   ID INTEGER NOT NULL    COMMENT 'Id',
   USER_ID INTEGER NOT NULL    COMMENT '用户ID',
@@ -377,6 +385,7 @@ CREATE TABLE litemall_user_tag(
   constraint PK_litemall_user_tag primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_userTag_userId_tag on litemall_user_tag (USER_ID,TAG) ;
 CREATE TABLE litemall_user_blacklist(
   ID INTEGER NOT NULL    COMMENT 'Id',
   USER_ID VARCHAR(50) NOT NULL    COMMENT '用户ID',
@@ -417,6 +426,8 @@ CREATE TABLE litemall_goods(
   constraint PK_litemall_goods primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_goods_categoryId on litemall_goods (CATEGORY_ID) ;
+create index idx_goods_brandId on litemall_goods (BRAND_ID) ;
 CREATE TABLE litemall_coupon_user(
   ID INTEGER NOT NULL    COMMENT 'Id',
   USER_ID VARCHAR(50) NOT NULL    COMMENT '用户ID',
@@ -432,6 +443,9 @@ CREATE TABLE litemall_coupon_user(
   constraint PK_litemall_coupon_user primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_couponUser_userId on litemall_coupon_user (USER_ID) ;
+create index idx_couponUser_orderId on litemall_coupon_user (ORDER_ID) ;
+create index idx_couponUser_couponId on litemall_coupon_user (COUPON_ID) ;
 CREATE TABLE litemall_order(
   ID INTEGER NOT NULL    COMMENT 'Id',
   USER_ID VARCHAR(50) NOT NULL    COMMENT '用户ID',
@@ -477,6 +491,9 @@ CREATE TABLE litemall_order(
   constraint PK_litemall_order primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_order_userId on litemall_order (USER_ID) ;
+create index idx_order_status on litemall_order (ORDER_STATUS) ;
+create index idx_order_pickupCode on litemall_order (PICKUP_CODE) ;
 CREATE TABLE litemall_promotion_tier(
   ID INTEGER NOT NULL    COMMENT 'Id',
   ACTIVITY_ID INTEGER NOT NULL    COMMENT '促销活动ID',
@@ -518,6 +535,7 @@ CREATE TABLE litemall_points_expire_batch(
   constraint PK_litemall_points_expire_batch primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_points_expire_batch_user_expire on litemall_points_expire_batch (USER_ID,EXPIRE_TIME) ;
 CREATE TABLE litemall_wallet_flow(
   ID INTEGER NOT NULL    COMMENT 'Id',
   WALLET_ID INTEGER NOT NULL    COMMENT '钱包ID',
@@ -578,6 +596,8 @@ CREATE TABLE litemall_cart(
   constraint PK_litemall_cart primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_cart_userId on litemall_cart (USER_ID) ;
+create index idx_cart_goodsId on litemall_cart (GOODS_ID) ;
 CREATE TABLE litemall_comment(
   ID INTEGER NOT NULL    COMMENT 'Id',
   VALUE_ID INTEGER NOT NULL    COMMENT '如果type=0，则是商品评论；如果是type=1，则是专题评论。',
@@ -598,6 +618,7 @@ CREATE TABLE litemall_comment(
   constraint PK_litemall_comment primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_comment_userId on litemall_comment (USER_ID) ;
 CREATE TABLE litemall_footprint(
   ID INTEGER NOT NULL    COMMENT 'Id',
   USER_ID VARCHAR(50) NOT NULL    COMMENT '用户ID',
@@ -608,6 +629,8 @@ CREATE TABLE litemall_footprint(
   constraint PK_litemall_footprint primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_footprint_userId on litemall_footprint (USER_ID) ;
+create index idx_footprint_goodsId on litemall_footprint (GOODS_ID) ;
 CREATE TABLE litemall_goods_attribute(
   ID INTEGER NOT NULL    COMMENT 'Id',
   GOODS_ID INTEGER NOT NULL    COMMENT '商品ID',
@@ -619,6 +642,7 @@ CREATE TABLE litemall_goods_attribute(
   constraint PK_litemall_goods_attribute primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_attr_goodsId on litemall_goods_attribute (GOODS_ID) ;
 CREATE TABLE litemall_goods_product(
   ID INTEGER NOT NULL    COMMENT 'Id',
   GOODS_ID INTEGER NOT NULL    COMMENT '商品ID',
@@ -634,6 +658,7 @@ CREATE TABLE litemall_goods_product(
   constraint PK_litemall_goods_product primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_product_goodsId on litemall_goods_product (GOODS_ID) ;
 CREATE TABLE litemall_goods_specification(
   ID INTEGER NOT NULL    COMMENT 'Id',
   GOODS_ID INTEGER NOT NULL    COMMENT '商品ID',
@@ -646,6 +671,7 @@ CREATE TABLE litemall_goods_specification(
   constraint PK_litemall_goods_specification primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_spec_goodsId on litemall_goods_specification (GOODS_ID) ;
 CREATE TABLE litemall_groupon_rules(
   ID INTEGER NOT NULL    COMMENT 'Id',
   GOODS_ID INTEGER NOT NULL    COMMENT '商品ID',
@@ -661,6 +687,7 @@ CREATE TABLE litemall_groupon_rules(
   constraint PK_litemall_groupon_rules primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_grouponRules_goodsId on litemall_groupon_rules (GOODS_ID) ;
 CREATE TABLE litemall_time_discount(
   ID INTEGER NOT NULL    COMMENT 'Id',
   GOODS_ID INTEGER NOT NULL    COMMENT '商品ID',
@@ -753,6 +780,8 @@ CREATE TABLE litemall_aftersale(
   constraint PK_litemall_aftersale primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_aftersale_orderId on litemall_aftersale (ORDER_ID) ;
+create index idx_aftersale_userId on litemall_aftersale (USER_ID) ;
 CREATE TABLE litemall_groupon(
   ID INTEGER NOT NULL    COMMENT 'Id',
   ORDER_ID INTEGER NOT NULL    COMMENT '订单ID',
@@ -769,6 +798,9 @@ CREATE TABLE litemall_groupon(
   constraint PK_litemall_groupon primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_groupon_orderId on litemall_groupon (ORDER_ID) ;
+create index idx_groupon_grouponRulesId on litemall_groupon (RULES_ID) ;
+create index idx_groupon_userId on litemall_groupon (USER_ID) ;
 CREATE TABLE litemall_promotion_usage(
   ID INTEGER NOT NULL    COMMENT 'Id',
   USER_ID VARCHAR(50) NOT NULL    COMMENT '用户ID',
@@ -782,6 +814,9 @@ CREATE TABLE litemall_promotion_usage(
   constraint PK_litemall_promotion_usage primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_promoUsage_user_activity on litemall_promotion_usage (USER_ID,PROMOTION_ACTIVITY_ID) ;
+create index idx_promoUsage_order on litemall_promotion_usage (ORDER_ID) ;
+create index idx_promoUsage_activity on litemall_promotion_usage (PROMOTION_ACTIVITY_ID) ;
 CREATE TABLE litemall_order_goods(
   ID INTEGER NOT NULL    COMMENT 'Id',
   ORDER_ID INTEGER NOT NULL    COMMENT '订单ID',
@@ -802,6 +837,9 @@ CREATE TABLE litemall_order_goods(
   constraint PK_litemall_order_goods primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_orderGoods_orderId on litemall_order_goods (ORDER_ID) ;
+create index idx_orderGoods_goodsId on litemall_order_goods (GOODS_ID) ;
+create index idx_orderGoods_productId on litemall_order_goods (PRODUCT_ID) ;
 CREATE TABLE litemall_flash_sale_session(
   ID INTEGER NOT NULL    COMMENT 'Id',
   FLASH_SALE_ID INTEGER NOT NULL    COMMENT '秒杀活动ID',
@@ -856,6 +894,8 @@ CREATE TABLE litemall_points_exchange_order(
   constraint PK_litemall_points_exchange_order primary key (ID)
 )CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
+create index idx_points_exchange_order_user on litemall_points_exchange_order (USER_ID) ;
+create index idx_points_exchange_order_goods on litemall_points_exchange_order (POINTS_GOODS_ID) ;
 CREATE TABLE litemall_pin_tuan_member(
   ID INTEGER NOT NULL    COMMENT 'Id',
   GROUP_ID INTEGER NOT NULL    COMMENT '拼团团ID',

@@ -33,6 +33,7 @@ CREATE TABLE litemall_address(
   constraint PK_litemall_address primary key (id)
 );
 
+create index idx_address_userId on litemall_address (user_id) ;
 CREATE TABLE litemall_brand(
   id INT4 NOT NULL ,
   name VARCHAR(255) NOT NULL ,
@@ -62,6 +63,7 @@ CREATE TABLE litemall_category(
   constraint PK_litemall_category primary key (id)
 );
 
+create index idx_category_pid on litemall_category (pid) ;
 CREATE TABLE litemall_collect(
   id INT4 NOT NULL ,
   user_id VARCHAR(50) NOT NULL ,
@@ -73,6 +75,7 @@ CREATE TABLE litemall_collect(
   constraint PK_litemall_collect primary key (id)
 );
 
+create index idx_collect_userId on litemall_collect (user_id) ;
 CREATE TABLE litemall_topic(
   id INT4 NOT NULL ,
   title VARCHAR(255) NOT NULL ,
@@ -131,6 +134,7 @@ CREATE TABLE litemall_feedback(
   constraint PK_litemall_feedback primary key (id)
 );
 
+create index idx_feedback_userId on litemall_feedback (user_id) ;
 CREATE TABLE litemall_issue(
   id INT4 NOT NULL ,
   question VARCHAR(255)  ,
@@ -218,6 +222,7 @@ CREATE TABLE litemall_region(
   constraint PK_litemall_region primary key (id)
 );
 
+create index idx_region_pid on litemall_region (pid) ;
 CREATE TABLE litemall_search_history(
   id INT4 NOT NULL ,
   user_id VARCHAR(50) NOT NULL ,
@@ -229,6 +234,7 @@ CREATE TABLE litemall_search_history(
   constraint PK_litemall_search_history primary key (id)
 );
 
+create index idx_searchHistory_userId on litemall_search_history (user_id) ;
 CREATE TABLE litemall_storage(
   id INT4 NOT NULL ,
   key VARCHAR(63) NOT NULL ,
@@ -262,6 +268,7 @@ CREATE TABLE litemall_reset_code(
   constraint PK_litemall_reset_code primary key (id)
 );
 
+create index idx_resetCode_mobile on litemall_reset_code (mobile) ;
 CREATE TABLE litemall_promotion_activity(
   id INT4 NOT NULL ,
   name VARCHAR(63) NOT NULL ,
@@ -317,6 +324,7 @@ CREATE TABLE litemall_check_in_record(
   constraint PK_litemall_check_in_record primary key (id)
 );
 
+create index idx_check_in_record_user_date on litemall_check_in_record (user_id,check_in_date) ;
 CREATE TABLE litemall_points_account(
   id INT4 NOT NULL ,
   user_id INT4 NOT NULL ,
@@ -377,6 +385,7 @@ CREATE TABLE litemall_user_tag(
   constraint PK_litemall_user_tag primary key (id)
 );
 
+create index idx_userTag_userId_tag on litemall_user_tag (user_id,tag) ;
 CREATE TABLE litemall_user_blacklist(
   id INT4 NOT NULL ,
   user_id VARCHAR(50) NOT NULL ,
@@ -417,6 +426,8 @@ CREATE TABLE litemall_goods(
   constraint PK_litemall_goods primary key (id)
 );
 
+create index idx_goods_categoryId on litemall_goods (category_id) ;
+create index idx_goods_brandId on litemall_goods (brand_id) ;
 CREATE TABLE litemall_coupon_user(
   id INT4 NOT NULL ,
   user_id VARCHAR(50) NOT NULL ,
@@ -432,6 +443,9 @@ CREATE TABLE litemall_coupon_user(
   constraint PK_litemall_coupon_user primary key (id)
 );
 
+create index idx_couponUser_userId on litemall_coupon_user (user_id) ;
+create index idx_couponUser_orderId on litemall_coupon_user (order_id) ;
+create index idx_couponUser_couponId on litemall_coupon_user (coupon_id) ;
 CREATE TABLE litemall_order(
   id INT4 NOT NULL ,
   user_id VARCHAR(50) NOT NULL ,
@@ -477,6 +491,9 @@ CREATE TABLE litemall_order(
   constraint PK_litemall_order primary key (id)
 );
 
+create index idx_order_userId on litemall_order (user_id) ;
+create index idx_order_status on litemall_order (order_status) ;
+create index idx_order_pickupCode on litemall_order (pickup_code) ;
 CREATE TABLE litemall_promotion_tier(
   id INT4 NOT NULL ,
   activity_id INT4 NOT NULL ,
@@ -518,6 +535,7 @@ CREATE TABLE litemall_points_expire_batch(
   constraint PK_litemall_points_expire_batch primary key (id)
 );
 
+create index idx_points_expire_batch_user_expire on litemall_points_expire_batch (user_id,expire_time) ;
 CREATE TABLE litemall_wallet_flow(
   id INT4 NOT NULL ,
   wallet_id INT4 NOT NULL ,
@@ -578,6 +596,8 @@ CREATE TABLE litemall_cart(
   constraint PK_litemall_cart primary key (id)
 );
 
+create index idx_cart_userId on litemall_cart (user_id) ;
+create index idx_cart_goodsId on litemall_cart (goods_id) ;
 CREATE TABLE litemall_comment(
   id INT4 NOT NULL ,
   value_id INT4 NOT NULL ,
@@ -598,6 +618,7 @@ CREATE TABLE litemall_comment(
   constraint PK_litemall_comment primary key (id)
 );
 
+create index idx_comment_userId on litemall_comment (user_id) ;
 CREATE TABLE litemall_footprint(
   id INT4 NOT NULL ,
   user_id VARCHAR(50) NOT NULL ,
@@ -608,6 +629,8 @@ CREATE TABLE litemall_footprint(
   constraint PK_litemall_footprint primary key (id)
 );
 
+create index idx_footprint_userId on litemall_footprint (user_id) ;
+create index idx_footprint_goodsId on litemall_footprint (goods_id) ;
 CREATE TABLE litemall_goods_attribute(
   id INT4 NOT NULL ,
   goods_id INT4 NOT NULL ,
@@ -619,6 +642,7 @@ CREATE TABLE litemall_goods_attribute(
   constraint PK_litemall_goods_attribute primary key (id)
 );
 
+create index idx_attr_goodsId on litemall_goods_attribute (goods_id) ;
 CREATE TABLE litemall_goods_product(
   id INT4 NOT NULL ,
   goods_id INT4 NOT NULL ,
@@ -634,6 +658,7 @@ CREATE TABLE litemall_goods_product(
   constraint PK_litemall_goods_product primary key (id)
 );
 
+create index idx_product_goodsId on litemall_goods_product (goods_id) ;
 CREATE TABLE litemall_goods_specification(
   id INT4 NOT NULL ,
   goods_id INT4 NOT NULL ,
@@ -646,6 +671,7 @@ CREATE TABLE litemall_goods_specification(
   constraint PK_litemall_goods_specification primary key (id)
 );
 
+create index idx_spec_goodsId on litemall_goods_specification (goods_id) ;
 CREATE TABLE litemall_groupon_rules(
   id INT4 NOT NULL ,
   goods_id INT4 NOT NULL ,
@@ -661,6 +687,7 @@ CREATE TABLE litemall_groupon_rules(
   constraint PK_litemall_groupon_rules primary key (id)
 );
 
+create index idx_grouponRules_goodsId on litemall_groupon_rules (goods_id) ;
 CREATE TABLE litemall_time_discount(
   id INT4 NOT NULL ,
   goods_id INT4 NOT NULL ,
@@ -753,6 +780,8 @@ CREATE TABLE litemall_aftersale(
   constraint PK_litemall_aftersale primary key (id)
 );
 
+create index idx_aftersale_orderId on litemall_aftersale (order_id) ;
+create index idx_aftersale_userId on litemall_aftersale (user_id) ;
 CREATE TABLE litemall_groupon(
   id INT4 NOT NULL ,
   order_id INT4 NOT NULL ,
@@ -769,6 +798,9 @@ CREATE TABLE litemall_groupon(
   constraint PK_litemall_groupon primary key (id)
 );
 
+create index idx_groupon_orderId on litemall_groupon (order_id) ;
+create index idx_groupon_grouponRulesId on litemall_groupon (rules_id) ;
+create index idx_groupon_userId on litemall_groupon (user_id) ;
 CREATE TABLE litemall_promotion_usage(
   id INT4 NOT NULL ,
   user_id VARCHAR(50) NOT NULL ,
@@ -782,6 +814,9 @@ CREATE TABLE litemall_promotion_usage(
   constraint PK_litemall_promotion_usage primary key (id)
 );
 
+create index idx_promoUsage_user_activity on litemall_promotion_usage (user_id,promotion_activity_id) ;
+create index idx_promoUsage_order on litemall_promotion_usage (order_id) ;
+create index idx_promoUsage_activity on litemall_promotion_usage (promotion_activity_id) ;
 CREATE TABLE litemall_order_goods(
   id INT4 NOT NULL ,
   order_id INT4 NOT NULL ,
@@ -802,6 +837,9 @@ CREATE TABLE litemall_order_goods(
   constraint PK_litemall_order_goods primary key (id)
 );
 
+create index idx_orderGoods_orderId on litemall_order_goods (order_id) ;
+create index idx_orderGoods_goodsId on litemall_order_goods (goods_id) ;
+create index idx_orderGoods_productId on litemall_order_goods (product_id) ;
 CREATE TABLE litemall_flash_sale_session(
   id INT4 NOT NULL ,
   flash_sale_id INT4 NOT NULL ,
@@ -856,6 +894,8 @@ CREATE TABLE litemall_points_exchange_order(
   constraint PK_litemall_points_exchange_order primary key (id)
 );
 
+create index idx_points_exchange_order_user on litemall_points_exchange_order (user_id) ;
+create index idx_points_exchange_order_goods on litemall_points_exchange_order (points_goods_id) ;
 CREATE TABLE litemall_pin_tuan_member(
   id INT4 NOT NULL ,
   group_id INT4 NOT NULL ,

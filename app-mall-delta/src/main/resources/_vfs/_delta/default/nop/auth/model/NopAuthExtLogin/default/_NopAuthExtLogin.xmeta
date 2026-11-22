@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <meta x:schema="/nop/schema/xmeta.xdef" xmlns:x="/nop/schema/xdsl.xdef" xmlns:i18n-en="i18n-en" xmlns:ext="ext"
-      xmlns:xpl="xpl" ext:model="orm" ext:icon="plug-zap" xmlns:c="c" xmlns:graphql="graphql" xmlns:meta-gen="meta-gen"
-      xmlns:biz="biz" displayName="扩展登录方式" i18n-en:displayName="Ext Login" xmlns:ui="ui" xmlns:orm="orm">
+      xmlns:xpl="xpl" ext:model="orm" ext:icon="plug-zap" ext:web-renderer="" xmlns:c="c" xmlns:graphql="graphql"
+      xmlns:meta-gen="meta-gen" xmlns:biz="biz" displayName="扩展登录方式" i18n-en:displayName="Ext Login" xmlns:ui="ui"
+      xmlns:orm="orm">
 
     <entityName>io.nop.auth.dao.entity.NopAuthExtLogin</entityName>
 
@@ -15,7 +16,9 @@
         <meta-gen:DefaultMetaPostExtends xpl:lib="/nop/core/xlib/meta-gen.xlib"/>
     </x:post-extends>
 
-    <keys/>
+    <keys>
+        <key name="loginTypeExtIdKey" props="loginType,extId"/>
+    </keys>
 
     <props>
         <prop name="sid" displayName="ID" propId="1" i18n-en:displayName="ID" tagSet="seq" mandatory="true"

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <meta x:schema="/nop/schema/xmeta.xdef" xmlns:x="/nop/schema/xdsl.xdef" xmlns:i18n-en="i18n-en" xmlns:ext="ext"
-      xmlns:xpl="xpl" ext:model="orm" ext:icon="book-open-text" xmlns:c="c" xmlns:graphql="graphql"
+      xmlns:xpl="xpl" ext:model="orm" ext:icon="book-open-text" ext:web-renderer="" xmlns:c="c" xmlns:graphql="graphql"
       xmlns:meta-gen="meta-gen" xmlns:biz="biz" displayName="会话日志" i18n-en:displayName="Session" tagSet="log,no-tenant"
       xmlns:ui="ui" xmlns:orm="orm">
 
@@ -25,7 +25,7 @@
         </prop>
         <prop name="userId" displayName="用户ID" propId="2" i18n-en:displayName="User ID" mandatory="true"
               queryable="true" sortable="true" insertable="true" updatable="false" ext:relation="user">
-            <schema domain="userId" type="java.lang.String" precision="32"/>
+            <schema domain="userId" type="java.lang.String" precision="50"/>
         </prop>
         <prop name="userName" displayName="用户名" propId="3" i18n-en:displayName="User Name" mandatory="true"
               queryable="true" sortable="true" insertable="true" updatable="false">
@@ -76,12 +76,14 @@
               ui:show="X">
             <schema type="java.time.LocalDateTime"/>
         </prop>
-        <prop name="accessToken" displayName="访问令牌" propId="15" i18n-en:displayName="Access Token" queryable="true"
-              sortable="true" insertable="true" updatable="false" internal="true" ui:show="X">
+        <prop name="accessToken" displayName="访问令牌" propId="15" i18n-en:displayName="Access Token"
+              tagSet="masked,not-pub" published="false" queryable="true" sortable="true" insertable="true"
+              updatable="false" internal="true" ui:show="X">
             <schema type="java.lang.String" precision="500"/>
         </prop>
-        <prop name="refreshToken" displayName="刷新令牌" propId="16" i18n-en:displayName="Refresh Token" queryable="true"
-              sortable="true" insertable="true" updatable="false" internal="true" ui:show="X">
+        <prop name="refreshToken" displayName="刷新令牌" propId="16" i18n-en:displayName="Refresh Token"
+              tagSet="masked,not-pub" published="false" queryable="true" sortable="true" insertable="true"
+              updatable="false" internal="true" ui:show="X">
             <schema type="java.lang.String" precision="500"/>
         </prop>
         <prop name="cacheData" displayName="缓存数据" propId="17" i18n-en:displayName="Cache Data" tagSet="not-pub"

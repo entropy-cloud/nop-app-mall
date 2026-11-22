@@ -2,6 +2,17 @@
 
 ## Goal
 
+
+### Receipt-line pitfalls (delivery hardening)
+
+Each of these has actually caused a rejected delivery in a full-cycle consumer; check them before a plan is accepted:
+
+1. **The receipt id must be the last token of its line, preceded by a space.** Annotations go on a separate continuation line, never after the id, and never between `共识`/`accepted` and the id without a space.
+2. **The review verdict is a single bare token** — one of `pass` / `passes draft review` / `approved` / `accepted` (lowercase, exact). `pass（附注…）` is parsed as a non-token verdict and reads as rejection. Put commentary on the next line.
+3. **A receipt line is only exempt from the payload digest if it is one physical line.** A wrapped continuation line carrying `payload=<hash>` is ordinary prose — it re-introduces the digest's own hash and makes any snapshot/fixed-point check fail. Keep the accepted conclusion (including its `payload=` suffix) on one line.
+4. **Re-run the local plan/status checker after every receipt edit** (where this repo provides one; otherwise re-read the whole plan) before attempting delivery.
+
+
 `docs/plans/` is for non-trivial execution slices that need explicit scope, closure criteria, and proof.
 
 ## When To Write A Plan
@@ -263,3 +274,5 @@ Follow-up:
 
 - <non-blocking follow-up items only; confirmed defects must not appear here>
 ```
+
+Before delivery, follow `docs/guides/roadmap-goal-execution.md` for the one-commit delivery and fixed-point proof discipline.

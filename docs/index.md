@@ -57,6 +57,8 @@ This file is the top-level docs router.
 | Read implementation-ready requirements                               | `docs/requirements/README.md`                       | the requirement file relevant to the selected slice                                                                                            |
 | Review why a landed result still missed expectation                  | `docs/retrospectives/README.md`                     | the relevant retrospective note                                                                                                                |
 
+| 查找 how-to 指南 | `docs/guides/README.md` | 原指南保持在各自 canonical 目录 |
+
 ## Recommended Default Path
 
 For most small and medium projects, the default path is:
