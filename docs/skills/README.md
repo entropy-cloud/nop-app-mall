@@ -10,12 +10,12 @@ This project has two skill sources, each with a distinct role:
 
 | Source | Location | Purpose | Loaded by |
 |--------|----------|---------|-----------|
-| Implementation skills | `.opencode/skills/*/SKILL.md` | Nop platform development patterns, code generation, testing, debugging, ORM modeling, Git workflows, frontend/backend dev | opencode `skill` tool (single source of truth for "available skills") |
+| Implementation skills | removed (`.opencode/skills/` deleted) | former tool-native implementation skills | use `docs-for-ai/` and `docs/skills/` instead |
 | Audit/review prompts | `docs/skills/*.md` (this directory) | Document auditing, plan auditing, closure auditing, code quality review, refactor discovery | Manual reference or subagent prompt |
 
-**The `.opencode/skills/` directory is the authoritative "available skills list"** referenced by `AGENTS.md` Mandatory Skill Loading rule. The table below covers only the audit/review prompts in this directory.
+Tool-native `.opencode/skills/` has been removed. `docs/skills/` is the in-repo prompt/audit registry referenced by `AGENTS.md` Mandatory Skill Loading rule; implementation guidance now lives in `docs-for-ai/`.
 
-## Current Implementation Skills (`.opencode/skills/`)
+## Removed Implementation Skills (`.opencode/skills/`)
 
 | Skill | Use when |
 |-------|----------|
