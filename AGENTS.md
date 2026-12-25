@@ -33,15 +33,15 @@ Classify the task before acting; then read the matching guide/owner doc first. T
 | change a page or view | relevant design owner doc · AMIS `.view.xml` files under `app-mall-web` |
 | review a planned or completed slice | relevant plan under `docs/plans/` · plan/closure audit prompts; ordinary audit evidence stays in the plan |
 | run or verify the project | `docs/context/project-context.md` · `docs/context/codebase-map.md` |
-| draft, execute, or audit a plan under `docs/plans/` | `docs/guides/plan-authoring-and-execution.md` · `docs/guides/log-writing.md` |
-| deliver an accepted plan / commit discipline | `docs/guides/roadmap-goal-execution.md` · `tools/commit-plan.mjs` |
+| draft, execute, or audit a plan under `docs/plans/` | `docs/age-guides/plan-authoring-and-execution.md` · `docs/age-guides/log-writing.md` |
+| deliver an accepted plan / commit discipline | `docs/age-guides/roadmap-goal-execution.md` · `tools/commit-plan.mjs` |
 | clarify a fuzzy requirement | `.agents/skills/nop-grillme/SKILL.md` |
 | commit, rebase, search history | `.agents/skills/nop-git/SKILL.md` |
-| place or name any document | `docs/guides/doc-organization.md` |
-| fix a non-obvious bug | `docs/guides/bug-fix-note.md` |
+| place or name any document | `docs/age-guides/doc-organization.md` |
+| fix a non-obvious bug | `docs/age-guides/bug-fix-note.md` |
 | check reusable skills before planning | `docs/skills/README.md` |
 
-**Plan Authoring And Execution**: when creating, revising, executing, or auditing a file under `docs/plans/`, you MUST read `docs/guides/plan-authoring-and-execution.md` first. Plans are execution docs with explicit status, scope, exit criteria, and validation checklists. Tick off checklist items as you complete them. Re-audit the live repo before claiming completion. For non-trivial work, record the chosen route and planned skill usage in the plan before implementation. Do not jump from a feature request directly to code unless the route is already obvious from the relevant requirement and owner docs.
+**Plan Authoring And Execution**: when creating, revising, executing, or auditing a file under `docs/plans/`, you MUST read `docs/age-guides/plan-authoring-and-execution.md` first. Plans are execution docs with explicit status, scope, exit criteria, and validation checklists. Tick off checklist items as you complete them. Re-audit the live repo before claiming completion. For non-trivial work, record the chosen route and planned skill usage in the plan before implementation. Do not jump from a feature request directly to code unless the route is already obvious from the relevant requirement and owner docs.
 
 ## Operating Rules
 
@@ -148,7 +148,7 @@ Read additionally when needed: `docs/context/source-of-truth-and-precedence.md` 
 | `model/*.orm.xml` · `model/*.api.xml` | persisted model structure, data dictionaries, and generated contract truth |
 | `docs/plans/` · `docs/audits/` · `docs/skills/` | execution/closure · audit methods · reusable prompts |
 | `docs/logs/` · `docs/testing/` · `docs/bugs/` · `docs/lessons/` · `docs/analysis/` · `docs/retrospectives/` | dated memory · proof · regressions · lessons · tradeoffs · gap analysis |
-| `docs/guides/` | AGE method guides（模板分发，`<artifact>-<activity>`）+ Local Additions |
+| `docs/age-guides/` | AGE method guides（模板分发，`<artifact>-<activity>`）+ Local Additions |
 | `.agents/skills/` | operational skills (nop-git · nop-grillme) |
 | on-demand: `docs/references/` · `docs/articles/` · `docs/examples/` · `docs/archive/` | lookups · articles · skeletons · archived history |
 
@@ -227,4 +227,4 @@ Do not assume this template's example commands are valid for the copied project.
 Use the real commands listed in `docs/context/project-context.md`.
 
 If verification commands are blank or still placeholders, stop and fill them before reporting verification success.
-| close a work item / deliver an accepted plan in one commit | `docs/guides/roadmap-goal-execution.md` · `docs/backlog/00-roadmap-authoring-guide.md` |
+| close a work item / deliver an accepted plan in one commit | `docs/age-guides/roadmap-goal-execution.md` · `docs/backlog/00-roadmap-authoring-guide.md` |

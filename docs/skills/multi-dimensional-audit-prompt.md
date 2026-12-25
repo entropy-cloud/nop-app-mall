@@ -803,7 +803,7 @@ docs/audits/{year}-{month}-{day}-{HHMM}-multi-dim-audit-{对象}-{简短标识}/
 - docs/index.md
 - docs/context/ai-autonomy-policy.md
 - docs/skills/README.md
-- docs/guides/plan-authoring-and-execution.md
+- docs/age-guides/plan-authoring-and-execution.md
 - docs/audits/00-audit-execution-guide.md
 - docs/backlog/implementation-roadmap.md
 

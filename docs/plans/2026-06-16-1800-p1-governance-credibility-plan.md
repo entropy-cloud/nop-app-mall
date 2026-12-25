@@ -61,7 +61,7 @@
 ## Task Route
 
 - Type: `verification or audit work` + `implementation-only change`（文档/配置/测试为主，Phase 11/13 涉及依赖引入 Decision）
-- Owner Docs: `AGENTS.md`、`docs/index.md`、`docs/context/*`、`docs/architecture/module-boundaries.md`、`docs/backlog/implementation-roadmap.md`、`docs/skills/README.md`、`docs/guides/plan-authoring-and-execution.md`、`docs/audits/00-audit-execution-guide.md`
+- Owner Docs: `AGENTS.md`、`docs/index.md`、`docs/context/*`、`docs/architecture/module-boundaries.md`、`docs/backlog/implementation-roadmap.md`、`docs/skills/README.md`、`docs/age-guides/plan-authoring-and-execution.md`、`docs/audits/00-audit-execution-guide.md`
 - Skill Selection Basis: 本计划以文档/流程/测试为主，无 BizModel/page 代码；Phase 11/13 Decision 若选补全则涉及 `nop-backend-dev`，但本计划范围内只做 Decision + 标记
 
 ## Infrastructure And Config Prereqs
