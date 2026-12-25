@@ -38,6 +38,7 @@ Classify the task before acting; then read the matching guide/owner doc first. T
 | clarify a fuzzy requirement | `.agents/skills/nop-grillme/SKILL.md` |
 | commit, rebase, search history | `.agents/skills/nop-git/SKILL.md` |
 | place or name any document | `docs/age-guides/doc-organization.md` |
+| record or triage an unresolved issue | `docs/age-guides/issue-writing.md` |
 | fix a non-obvious bug | `docs/age-guides/bug-fix-note.md` |
 | check reusable skills before planning | `docs/skills/README.md` |
 

@@ -1,28 +1,30 @@
-# 指南索引（链接枢纽）
+# AGE Guides Index
 
-指南与提示词保留在原有 canonical 位置；本页面只负责路由，不迁移、不复制内容。
+All **AGE workflow and record-format guides** live here. They are the normative method for running the AGE loop (roadmap → plan → execution → review/audit → written records); they are project-independent and carry no history.
 
-## 方法与流程
-- 计划起草与执行：`docs/age-guides/plan-authoring-and-execution.md`
-- 路线图编写：`docs/backlog/00-roadmap-authoring-guide.md`
-- 需求综合：`docs/requirements/00-requirement-synthesis-guide.md`
-- 原始输入处理：`docs/input/00-input-processing-guide.md`
-- 需求澄清记录：`docs/discussions/00-discussion-writing-guide.md`
-- 审计执行：`docs/audits/00-audit-execution-guide.md`
-- 日志编写：`docs/logs/00-log-writing-guide.md`
-- 测试记录：`docs/testing/00-testing-note-guide.md`
-- Bug 记录：`docs/bugs/00-bug-fix-note-writing-guide.md`
-- 回顾编写：`docs/retrospectives/00-retrospective-writing-guide.md`
-- 开发工作流：`docs/process/application-development-workflow.md`
+Project technical standards and owner docs live under `docs/architecture/` — the template baseline puts `coding-conventions.md` there, and consumer projects add their language guides and package/naming standards there too.
 
-## 约定与检查
-- 文档命名与时效性：`docs/references/document-naming-and-timeliness.md`
-- 维护检查清单：`docs/references/maintenance-checklist.md`
-- 实现指南：`docs/references/implementation-guide.md`
-- E2E 测试指南：`docs/references/e2e-testing-guide.md`
-- 领域设计准则：`docs/design/domain-design-guidelines.md`
-- 提示词模板：`docs/development-prompt-template.md`
+Before doing any of the following, read the matching guide first — `AGENTS.md` Task Routing points here.
 
-## 可复用提示
-- 提示矩阵：`docs/skills/README.md`
-- 路线图目标执行 / 每个已验收计划一次提交：`docs/age-guides/roadmap-goal-execution.md`
+| You are about to... | Read |
+| --- | --- |
+| place/names any document, or wonder where a file belongs | `doc-organization.md` |
+| write or update a roadmap | `roadmap-authoring.md` |
+| execute requirement → roadmap → goal-directed delivery | `roadmap-goal-execution.md` |
+| run roadmap execution in explicit fast/parallel mode | `parallel-roadmap-execution.md` (+ `roadmap-goal-execution.md`) |
+| write, execute, review, or close a plan | `plan-authoring-and-execution.md` |
+| run a document audit, draft review, or closure audit | `audit-execution.md` |
+| hand off a non-trivial change (pre-flight self-check) | `change-handoff-checklist.md` |
+| after a change lands, sync repo memory | `doc-maintenance-checklist.md` |
+| synthesize requirements from raw input | `requirements-synthesis.md` (+ `input-processing.md`) |
+| record a requirement clarification discussion | `discussion-writing.md` |
+| write a bug-fix note | `bug-fix-writing.md` |
+| record or triage an unresolved issue | `issue-writing.md` |
+| distill a durable lesson | `lesson-writing.md` |
+| write the daily dev log | `log-writing.md` |
+| record manual/exploratory testing | `testing-writing.md` |
+| follow the default development workflow end to end | `application-development-workflow.md` |
+
+## Adding A Guide
+
+New AGE guides follow the same rules as any normative doc: stable name, present tense, no changelog. Add the row here and (if task-relevant) a row in `AGENTS.md` Task Routing in the same change. If the document is instead a project technical rule, it belongs under `docs/architecture/`.

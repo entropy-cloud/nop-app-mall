@@ -97,6 +97,7 @@ Skills select the work method. They do not replace requirements, design, archite
 - `docs/requirements/` - synthesized implementation-ready requirement docs
 - `docs/design/` - stable app-layer feature and business-flow owner docs
 - `docs/architecture/` - stable technical baseline and module-boundary docs
+- `docs/handbook/` - project-authored internal engineering handbook/runbooks/walkthroughs/tutorials (on demand)
 - `model/` - XML model source of truth for persisted entities, dictionaries, and generated contracts
 - `docs/lessons/` - durable engineering lessons extracted from repeated issues and recoveries
 - `docs/references/` - stable lookup guides and maintenance aids
@@ -108,6 +109,9 @@ Skills select the work method. They do not replace requirements, design, archite
 - `docs/logs/` - dated implementation memory
 - `docs/testing/` - optional exploratory and manual testing notes
 - `docs/bugs/` - complex regression history and root-cause notes
+- `docs/issues/` - unresolved-issue intake, one `ISS-NNNN-<slug>.md` per problem (`docs/age-guides/issue-writing.md`; on demand)
+- `docs/registries/` - manually maintained machine-readable authoritative registries with schema + validator (on demand)
+- `docs/generated/` - derived read-only indexes/reports, regenerable, never hand-edited (on demand)
 - `docs/analysis/` - optional investigations, comparisons, and design tradeoffs
 - `docs/retrospectives/` - optional post-delivery gap analysis and process improvements
 - `docs/archive/` - inactive documents moved here by human decision; kept for historical reference
